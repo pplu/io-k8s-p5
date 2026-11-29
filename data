@@ -1,0 +1,29 @@
+---
+class: standard
+completed: 2026-11-29T11:24:39Z
+created: 2026-11-29T11:24:15Z
+id: 204
+priority: high
+started: 2026-11-29T11:24:39Z
+status: done
+tags:
+- windows
+- bug
+- test
+title: 'Windows smoke: load_yaml(''   '') dies as a directory; t/92 and t/100 read
+  and write CRLF'
+updated: 2026-11-29T14:25:58Z
+---
+
+machoke, Strawberry 5.42.3.1, prerelease smoke of 1.113:
+
+- t/115 and t/122: load_yaml("   ") and IO::K8s::CRD->load("   ") die "is a directory". Windows drops trailing spaces from a path, so "   " names the current directory and -d is true. Whitespace-only text is never looked up as a path now.
+- t/100: run_check writes the lib fixtures with :encoding(UTF-8), which on Windows keeps :crlf; check_for compares bytes and reports DIFFERS. Written :raw now.
+- t/92: open3 pipes are binary on Windows (PIPESOCK_MODE "b") while the child perl prints CRLF text; the header regex ends in \n and finds nothing. The handles get :crlf now.
+- t/150: the PyYAML probe redirects to /dev/null, cmd.exe prints "The system cannot find the path specified." File::Spec->devnull now.
+
+Reproduced on Linux: a directory named "   " in the cwd (t/115, t/122), PERLIO=:unix:crlf (t/100), PERLIO=:unix:crlf for the child only (t/92).
+
+2026-11-29 11:24 Fixed in 0646a205; full suite green on Linux; red-on-old-code checked for t/115, t/122 (dir named '   '), t/100 (PERLIO crlf) and t/92 (child PERLIO crlf). machoke rerun pending.
+
+2026-11-29 14:25 Confirmed by the same machoke runs: t/115, t/122, t/92 and t/100 pass on 5.42.3.1.
