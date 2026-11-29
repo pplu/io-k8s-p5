@@ -1,0 +1,24 @@
+---
+class: standard
+completed: 2026-11-29T09:19:39Z
+created: 2026-11-29T09:09:48Z
+id: 201
+priority: high
+started: 2026-11-29T09:19:39Z
+status: done
+tags:
+- tests
+- cpanfile
+title: 'CPAN Testers: t/154 encodes a perl false; JSON::MaybeXS true/false need 1.004000'
+updated: 2026-11-29T09:19:39Z
+---
+
+Two defects behind the 1.112 FAILs and a smoke FAIL downstream.
+
+1. t/154_k198_yaml11_load.t reloads to_yaml with YAML::PP default boolean (perl) and encodes it with JSON::PP. JSON::PP below 4.11, and every perl before 5.36, encodes a perl false as "" - the to_yaml output itself is right (privileged: false). Nearly every CPAN Testers report of 1.112 fails here. Fix: reload with boolean => JSON::PP.
+
+2. IO::K8s calls JSON::MaybeXS::true/false (Role::Resource, CRD, JSONSchemaPropsOrBool). Those subs exist since JSON::MaybeXS 1.004000; Strawberry Perl 5.20.3.3 ships 1.003005, and IO::K8s fails to compile there. Fix: requires JSON::MaybeXS 1.004000.
+
+Done: both fixed, t/154 green with JSON::PP 4.07, Changes entries.
+
+2026-11-29 09:19 Fixed in d13155fe (cpanfile, t/154, Changes). t/154 red with JSON::PP 4.07 before, green after; full suite green. Dependents now require IO::K8s 1.113.
