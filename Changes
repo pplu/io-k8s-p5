@@ -21,6 +21,10 @@ Revision history for IO-K8s
     fixture files byte for byte. t/150_k188_yaml_string_quoting.t probes
     for python3 through File::Spec->devnull.
 
+  - maint/crd-drift-check.pl --check names the shipped files relative to
+    --lib on Windows and when --lib ends in a slash; it reported each one as
+    NOT RENDERED and failed.
+
 1.112    2026-10-30 22:10:05Z
 
   - t/156_k200_keyword_property_names.t reads to_yaml back with YAML::PP,
