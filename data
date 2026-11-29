@@ -1,0 +1,21 @@
+---
+class: standard
+completed: 2026-11-29T10:06:29Z
+created: 2026-11-29T09:55:34Z
+id: 202
+priority: high
+started: 2026-11-29T10:06:29Z
+status: done
+tags:
+- tests
+- 32bit
+title: 't/82 and t/96 fail on a perl with a 32-bit IV: the int64 creationTime literal
+  is a float there'
+updated: 2026-11-29T10:06:29Z
+---
+
+On a perl with a 4-byte IV (i686-linux, smokers with use64bitint undef) the literal 1735689600000000000 compiles to an NV and stringifies as 1.7356896e+18. VolumeSnapshotContentStatus.creationTime and VolumeSnapshotInfo.creationTime are Int, so new_object dies in t/82_volume_snapshot.t and t/96_k121_volume_group_snapshot.t.
+
+Done: both tests take the nanosecond int64 where the IV has 8 bytes and a value the IV holds otherwise; green on the 32int smoke perl.
+
+2026-11-29 10:06 Fixed in d9be5a9c; bin/smoke --perl 32int io-k8s-p5 PASS (t/82, t/96, t/154 ok). The TO_JSON limit itself is k203 (backlog).
