@@ -8,6 +8,10 @@ Revision history for IO-K8s
   - t/154_k198_yaml11_load.t reads the to_yaml output back with JSON::PP
     booleans and passes with JSON::PP before 4.11 and on perls before 5.36.
 
+  - t/82_volume_snapshot.t and t/96_k121_volume_group_snapshot.t pass on
+    perls with a 32-bit IV: they take the nanosecond creationTime only
+    where the IV holds it.
+
 1.112    2026-10-30 22:10:05Z
 
   - t/156_k200_keyword_property_names.t reads to_yaml back with YAML::PP,
