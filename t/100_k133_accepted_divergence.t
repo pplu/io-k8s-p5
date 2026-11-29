@@ -103,14 +103,15 @@ PM
 
 # Write a { rel => lib_source } tree under a fresh temp lib and run check_for
 # against a { rel => render_source } map with the given exceptions. Returns
-# the check result.
+# the check result. The files hold exactly the given source: :raw, so
+# Windows writes no CRLF that the byte comparison in check_for would see.
 sub run_check {
     my ($lib_files, $rendered, $exceptions) = @_;
     my $lib = tempdir(CLEANUP => 1);
     for my $rel (keys %$lib_files) {
         my $path = "$lib/$rel";
         make_path(dirname($path));
-        open my $fh, '>:encoding(UTF-8)', $path or die "cannot write $path: $!";
+        open my $fh, '>:raw:encoding(UTF-8)', $path or die "cannot write $path: $!";
         print $fh $lib_files->{$rel};
         close $fh;
     }

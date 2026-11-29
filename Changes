@@ -12,6 +12,15 @@ Revision history for IO-K8s
     perls with a 32-bit IV: they take the nanosecond creationTime only
     where the IV holds it.
 
+  - load_yaml and IO::K8s::CRD->load read whitespace-only text as text on
+    every platform: it is never looked up as a path, so on Windows, where
+    '   ' names the current directory, it gives an empty list as well.
+
+  - t/92_k126_certmanager_alias.t and t/100_k133_accepted_divergence.t pass
+    on Windows: they read the drift check's output as text and write their
+    fixture files byte for byte. t/150_k188_yaml_string_quoting.t probes
+    for python3 through File::Spec->devnull.
+
 1.112    2026-10-30 22:10:05Z
 
   - t/156_k200_keyword_property_names.t reads to_yaml back with YAML::PP,
