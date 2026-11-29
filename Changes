@@ -2,7 +2,13 @@ Revision history for IO-K8s
 
 {{$NEXT}}
 
-1.112     2026-10-30 22:10:05Z
+  - Requires JSON::MaybeXS 1.004000, the first release with the true and
+    false subs IO-K8s calls (Strawberry Perl 5.20 ships 1.003005).
+
+  - t/154_k198_yaml11_load.t reads the to_yaml output back with JSON::PP
+    booleans and passes with JSON::PP before 4.11 and on perls before 5.36.
+
+1.112    2026-10-30 22:10:05Z
 
   - t/156_k200_keyword_property_names.t reads to_yaml back with YAML::PP,
     the YAML module IO-K8s requires. (GitHub issue 9)
