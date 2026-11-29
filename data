@@ -1,0 +1,26 @@
+---
+class: standard
+completed: 2026-11-29T14:25:46Z
+created: 2026-11-29T12:41:55Z
+id: 205
+priority: high
+started: 2026-11-29T14:25:46Z
+status: done
+tags:
+- windows
+- maint
+- bug
+title: 'crd-drift-check check_for: shipped files unmatched when the lib path is spelled
+  other than lib + /'
+updated: 2026-11-29T14:25:46Z
+---
+
+machoke (Strawberry 5.42.3.1) still fails t/100_k133_accepted_divergence.t subtest "an accepted divergence alone does not fail --check (exit stays 0)".
+
+Cause: check_for builds the provider directory with File::Spec->catdir (backslashes on Windows). File::Find appends what it finds with "/", so a name is C:\...\xyz\IO\K8s\T100Prov/V1/Accepted.pm. The relative path is cut with s{^\Q$opt->{lib}\E/}{}, which only matches "lib + /": on Windows it never does, every shipped file stays as a full path, is reported NOT RENDERED and sets bad. Same on any platform when --lib ends in a slash.
+
+Fix: as require_provider_tree already does: File::Spec->abs2rel against the lib directory, backslashes to slashes. Guard test in t/100 with a lib path that ends in a slash.
+
+2026-11-29 12:55 Fixed in 5241e8db: abs2rel + slashes in check_for, GUARD subtest in t/100 (red before, green after; full suite green locally). Windows proof: machoke rerun.
+
+2026-11-29 14:25 machoke 5.42.3.1 PASS with and without recommends (runs 20261129-142100-2262628, 20261129-145146-2280908); machamp 5.44/5.44-thr PASS; local default/recommends/32int/ld/quadmath PASS.
