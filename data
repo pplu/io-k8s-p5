@@ -1,0 +1,31 @@
+---
+class: standard
+completed: 2026-12-01T18:33:09Z
+created: 2026-12-01T17:44:11Z
+id: 206
+priority: medium
+started: 2026-12-01T18:33:09Z
+status: done
+tags:
+- smoke
+- cpantesters
+- tests
+title: Test suite fails on perl 5.12 to 5.16 (CPAN Testers, IO-K8s 1.113)
+updated: 2026-12-01T18:33:09Z
+---
+
+CPAN Testers, IO-K8s 1.113 on machamp: perl 5.12.5, 5.14.4 and 5.16.3 FAIL in t/142_k182_apiobject_import_values.t, 7 like() checks; 5.18 and later PASS.
+
+Cause: perl before 5.18 does not match /\Afoo$/m when more lines follow ("ab\ncd" =~ /\Aab$/m is false there; a regex optimizer bug with \A, a fixed string and $). The croak message is followed by "BEGIN failed--compilation aborted", so the anchored first-line regexes never match.
+
+Reproduced: bin/smoke --perl 5.16,5.18 io-k8s-p5 gives 5.16 FAIL t/142, 5.18 PASS; docker perl:5.16 one-liner as above prints false.
+
+Done when: the two regexes match the first line up to its newline (\n) instead of $ under /m, t/142 passes on perl 5.12 and 5.16, Changes has an entry.
+
+2026-12-01 18:22 Scope widened after reading the 5.12 and 5.14 reports and reproducing them in a perl:5.12 container:
+- 5.12 and 5.14: Carp before 1.25 ends croak messages without the full stop (perl 5.14 ships Carp 1.20; Carp 1.24 "line 1", Carp 1.25 "line 1."). t/123, t/125, t/130, t/131, t/143 expect "line N." -> requires Carp 1.25.
+- 5.12 and 5.14: t/118 took k8s via $other->can after a runtime import inside a string eval; perl before 5.16 sweeps the sugar (namespace::clean) when that eval ends -> the eval returns __PACKAGE__->can("k8s").
+- 5.12: s///r in t/02, t/151, t/160 (5.14 syntax) -> rewritten; t/74 checks the implicit u flag, which perl before 5.14 does not set -> skipped there.
+With all of it, the full suite passes in the perl:5.12 container (Carp 1.50).
+
+2026-12-01 18:32 Committed as 13fc95b5 and pushed. bin/smoke: perl 5.12, 5.14, 5.16, 5.40 PASS.
