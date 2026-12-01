@@ -1,0 +1,22 @@
+---
+class: standard
+completed: 2026-12-01T05:43:04Z
+created: 2026-11-29T09:55:40Z
+id: 203
+priority: medium
+started: 2026-12-01T05:43:04Z
+status: done
+tags:
+- 32bit
+- serialization
+title: TO_JSON writes an int64 beyond the IV as a float on a perl with a 32-bit IV
+updated: 2026-12-01T05:43:04Z
+---
+
+On a perl with a 4-byte IV, Cpanel::JSON::XS and JSON::PP decode 1735689600000000000 as the exact digit string, so an Int field takes it. TO_JSON then emits int($value): an NV, written as 1.7356896e+18, which a Go int64 field refuses. Re-encoding keeps no exact unquoted form either: both modules write the decoded string quoted.
+
+Affects int64 values above about 1e15 on such perls, in practice nanosecond timestamps such as VolumeSnapshotContentStatus.creationTime (a status field the server writes).
+
+Options: Math::BigInt for such values plus allow_bignum in the encoders IO::K8s builds (TO_JSON output handed to a foreign encoder then needs allow_bignum too); or document the limit.
+
+2026-12-01 05:42 Documented in the TO_JSON POD and Changes (73170ad2); maintainer decided against Math::BigInt.
