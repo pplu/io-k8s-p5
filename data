@@ -1,0 +1,26 @@
+---
+class: standard
+completed: 2026-12-01T18:33:25Z
+created: 2026-12-01T17:44:22Z
+id: 207
+priority: medium
+started: 2026-12-01T18:33:25Z
+status: done
+tags:
+- smoke
+- cpantesters
+- tests
+- windows
+title: t/158 fails on Windows when TEMP is on another drive than the build
+updated: 2026-12-01T18:33:25Z
+---
+
+CPAN Testers, IO-K8s 1.113, Strawberry 5.42.0 (build under E:\Strawberry\cpan\build, TEMP on C:): t/158_k192_audit_descends_object_maps.t dies at line 31 with "C:\Users\...\Temp\...\lib/IO/K8s/VolumeSnapshot.pm: No such file or directory". Other Windows testers with everything on one drive PASS.
+
+Cause: spew() takes `my (undef, $d) = File::Spec->splitpath($path)` and drops the volume, so make_path creates the directories on the drive of the current directory, not on the drive of the temp dir.
+
+Reproduced on machoke (Strawberry 5.42.3): subst T: to a folder, cwd T:\, TEMP on C:. The old spew fails with the same message and leaves the directories under T:; catpath($vol, $d, "") writes the file.
+
+Done when: spew() keeps the volume (File::Spec->catpath), t/158 passes, Changes has an entry.
+
+2026-12-01 18:33 Committed as 13fc95b5 and pushed. bin/smoke: perl 5.12, 5.14, 5.16, 5.40 PASS.
