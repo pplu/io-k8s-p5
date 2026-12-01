@@ -306,6 +306,15 @@ C<nullable> and present, which C<< has_<accessor> >> tells: that one is
 written as an explicit JSON C<null> (see
 L<IO::K8s::Resource/Field options>).
 
+An C<Int> field goes out through C<int()>, so it needs a perl whose
+integers hold its value. On a perl with 32-bit integers (C<ivsize> 4, as
+on i686 builds without 64-bit integer support) an int64 value beyond about
+10**15 -- in practice a nanosecond timestamp such as C<creationTime> in a
+VolumeSnapshotContent status -- becomes a floating-point number and is
+written in exponent form, which the API server refuses for an int64
+field. Objects carrying such values round-trip on a perl with 64-bit
+integers.
+
 This is the entry point L</to_json> builds on, and the inverse of
 L</FROM_HASH>.
 

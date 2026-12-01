@@ -2,6 +2,9 @@ Revision history for IO-K8s
 
 {{$NEXT}}
 
+  - TO_JSON documents the int64 range on perls with 32-bit integers: values
+    beyond about 10**15 there go out in exponent form.
+
 1.113     2026-12-01 03:22:46Z
 
   - Requires JSON::MaybeXS 1.004000, the first release with the true and
