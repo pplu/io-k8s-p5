@@ -1,6 +1,6 @@
 package IO::K8s::Types;
 # ABSTRACT: Type::Tiny type library for Kubernetes resources
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use strict;
 use warnings;
 use Type::Library -base, -declare => qw( IntOrStr Quantity Time Opaque );

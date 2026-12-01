@@ -1,6 +1,6 @@
 package IO::K8s::CertManager::V1::ACMEChallengeSolverHTTP01IngressPodObjectMeta;
 # ABSTRACT: ObjectMeta overrides for the pod used to solve HTTP01 challenges.
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s annotations => HashRef[Str];

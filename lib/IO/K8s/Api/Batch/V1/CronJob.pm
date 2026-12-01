@@ -1,6 +1,6 @@
 package IO::K8s::Api::Batch::V1::CronJob;
 # ABSTRACT: CronJob represents the configuration of a single cron job.
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use IO::K8s::APIObject;
 with 'IO::K8s::Role::Namespaced';
 

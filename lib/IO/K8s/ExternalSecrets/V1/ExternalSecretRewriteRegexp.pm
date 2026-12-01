@@ -1,6 +1,6 @@
 package IO::K8s::ExternalSecrets::V1::ExternalSecretRewriteRegexp;
 # ABSTRACT: Used to rewrite with regular expressions.
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s source => Str, { required => 'schema' };

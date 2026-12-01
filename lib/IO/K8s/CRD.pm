@@ -1,6 +1,6 @@
 package IO::K8s::CRD;
 # ABSTRACT: Turn CustomResourceDefinition manifests into IO::K8s classes
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use v5.10;
 use strict;
 use warnings;

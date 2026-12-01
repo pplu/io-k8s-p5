@@ -1,6 +1,6 @@
 package IO::K8s::Traefik::V1alpha1::RouterObservabilityConfig;
 # ABSTRACT: Observability defines the observability configuration for a router.
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s accessLogs     => Bool;

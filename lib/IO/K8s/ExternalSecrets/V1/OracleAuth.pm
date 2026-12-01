@@ -1,6 +1,6 @@
 package IO::K8s::ExternalSecrets::V1::OracleAuth;
 # ABSTRACT: Auth configures how secret-manager authenticates with the Oracle Vault.
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s secretRef => '+IO::K8s::ExternalSecrets::V1::OracleSecretRef', { required => 'schema' };

@@ -1,6 +1,6 @@
 package IO::K8s::CertManager::V1::ACMEChallengeSolverDNS01;
 # ABSTRACT: Configures cert-manager to attempt to complete authorizations by performing the DNS01 challenge flow.
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s acmeDNS       => '+IO::K8s::CertManager::V1::ACMEIssuerDNS01ProviderAcmeDNS';

@@ -1,5 +1,7 @@
 Revision history for IO-K8s
 
+{{$NEXT}}
+
 1.113     2026-12-01 03:22:46Z
 
   - Requires JSON::MaybeXS 1.004000, the first release with the true and

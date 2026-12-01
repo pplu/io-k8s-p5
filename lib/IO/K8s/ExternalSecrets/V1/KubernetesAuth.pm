@@ -1,6 +1,6 @@
 package IO::K8s::ExternalSecrets::V1::KubernetesAuth;
 # ABSTRACT: Auth configures how secret-manager authenticates with a Kubernetes instance.
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s cert           => '+IO::K8s::ExternalSecrets::V1::CertAuth';

@@ -1,6 +1,6 @@
 package IO::K8s::ExternalSecrets::V1::DelineaProviderSecretRef;
 # ABSTRACT: ClientSecret is the secret part of the credential.
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s secretRef => '+IO::K8s::ExternalSecrets::V1::SecretKeySelector';

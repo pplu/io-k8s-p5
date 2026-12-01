@@ -1,6 +1,6 @@
 package IO::K8s::Cilium::V2::CiliumEnvoyConfigSpec;
 # ABSTRACT: CiliumEnvoyConfigSpec
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s backendServices => ['+IO::K8s::Cilium::V2::EnvoyConfigService'];

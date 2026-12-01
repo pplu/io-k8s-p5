@@ -1,6 +1,6 @@
 package IO::K8s::Cilium::V2::RedirectBackend;
 # ABSTRACT: RedirectBackend specifies backend configuration to redirect traffic to.
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s localEndpointSelector => 'Meta::V1::LabelSelector', { required => 'schema' };

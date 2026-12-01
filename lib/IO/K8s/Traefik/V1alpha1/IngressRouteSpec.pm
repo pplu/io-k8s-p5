@@ -1,6 +1,6 @@
 package IO::K8s::Traefik::V1alpha1::IngressRouteSpec;
 # ABSTRACT: IngressRouteSpec defines the desired state of IngressRoute.
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s entryPoints      => [Str];

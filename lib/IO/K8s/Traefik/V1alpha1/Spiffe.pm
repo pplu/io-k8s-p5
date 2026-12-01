@@ -1,6 +1,6 @@
 package IO::K8s::Traefik::V1alpha1::Spiffe;
 # ABSTRACT: Spiffe defines the SPIFFE configuration.
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s ids         => [Str];

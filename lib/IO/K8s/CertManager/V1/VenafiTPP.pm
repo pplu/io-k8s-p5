@@ -1,6 +1,6 @@
 package IO::K8s::CertManager::V1::VenafiTPP;
 # ABSTRACT: TPP specifies CyberArk Certificate Manager Self-Hosted configuration settings.
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s caBundle          => Str;

@@ -1,6 +1,6 @@
 package IO::K8s::Cilium::V2::HealthAddressingSpec;
 # ABSTRACT: HealthAddressing is the addressing information for health connectivity checking.
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s ipv4 => Str;

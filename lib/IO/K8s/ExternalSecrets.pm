@@ -1,6 +1,6 @@
 package IO::K8s::ExternalSecrets;
 # ABSTRACT: external-secrets CRD resource map provider for IO::K8s
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use Moo;
 with 'IO::K8s::Role::ResourceMap';
 

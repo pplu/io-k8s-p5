@@ -1,6 +1,6 @@
 package IO::K8s::ExternalSecrets::V1::ExternalSecretSpec;
 # ABSTRACT: ExternalSecretSpec defines the desired state of ExternalSecret.
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use utf8;
 use IO::K8s::Resource;
 

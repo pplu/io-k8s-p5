@@ -1,6 +1,6 @@
 package IO::K8s::Cilium::V2::AlibabaCloudENI;
 # ABSTRACT: ENI represents an AlibabaCloud Elastic Network Interface
-our $VERSION = '1.113';
+our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s 'instance-id'          => Str;
