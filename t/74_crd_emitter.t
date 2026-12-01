@@ -469,10 +469,14 @@ subtest 'k110: the flag fold is verified, never assumed' => sub {
     # onto the string path.
     # The pattern text is ASCII on purpose: a non-ASCII one takes the
     # string path on its own (k114), which would prove nothing about 'u'.
-    my $utf8_born = do { my $p = '^[0-9]+s$'; utf8::upgrade($p); qr/$p/ };
-    is((re::regexp_pattern($utf8_born))[1], 'u', 'fixture really does carry the implicit u flag');
-    like(IO::K8s::CRD::Emitter::_pattern_literal($utf8_born), qr{\Aqr/},
-        'an implicit u flag alone still renders as qr/.../');
+    # perl before 5.14 has no character-set flags, so there is no u to see.
+    SKIP: {
+        skip 'perl before 5.14 sets no u flag', 2 if $] < 5.014;
+        my $utf8_born = do { my $p = '^[0-9]+s$'; utf8::upgrade($p); qr/$p/ };
+        is((re::regexp_pattern($utf8_born))[1], 'u', 'fixture really does carry the implicit u flag');
+        like(IO::K8s::CRD::Emitter::_pattern_literal($utf8_born), qr{\Aqr/},
+            'an implicit u flag alone still renders as qr/.../');
+    }
 
     # Every modifier re::regexp_pattern actually reports (i m s x n a d l)
     # does have an inline spelling, so this drives the guard with a flag

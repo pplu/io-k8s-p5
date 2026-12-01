@@ -10,6 +10,9 @@ requires 'Import::Into';
 requires 'Package::Stash';
 requires 'namespace::clean';
 requires 'Net::IP';
+# croak ends its messages with a full stop, as die does, from 1.25 on
+# (perl 5.14 ships 1.20).
+requires 'Carp', '1.25';
 
 on 'test' => sub {
     requires 'Test::More';

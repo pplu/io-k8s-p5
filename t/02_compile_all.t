@@ -836,7 +836,7 @@ subtest 'k191: every core is_hash_of_str field is additionalProperties {type: st
                 push @unmatched, "$class.$attr";
                 next;
             }
-            $prop = $defs->{ ($prop->{'$ref'} =~ s{^#/definitions/}{}r) } // $prop if $prop->{'$ref'};
+            $prop = $defs->{ do { (my $name = $prop->{'$ref'}) =~ s{^#/definitions/}{}; $name } } // $prop if $prop->{'$ref'};
             my $ap = $prop->{additionalProperties};
             $checked++;
             my $ok = ref $ap eq 'HASH' && ($ap->{type} // '') eq 'string' && !$ap->{'$ref'};
@@ -907,7 +907,7 @@ subtest 'k196: every core scalar field has the kind its upstream property declar
             next if $prop->{'$ref'};
             $checked++;
             $numbers++ if ($prop->{type} // '') eq 'number';
-            push @wrong, "$class.$attr: declared " . ($flag =~ s/^is_//r)
+            push @wrong, "$class.$attr: declared " . do { (my $name = $flag) =~ s/^is_//; $name }
                 . ", upstream type " . ($prop->{type} // '(none)')
                 unless ($prop->{type} // '') eq $WANT{$flag};
         }

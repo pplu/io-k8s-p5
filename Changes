@@ -4,6 +4,10 @@ Revision history for IO-K8s
 
   - TO_JSON documents the int64 range on perls with 32-bit integers: values
     beyond about 10**15 there go out in exponent form.
+  - Requires Carp 1.25, from which croak ends its messages with a full stop
+    as die does (perl 5.14 ships 1.20).
+  - The test suite runs on perl 5.12 to 5.16 and on Windows with the temp
+    directory on another drive than the build directory.
 
 1.113     2026-12-01 03:22:46Z
 
