@@ -1,0 +1,18 @@
+---
+class: standard
+completed: 2026-12-02T03:53:24Z
+created: 2026-12-02T03:53:06Z
+id: 208
+priority: high
+started: 2026-12-02T03:53:24Z
+status: done
+tags:
+- tests
+- perl-versions
+title: Tests need Test::More 0.98, perl 5.10 ships 0.92
+updated: 2026-12-02T03:53:24Z
+---
+
+On perl 5.10 with its core Test::More 0.92, 139 of 154 test files die at compile time: subtest is unknown there. The cpanfile asked for Test::More without a version, so cpanm keeps 0.92. Done: test requires Test::More 0.98; the 1.114 tarball passes on perl 5.10 (Test::Deep 1.130, as the CPAN tester has it).
+
+2026-12-02 03:53 Fixed in 72f24740: perl 5.10 PASS, 154 files, 1643 tests.
