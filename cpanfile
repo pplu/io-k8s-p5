@@ -15,7 +15,8 @@ requires 'Net::IP';
 requires 'Carp', '1.25';
 
 on 'test' => sub {
-    requires 'Test::More';
+    # subtest without a plan of its own (perl 5.10 ships 0.92)
+    requires 'Test::More', '0.98';
     requires 'Test::Exception';
     requires 'Test::Deep';
     requires 'Path::Tiny';
