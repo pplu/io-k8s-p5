@@ -8,6 +8,16 @@ Revision history for IO-K8s
     as die does (perl 5.14 ships 1.20).
   - Requires Test::More 0.98 for the tests, which use subtest without a plan
     of its own (perl 5.10 ships 0.92).
+  - Requires perl 5.10, which the code has needed all along (use v5.10,
+    //); CPAN Testers on perl 5.8 now report NA instead of FAIL.
+  - Requires Moo 2.002002, the first release whose constructors croak: a
+    missing required argument is reported at the caller's line.
+  - Requires YAML::PP 0.023: before it to_yaml wrote equal booleans as an
+    anchor and an alias (served: &1 true / storage: *1).
+  - Requires JSON::PP, which to_yaml and IO::K8s::CRD->load take their
+    booleans from; perl ships it only from 5.14 on.
+  - Requires File::Temp 0.19 and Role::Tiny for the tests (perl 5.10.0
+    ships File::Temp 0.18, without newdir).
   - The test suite runs on perl 5.10 to 5.16 and on Windows with the temp
     directory on another drive than the build directory.
 
