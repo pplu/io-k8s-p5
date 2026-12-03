@@ -93,7 +93,7 @@ my $ga = $k8s->inflate({
 
 The wire `apiVersion` emitted by `TO_JSON` is derived from each
 class's package name via `IO::K8s::Role::APIObject` and an explicit
-group map covering the 15 groups whose CamelCase lc-form is not the
+group map covering the 17 groups whose CamelCase lc-form is not the
 upstream group name (e.g. `storagemigration` →
 `storagemigration.k8s.io`, `apiserverinternal` →
 `internal.apiserver.k8s.io`). Serialised manifests therefore carry the
@@ -131,7 +131,7 @@ my $cnp = $k8s->new_object('CiliumNetworkPolicy',
 
 ### Traefik (10 CRDs)
 
-`IO::K8s::Traefik` covers `traefik.io/v1alpha1`:
+`IO::K8s::Traefik` covers `traefik.io/v1alpha1` (upstream v3.7.12):
 
 ```perl
 my $k8s = IO::K8s->new(with => ['IO::K8s::Traefik']);
@@ -143,7 +143,7 @@ my $ir = $k8s->new_object('IngressRoute',
 
 ### cert-manager (6 CRDs)
 
-`IO::K8s::CertManager` covers `cert-manager.io/v1` and `acme.cert-manager.io/v1`:
+`IO::K8s::CertManager` covers `cert-manager.io/v1` and `acme.cert-manager.io/v1` (upstream v1.21.1):
 
 ```perl
 my $k8s = IO::K8s->new(with => ['IO::K8s::CertManager']);
@@ -177,7 +177,7 @@ my $gw = $k8s->new_object('Gateway',
 );
 ```
 
-### AgentSandbox (4 CRDs in 8 modules: v1alpha1 + v1beta1)
+### AgentSandbox (8 resource-map entries: 4 CRD Kinds in v1alpha1 + v1beta1)
 
 `IO::K8s::AgentSandbox` covers `agents.x-k8s.io/{v1alpha1,v1beta1}` and `extensions.agents.x-k8s.io/{v1alpha1,v1beta1}` (upstream v1.0.0; v1beta1 is the current upstream-served version — v1alpha1 was removed upstream at v1.0.0 and is kept here as a back-compat superset for clusters still on agent-sandbox v0.5.x):
 
@@ -394,8 +394,8 @@ use IO::K8s::APIObject
     resource_plural => 'staticwebsites';
 with 'IO::K8s::Role::Namespaced';
 
-k8s spec   => { Str => 1 };
-k8s status => { Str => 1 };
+k8s spec   => Opaque;
+k8s status => Opaque;
 1;
 ```
 
@@ -428,7 +428,7 @@ The full old-name list and the redirect target for each is in
 
 ## Migration notes
 
-If you are upgrading from a pre-1.100 release:
+If you are upgrading from an older release:
 
 - **1.000 → 1.105 (2026-08-08):** Kubernetes core moved from v1.31 to
   v1.36, the bundled CRD providers moved to their current upstream
@@ -437,12 +437,12 @@ If you are upgrading from a pre-1.100 release:
   The 76 `*List` classes were removed (two of them, the discovery Kinds
   `APIGroupList` and `APIResourceList`, are real classes again since
   1.106); the four stub-only namespaces above were dropped.
-- **1.105 → current:** `inflate()` now honours `apiVersion` for every
+- **1.105 → 1.108:** `inflate()` now honours `apiVersion` for every
   shipped multi-version Kind. `api_version()` now produces
   the correct wire `apiVersion` for `storagemigration.k8s.io` and
   `internal.apiserver.k8s.io`, so manifests serialised for these two
   groups are accepted by the API server.
-  The release between 1.105 and now also carried a substantial body of
+  The releases up to 1.108 also carried a substantial body of
   behaviour changes worth knowing about before upgrading:
   - **Upstream sync to v1.37** — 11 new Kinds, a new
     `IO::K8s::Api::Lifecycle` namespace, and ten fields upstream made
@@ -520,5 +520,5 @@ This code is distributed under the Apache 2 License. The full text of the licens
 - [IO::K8s::APIObject](https://metacpan.org/pod/IO::K8s::APIObject) - Top-level API-object setup and identity role
 - [IO::K8s::List](https://metacpan.org/pod/IO::K8s::List) - List-typed inflation (`PodList`, `ServiceList`, ...)
 - [IO::K8s::AutoGen](https://metacpan.org/pod/IO::K8s::AutoGen) - Generate classes at runtime from an OpenAPI schema
-- [IO::K8s::Deprecated](https://metacpan.org/pod/IO::K8s::Deprecated) - Redirects for class names removed in 1.000+
+- [IO::K8s::Deprecated](https://metacpan.org/pod/IO::K8s::Deprecated) - Redirects for class names IO::K8s no longer ships
 - [IO::K8s::Types::Net](https://metacpan.org/pod/IO::K8s::Types::Net) - Net::IP-backed type constraints
