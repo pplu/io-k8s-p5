@@ -6,13 +6,9 @@ requires 'Moo', '2.002002';
 requires 'Type::Tiny', '2.000000';
 requires 'Types::Standard';
 requires 'JSON::MaybeXS', '1.004000';
-# to_yaml and IO::K8s::CRD->load take their booleans from it; core only
-# from perl 5.14 on.
-requires 'JSON::PP';
 requires 'Module::Runtime';
 # Before 0.023 the dumper writes equal booleans as an anchor and an alias.
 requires 'YAML::PP', '0.023';
-requires 'Scalar::Util';
 requires 'Sub::Util', '1.40';
 requires 'Import::Into';
 requires 'Package::Stash';
@@ -27,7 +23,6 @@ on 'test' => sub {
     requires 'Test::More', '0.98';
     # File::Temp->newdir (perl 5.10.0 ships 0.18)
     requires 'File::Temp', '0.19';
-    requires 'Role::Tiny';
     requires 'Test::Exception';
     requires 'Test::Deep';
     requires 'Path::Tiny';

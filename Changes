@@ -14,10 +14,8 @@ Revision history for IO-K8s
     missing required argument is reported at the caller's line.
   - Requires YAML::PP 0.023: before it to_yaml wrote equal booleans as an
     anchor and an alias (served: &1 true / storage: *1).
-  - Requires JSON::PP, which to_yaml and IO::K8s::CRD->load take their
-    booleans from; perl ships it only from 5.14 on.
-  - Requires File::Temp 0.19 and Role::Tiny for the tests (perl 5.10.0
-    ships File::Temp 0.18, without newdir).
+  - Requires File::Temp 0.19 for the tests, which use newdir (perl 5.10.0
+    ships 0.18).
   - The test suite runs on perl 5.10 to 5.16 and on Windows with the temp
     directory on another drive than the build directory.
 
