@@ -1,0 +1,36 @@
+---
+claimed_at: 2026-12-04T11:47:09Z
+claimed_by: ct-1204
+class: standard
+completed: 2026-12-04T11:47:09Z
+created: 2026-12-04T09:03:36Z
+id: 210
+priority: high
+started: 2026-12-04T11:47:09Z
+status: done
+tags:
+- cpantesters
+- tests
+title: '1.112 CPAN Testers: the FAIL reports of IO-K8s-Deprecated 1.112'
+updated: 2026-12-04T11:47:09Z
+---
+
+IO-K8s-Deprecated 1.112 on CPAN Testers (2026-12-04): 8 FAIL, 150 PASS. The causes below are grouped by the first failing file and its first message; they are leads, not findings.
+
+Groups (count, first failing file :: first message; perl/OS):
+  5x t/02-name-guard.t :: at t/02-name-guard.t line N.
+     5.36.0/linux, 5.36.3/linux, 5.38.5/linux, 5.40.0/linux, 5.40.3/linux
+  3x t/03-name-guard-installed.t :: Result: FAIL
+     5.42.0/MSWin32, 5.42.3/MSWin32(2)
+
+Coordinator's reading: t/02-name-guard.t (all 8 reports): the guard counts every file in the installed IO-K8s .packlist as shipped by IO-K8s, but ExtUtils::Install reads the old .packlist and adds to it, so after an upgrade it still lists the *List classes IO-K8s dropped in 1.105 (99b23088). On a smoker that once had IO-K8s < 1.105 and now 1.112, the guard reports a collision that is not one. The guard must tell "the installed IO-K8s ships this name" from "an older IO-K8s once did". This card lives on the IO-K8s board because IO-K8s-Deprecated has none; the work is in the IO-K8s-Deprecated checkout.
+
+Done: every cause either fixed here (test red before, green after) or shown to be fixed on main already (name the commit) or a genuine platform limit (skip with reason, only there). Full suite green.
+
+2026-12-04 11:32 WIP (IO-K8s-Deprecated, branch ct-1204). Cause 1 (5x Linux, t/02-name-guard.t) confirmed: all 5 reports fail the same 78 names = the 74 *List + 4 classic-DRA classes IO-K8s 1.100 shipped. ExtUtils::Install 2.22 install() reads the old .packlist and writes it back extended (no pruning), so after 1.100 -> 1.112 the .packlist still lists them and the guard calls them collisions. Reproduced locally with real ExtUtils::Install (fake 1.100 with PodList, then 1.113 without): guard fails with the smokers' message. Discriminator verified: every module of the IO-K8s 1.108/1.112 tarballs and of the installed 1.113 (1934 files) carries exactly the release's $VERSION, so a listed file counts as shipped only when it carries the installed IO::K8s's version. Cause 2 (3x Windows, t/03): t/03 picks its victim via File::Spec->abs2rel, which returns backslash paths on Win32, so m{^IO/K8s/} never matches -> BAIL_OUT 'no tombstone found in lib/'. Next Win32 traps in the same test: PERL5LIB joined with ':' (Win32 uses ';'), and 'cd "$dist" &&' does not switch drives in cmd.exe (build on E:, TEMP on C:).
+
+2026-12-04 11:35 Cause 1 fixed: c434f35 (branch ct-1204 in IO-K8s-Deprecated). t/02-name-guard.t, installed mode: a .packlist-listed file counts as shipped only when it carries the installed IO::K8s's $VERSION (every IO-K8s release stamps it into every module; verified on the 1.108/1.112 tarballs and the installed 1.113, 1934/1934). Decision: a listed file a tombstone overwrote shows nothing of IO-K8s (could be shipped now or left by an older release), so that one comparison is SKIPPED with the reason instead of failing -- the tree holds no evidence either way; a version-only rule would misfire there because both dists release in step (Deprecated 1.112 tombstone == IO-K8s 1.112). Claim replaced in t/03: 'a class file the .packlist lists IS shipped -- collision' was the bug itself; now 'listed AND carries the installed version -- collision', plus new cases 'listed, older version -- no collision' and 'listed, tombstone -- skipped with reason'. Red before (4/11 failed in t/03 against the old guard), green after. Real ExtUtils::Install repro (1.100 with PodList -> 1.113 without) failed before, passes after. Suite green: prove -lr t/ 1137 tests, default and with IO_K8S_LIB=io-k8s-p5 checkout. Changes entry added (repo precedent: the 1.112 entry documents the guard rule).
+
+2026-12-04 11:44 Cause 2 fixed: e462f28. All 3 Windows reports bail in t/03 with 'no tombstone found in lib/' (t/02 skips there, no IO::K8s installed). t/03 chose its victim from File::Spec->abs2rel output, which is 'IO\K8s\...' on MSWin32, so m{^IO/K8s/} never matched. Reproduced on Linux by making File::Spec->abs2rel answer with File::Spec::Win32 rules (PERL5OPT preload): old t/03 -> 'Bail out! no tombstone found in lib/', new t/03 -> 11/11 ok. Same commit removes the next two Win32 traps in that test: PERL5LIB is joined with $Config{path_sep} (';' on Win32, was ':'), and the guard runs by absolute path without 'cd' (cmd.exe cd does not switch drives; one smoker builds on E: with TEMP on C:). Test-only, no Changes entry. Not run on real Windows here -- needs the Windows smoker. Suite: prove -lr t/ 1137 ok (default, and IO_K8S_LIB=io-k8s-p5 checkout), perl:5.20.3 container 1137 ok.
+
+2026-12-04 11:45 Also found: from a worktree at <repo>/.claude/worktrees/<name>, t/02-name-guard.t's sibling-checkout search (three dirname levels up) does not reach ../io-k8s-p5, so the guard silently falls back to an installed IO::K8s (here 1.113) instead of the checkout; set IO_K8S_LIB=../io-k8s-p5/lib when running from such a worktree, or widen the search. Not changed.
