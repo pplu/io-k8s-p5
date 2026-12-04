@@ -4,7 +4,6 @@ requires 'perl', '5.010';
 # constructor).
 requires 'Moo', '2.002002';
 requires 'Type::Tiny', '2.000000';
-requires 'Types::Standard';
 requires 'JSON::MaybeXS', '1.004000';
 requires 'Module::Runtime';
 # Before 0.023 the dumper writes equal booleans as an anchor and an alias.
@@ -25,9 +24,5 @@ on 'test' => sub {
     requires 'File::Temp', '0.19';
     requires 'Test::Exception';
     requires 'Test::Deep';
-    requires 'Path::Tiny';
-};
-
-on 'develop' => sub {
     requires 'Path::Tiny';
 };
