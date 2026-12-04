@@ -79,13 +79,8 @@ __END__
 
 =head1 SYNOPSIS
 
-    package My::TraefikMiddlewareTCP;
-    use IO::K8s::APIObject
-        api_version     => 'traefik.io/v1alpha1',
-        resource_plural => 'middlewaretcps';
-    with 'IO::K8s::Role::MiddlewareTCPBuilder';
+    use IO::K8s;
 
-    package main;
     my $k8s = IO::K8s->new(with => ['IO::K8s::Traefik']);
     my $mw = $k8s->new_object('MiddlewareTCP',
         metadata => { name => 'db-guard', namespace => 'default' },

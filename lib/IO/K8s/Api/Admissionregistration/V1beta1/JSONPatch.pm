@@ -49,7 +49,7 @@ CEL expressions have access to the contents of the API request, organized into C
 
 - 'object' - The object from the incoming request. The value is null for DELETE requests.
 - 'oldObject' - The existing object. The value is null for CREATE requests.
-- 'request' - Attributes of the API request (L<AdmissionRequest|/pkg/apis/admission/types.go#AdmissionRequest>).
+- 'request' - Attributes of the API request (L<AdmissionRequest|https://github.com/kubernetes/kubernetes/blob/master/pkg/apis/admission/types.go>).
 - 'params' - Parameter resource referred to by the policy binding being evaluated. Only populated if the policy has a ParamKind.
 - 'namespaceObject' - The namespace object that the incoming object belongs to. The value is null for cluster-scoped resources.
 - 'variables' - Map of composited variables, from its name to its lazily evaluated value. For example, a variable named 'foo' can be accessed as 'variables.foo'.

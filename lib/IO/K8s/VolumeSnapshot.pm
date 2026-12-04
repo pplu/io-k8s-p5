@@ -76,6 +76,8 @@ __END__
 
 =synopsis
 
+    use IO::K8s;
+
     my $k8s = IO::K8s->new(with => ['IO::K8s::VolumeSnapshot']);
 
     my $vs = $k8s->new_object('VolumeSnapshot',

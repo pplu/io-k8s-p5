@@ -9,10 +9,6 @@ __END__
 
 =encoding UTF-8
 
-=head1 NAME
-
-IO::K8s::Role::Namespaced - Role for Kubernetes resources that live in a namespace
-
 =head1 SYNOPSIS
 
     package IO::K8s::Api::Core::V1::Pod;

@@ -47,6 +47,8 @@ __END__
 
 =head1 SYNOPSIS
 
+    use IO::K8s;
+
     my $k8s = IO::K8s->new(with => ['IO::K8s::PrometheusOperator']);
 
     my $prom = $k8s->new_object('Prometheus',
@@ -103,9 +105,10 @@ C<Prometheus> and C<Prometheus>'s embedded C<Thanos> sidecar spec),
 C<ObjectReference> (C<Prometheus>'s C<excludedFromEnforcement>) and
 C<HostPort> (Alertmanager's C<alertmanagerConfiguration.global.smtp.smartHost>)
 -- coincidentally share a JSON key set with an unrelated shipped class
-(C<Core::V1::HTTPHeader>, C<GatewayAPI>'s C<ParentReference> by way of
-L<IO::K8s::Api::Networking::V1::ParentReference>, and
-C<Core::V1::TCPSocketAction> respectively) and were hand-written instead of
+(C<Core::V1::HTTPHeader>, the core C<networking.k8s.io> C<ParentReference>
+L<IO::K8s::Api::Networking::V1::ParentReference> -- C<group>, C<name>,
+C<namespace>, C<resource>, unrelated to Gateway API's own C<ParentReference> --
+and C<Core::V1::TCPSocketAction> respectively) and were hand-written instead of
 left on L<IO::K8s::AutoGen>'s structural reuse match, which does not compare
 required-ness or the actual upstream type identity -- see L<IO::K8s::PrometheusOperator::V1::Argument>,
 L<IO::K8s::PrometheusOperator::V1::ObjectReference> and
@@ -123,7 +126,7 @@ Alertmanager, Prometheus, ServiceMonitor, PodMonitor, Probe, PrometheusRule
 
 ScrapeConfig
 
-=head1 SEE ALSO
+=seealso
 
 L<IO::K8s>
 

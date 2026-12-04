@@ -17,13 +17,22 @@ use IO::K8s::Role::Resource ();
 
 =head1 SYNOPSIS
 
+    use IO::K8s::CRD;
+    use IO::K8s::CRD::Emitter;
+
+    # $crd: one CRD hashref, e.g. IO::K8s::CRD->load('middlewares.yaml')->[0]
     my $classes = IO::K8s::CRD->generate($crd, 'IO::K8s::_SUGGEST');
+    my $root    = $classes->{'traefik.io/v1alpha1'};   # the generated Kind class
     my $emitter = IO::K8s::CRD::Emitter->new(
         base  => 'IO::K8s::Traefik::V1alpha1',
         names => { "$root\::Spec::RateLimit" => 'RateLimit' },   # D6: upstream Go type names
     );
-    my $files = $emitter->render($classes->{'traefik.io/v1alpha1'});
+    my $files = $emitter->render($root);
     # { 'IO/K8s/Traefik/V1alpha1/Middleware.pm' => "package ...", ... }
+
+    # only after render(): package_for needs the root render() remembered
+    my $package = $emitter->package_for("$root\::Spec::RateLimit");
+    # 'IO::K8s::Traefik::V1alpha1::RateLimit'
 
 =head1 DESCRIPTION
 
@@ -102,8 +111,9 @@ Whether the root Kind's C<subresources> -- what the generated class took
 from its CRD version, see L<IO::K8s::APIObject> -- are rendered as the
 C<subresources> import parameter. Defaults to true, so a rendered
 class declares them and its C<to_crd> writes them back.
-C<maint/crd-drift-check.pl --check> renders with this false while the
-shipped provider classes declare no subresources yet.
+C<maint/crd-drift-check.pl> renders with this default (true), which is what
+the shipped provider classes that declare C<subresources> are compared
+against; pass a false value to render a root Kind without them.
 
 =cut
 
@@ -137,6 +147,11 @@ by the generated class's own (possibly hash-shortened) Perl name, else
 L</overlay>'s C<names> when listed there by logical path, otherwise
 L</base> plus the class's path segments below its Kind joined together
 (the Kind itself for the root).
+
+Call L</render> first: the root Kind it was given is what the package name is
+worked out against, so C<package_for> before any C<render> croaks
+C<package_for needs a render() first>. After a C<render> the root stays
+remembered, so the method can be asked about any class of that tree.
 
 An overlay C<names> value that carries C<::> is used verbatim as an
 absolute package (a leading C<+> is stripped) rather than joined below

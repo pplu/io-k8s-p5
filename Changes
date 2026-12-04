@@ -18,6 +18,24 @@ Revision history for IO-K8s
     ships 0.18).
   - The test suite runs on perl 5.10 to 5.16 and on Windows with the temp
     directory on another drive than the build directory.
+  - Every SYNOPSIS runs as written and does what its comments say. Among
+    others those of Types, CRD, Resource, AgentSandbox and the
+    NetworkPolicy, Loadbalanced and Routable roles died, and the Types::Net
+    cidr_contains example returned false. The provider SYNOPSES load IO::K8s.
+  - IO::K8s, Resource, Types, AutoGen, Manifest, Role::Namespaced and
+    Role::ResourceMap carry NAME, AUTHORS and COPYRIGHT once each; IO::K8s
+    had two of each, naming different copyright holders.
+  - The IO::K8s POD shows Kind disambiguation with Gateway API HTTPRoute at
+    v1 and v1beta1; its examples used a Cilium NetworkPolicy Kind that does
+    not exist.
+  - Newly documented: default_resource_map, class_prefixes, the AutoGen
+    option reuse_core_except, the IntOrStr, Quantity and Time semantics, and
+    the errors api_version, kind and resource_plural give on an argument.
+  - Corrected in the POD: List's item_class is a constructor argument, not
+    an accessor; GatewayClass is cluster-scoped; the Cilium and cert-manager
+    class and Kind counts; ExternalSecrets conditions have their own
+    classes; dead links to Net::IP::Error, IO::K8s::APIObject/save and the
+    upstream AdmissionRequest.
 
 1.113     2026-12-01 03:22:46Z
 

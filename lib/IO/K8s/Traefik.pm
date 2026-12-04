@@ -52,6 +52,8 @@ __END__
 
 =head1 SYNOPSIS
 
+    use IO::K8s;
+
     my $k8s = IO::K8s->new(with => ['IO::K8s::Traefik']);
 
     my $ir = $k8s->new_object('IngressRoute',

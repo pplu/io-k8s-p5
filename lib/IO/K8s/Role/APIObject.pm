@@ -480,9 +480,11 @@ derived from the first ancestor in a known namespace.
     $deployment->api_version;  # "apps/v1"
 
 Derived identity, not a writable field: passing an argument croaks
-rather than silently rebinding. CRD classes installed via
-L<IO::K8s::APIObject/api_version> install a fixed-value method with the
-same contract -- see there for the precise error message.
+rather than silently rebinding, with the message
+C<< IO::K8s::Role::APIObject->api_version is derived from the class name and cannot be set >>.
+A CRD class that passes C<api_version> to C<use IO::K8s::APIObject>
+(see L<IO::K8s::APIObject>) gets a fixed-value method with the same
+contract; its message is C<api_version is fixed for this class and cannot be set>.
 
 =cut
 
@@ -553,9 +555,11 @@ registered as C<+Widget>.
     $deployment->kind;  # "Deployment"
 
 Derived identity, not a writable field: passing an argument croaks
-rather than silently rebinding. Auto-generated CRD classes
-install a fixed-value method with the same contract -- see
-L<IO::K8s::AutoGen> for the precise error message.
+rather than silently rebinding, with the message
+C<< IO::K8s::Role::APIObject->kind is derived from the class name and cannot be set >>.
+Auto-generated CRD classes (see L<IO::K8s::AutoGen>) install a fixed-value
+method with the same contract; its message is
+C<kind is fixed for this class and cannot be set>.
 
 =cut
 
@@ -628,9 +632,11 @@ CRD classes declare their own, which always wins over the built-in table:
         resource_plural => 'staticwebsites';
 
 Derived identity, not a writable field: passing an argument croaks
-rather than silently rebinding. CRD classes installed via
-L<IO::K8s::APIObject/resource_plural> install a fixed-value method with
-the same contract -- see there for the precise error message.
+rather than silently rebinding, with the message
+C<< IO::K8s::Role::APIObject->resource_plural is derived from the class name and cannot be set >>.
+A CRD class that passes C<resource_plural> to C<use IO::K8s::APIObject>
+(see L<IO::K8s::APIObject>) gets a fixed-value method with the same
+contract; its message is C<resource_plural is fixed for this class and cannot be set>.
 
 =cut
 

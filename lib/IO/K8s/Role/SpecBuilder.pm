@@ -334,7 +334,7 @@ sub _sb_fresh {
 #
 # Every spec_* entry point comes through here, so this is also the one
 # place that has to answer for a consumer with no `spec` field at all --
-# 32 of the shipped Kinds carry none (ConfigMap, Secret, Endpoints, the
+# 35 of the shipped Kinds carry none (ConfigMap, Secret, Endpoints, the
 # four RBAC kinds, ...). Since the role is composed onto every APIObject
 # rather than only onto CRD classes (k103) they all have the spec_*
 # methods, and without this guard the first thing such a call hits is
@@ -764,7 +764,7 @@ class without it failed at the first C<spec_*> call rather than at
 composition time; those roles now C<require> the C<spec_*> methods they
 use, which is only correct because every APIObject has them.
 
-A Kind that declares no C<spec> field at all -- 32 of the shipped ones,
+A Kind that declares no C<spec> field at all -- 35 of the 241 shipped Kind classes,
 carrying C<data>/C<rules>/C<subjects> instead: C<ConfigMap>, C<Secret>,
 C<Endpoints>, the four RBAC kinds, ... -- still has the methods, and
 every one of them croaks

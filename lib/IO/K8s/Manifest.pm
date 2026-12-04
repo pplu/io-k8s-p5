@@ -200,10 +200,6 @@ __END__
 
 =encoding UTF-8
 
-=head1 NAME
-
-IO::K8s::Manifest - Internal collector for loading .pk8s manifest files
-
 =head1 DESCRIPTION
 
 This is an internal class used by L<IO::K8s/load> to load C<.pk8s> manifest

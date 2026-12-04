@@ -140,13 +140,8 @@ __END__
 
 =head1 SYNOPSIS
 
-    package My::TraefikMiddleware;
-    use IO::K8s::APIObject
-        api_version     => 'traefik.io/v1alpha1',
-        resource_plural => 'middlewares';
-    with 'IO::K8s::Role::MiddlewareBuilder';
+    use IO::K8s;
 
-    package main;
     my $k8s = IO::K8s->new(with => ['IO::K8s::Traefik']);
     my $mw = $k8s->new_object('Middleware',
         metadata => { name => 'api-limits', namespace => 'default' },

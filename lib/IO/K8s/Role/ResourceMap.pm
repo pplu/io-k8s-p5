@@ -11,10 +11,6 @@ __END__
 
 =encoding UTF-8
 
-=head1 NAME
-
-IO::K8s::Role::ResourceMap - Role for packages that provide a Kubernetes resource map
-
 =head1 SYNOPSIS
 
     package IO::K8s::Cilium;
@@ -24,7 +20,8 @@ IO::K8s::Role::ResourceMap - Role for packages that provide a Kubernetes resourc
     sub resource_map {
         return {
             CiliumNetworkPolicy => '+IO::K8s::Cilium::V2::CiliumNetworkPolicy',
-            NetworkPolicy       => '+IO::K8s::Cilium::V2::NetworkPolicy',
+            CiliumClusterwideNetworkPolicy =>
+                '+IO::K8s::Cilium::V2::CiliumClusterwideNetworkPolicy',
         };
     }
 

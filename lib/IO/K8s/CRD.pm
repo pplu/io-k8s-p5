@@ -43,18 +43,37 @@ my $CRD_CLASS = 'IO::K8s::ApiextensionsApiserver::Pkg::Apis::Apiextensions::V1::
     $k8s->add_crd('crds/knobs.yaml');          # a path, YAML/JSON text, a hashref,
                                                # a CustomResourceDefinition object,
                                                # or an arrayref of those
-    my $knob = $k8s->new_object('Knob', ...);   # storage version
-    my $old  = $k8s->new_object('opts.example.com/v1alpha1/Knob', ...);
+    my $knob = $k8s->new_object('Knob',                              # storage version
+        metadata => { name => 'dial', namespace => 'default' });
+    my $old  = $k8s->new_object('opts.example.com/v1alpha1/Knob',
+        metadata => { name => 'dial', namespace => 'default' });
 
     # The pieces, for callers that want them separately:
     my $crds     = IO::K8s::CRD->load($input);            # plain hashrefs
     my $versions = IO::K8s::CRD->served_versions($crds->[0]);
     my $classes  = IO::K8s::CRD->generate($crds->[0], 'My::Namespace');
 
-    # Class-to-CRD (D9), the other direction:
-    my $crd = My::StaticWebSite->to_crd;                                   # single-version
-    my $crd = IO::K8s::CRD->new(                                           # multi-version
-        classes => [ My::StaticWebSite::V1beta1, My::StaticWebSite::V1 ],
+    # Class-to-CRD (D9), the other direction. One class per API version;
+    # the Kind is the last segment of the class name, so the classes of
+    # one CRD end in the same name and differ in the segments before it:
+    package My::V1beta1::StaticWebSite;
+    use IO::K8s::APIObject
+        api_version     => 'homelab.example.com/v1beta1',
+        resource_plural => 'staticwebsites';
+    with 'IO::K8s::Role::Namespaced';
+    k8s spec => Opaque;
+
+    package My::V1::StaticWebSite;
+    use IO::K8s::APIObject
+        api_version     => 'homelab.example.com/v1',
+        resource_plural => 'staticwebsites';
+    with 'IO::K8s::Role::Namespaced';
+    k8s spec => Opaque;
+
+    package main;
+    my $single = My::V1::StaticWebSite->to_crd;                            # single-version
+    my $multi  = IO::K8s::CRD->new(                                        # multi-version
+        classes => [ 'My::V1beta1::StaticWebSite', 'My::V1::StaticWebSite' ],
         storage => 'v1',
     );
 
@@ -206,7 +225,9 @@ $api_version } >>. C<%opts> is forwarded to
 L<IO::K8s::AutoGen/get_or_generate> as-is; C<reuse_core> (D5, default 1) is
 the option most callers touch, controlling whether a nested schema that
 matches a shipped core class's shape is typed as that class instead of a
-generated nested one. The storage version is the one the manifest marks; when
+generated nested one; C<reuse_core_except> (a hashref of nested-class paths
+such as C<< { 'Spec::Foo' => 1 } >>) keeps reuse on but suppresses it at
+those paths, see L<IO::K8s::AutoGen/get_or_generate($def_name, $schema, $all_defs, $namespace)>. The storage version is the one the manifest marks; when
 none is marked (an invalid manifest, but a common one in hand-written
 fixtures) the last served version is used. Each class carries the CRD's
 C<kind>, C<names.plural> and scope, and every object with C<properties>

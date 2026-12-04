@@ -607,8 +607,8 @@ sub to_yaml {
 
 Returns the YAML document for the object as a character string (not encoded
 bytes), suitable for C<kubectl apply -f> once written out as UTF-8;
-L<IO::K8s::APIObject/save> does that encoding. Thin wrapper over L</TO_YAML>; provided so the role offers both
-C<TO_JSON> and L<IO::K8s::APIObject/save> a single canonical entry
+L<IO::K8s::Role::APIObject/save> does that encoding. Thin wrapper over L</TO_YAML>; provided so the role offers both
+C<TO_JSON> and C<TO_YAML> a single canonical entry
 point.
 
 =cut
@@ -682,7 +682,7 @@ sub from_json {
 
     my $diff = IO::K8s::Api::Core::V1::Pod->compare_to_schema($swagger_def);
 
-Drift detector used by L<maint/spec-drift-check.pl> and other coverage
+Drift detector used by C<maint/spec-drift-check.pl> and other coverage
 checks. Compares this class's declared attributes against an OpenAPI
 schema hashref (one entry from a C<swagger.json>) and returns a hashref:
 

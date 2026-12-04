@@ -1934,10 +1934,6 @@ sub generated_classes {
 
 __END__
 
-=head1 NAME
-
-IO::K8s::AutoGen - Dynamically generate IO::K8s classes from OpenAPI schema
-
 =head1 SYNOPSIS
 
     use IO::K8s::AutoGen;
@@ -1983,7 +1979,7 @@ design) into the generated class, through the same C<k8s> option hash a
 hand-written class would use (see L<IO::K8s::Resource/k8s>): the schema's
 C<required> list becomes the field's C<< required => 'schema' >> option, so a
 generated class records which fields the schema demands -- available to
-C<to_crd> and to L<IO::K8s::Resource/_k8s_attr_info> -- without enforcing
+C<to_crd> and to the C<_k8s_attr_info> registry reader -- without enforcing
 them at construction. An OpenAPI-required field can still be absent from a
 real cluster document (a server-side default, a status object not yet
 populated), and rejecting it at C<inflate> would reject valid data; use
@@ -2086,7 +2082,9 @@ a new nested one (D5, C<reuse_core>, default on): a CRD's inline
 C<LabelSelector> or C<HTTPHeader>-shaped struct becomes the real IO::K8s
 class rather than a per-provider copy. C<get_or_generate>'s C<< reuse_core
 => 0 >> option turns this off and restores the pre-D5 behavior (every
-inline object becomes its own nested class, per D10 above).
+inline object becomes its own nested class, per D10 above); C<<
+reuse_core_except => { $path => 1 } >> keeps reuse on but suppresses it at
+the named places only.
 
 A name match alone is not enough to reuse a class -- it only decides which
 classes L</"core_class_for_shape(\@json_keys)"> lists as candidates. The reuse decision
@@ -2166,6 +2164,20 @@ top-level object (C<< api_version => ..., kind => ..., resource_plural =>
 ..., is_namespaced => ... >>); the generated class then also composes
 L<IO::K8s::Role::APIObject>. C<< reuse_core => 0|1 >> (default 1) controls
 D5's core-class reuse; see above.
+
+C<< reuse_core_except => { 'Spec::Foo' => 1, ... } >> is a hashref of
+logical nested-class paths at which core-class reuse is suppressed even
+with C<reuse_core> on, so a provider's own named type is generated where
+its shape happens to match a shipped core class (a provider whose C<Argument>
+type has the shape of C<Core::V1::HTTPHeader>, say). A path is
+root-relative and C<::>-joined, the same key space L</"class_path($class)">
+reports: the property names from the top-level Kind down, with C<Item>
+appended to the last segment for array items and C<Value> for map values
+(C<Spec::SolversItem>). Only the named places are affected; every other
+nested object is reused as before. The option has no effect with C<<
+reuse_core => 0 >>, which already generates every inline object, and it is
+carried down into the nested classes the run generates. Absent or empty,
+reuse behaves exactly as without it.
 
 When C<api_version> (or C<kind> / C<resource_plural>) is supplied, the
 generated class installs fixed-value methods for each. These are fixed
@@ -2253,7 +2265,7 @@ rather than handing back a half-typed package or silently rebuilding it.
 This failure record survives L</clear_cache()>; the only way to retry is to
 load a repaired schema into a fresh C<IO::K8s> instance, which gets its own
 AutoGen namespace and so a class name the earlier failure never touched.
-C<add_crd> in L<IO::K8s::CRD>, which calls this function, inherits the same
+C<add_crd> in L<IO::K8s/add_crd>, which calls this function, inherits the same
 contract: a CRD that fails to generate stays failed for that C<IO::K8s>
 instance.
 

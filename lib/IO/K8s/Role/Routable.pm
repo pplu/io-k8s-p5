@@ -317,7 +317,7 @@ __END__
 
     package My::Route;
     use IO::K8s::APIObject api_version => 'gateway.networking.k8s.io/v1';
-    k8s spec => HashRef[Str];
+    k8s spec => Opaque;
     with 'IO::K8s::Role::Routable';
 
     sub _route_format { 'gateway' }   # or 'traefik', 'ingress'
@@ -387,8 +387,9 @@ therefore retain their natural top-to-bottom manifest order.
 =head2 _route_format
 
 Must return C<'gateway'>, C<'traefik'>, or C<'ingress'>. The role
-dispatches all method bodies on this answer; a missing or unknown value
-is treated as a no-op.
+C<requires> it, so a class that does not implement it fails at composition
+time. The role dispatches all method bodies on this answer; a value other
+than those three is treated as a no-op.
 
 =head1 SEE ALSO
 

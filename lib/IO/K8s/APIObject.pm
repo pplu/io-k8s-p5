@@ -15,6 +15,7 @@ use Carp qw( croak );
     # Built-in API object (api_version/kind derived from class name):
     package IO::K8s::Api::Core::V1::Pod;
     use IO::K8s::APIObject;
+    with 'IO::K8s::Role::Namespaced';
 
     k8s spec => 'Core::V1::PodSpec';
     k8s status => 'Core::V1::PodStatus';

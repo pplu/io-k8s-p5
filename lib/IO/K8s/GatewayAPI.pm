@@ -68,6 +68,8 @@ __END__
 
 =head1 SYNOPSIS
 
+    use IO::K8s;
+
     my $k8s = IO::K8s->new(with => ['IO::K8s::GatewayAPI']);
 
     my $gw = $k8s->new_object('Gateway',
@@ -148,8 +150,9 @@ by default.
 
 C<ReferenceGrant> (namespaced) is the storage version here, so the short name
 C<ReferenceGrant> resolves to this class -- same purpose as described above.
-C<Gateway>, C<GatewayClass> and C<HTTPRoute> (namespaced) are also served at v1beta1
-upstream but v1 is their storage version, so these three are reachable only via their
+C<Gateway> and C<HTTPRoute> (namespaced) and C<GatewayClass> (cluster-scoped) are also
+served at v1beta1 upstream but v1 is their storage version, so these three are
+reachable only via their
 domain-qualified names (C<gateway.networking.k8s.io/v1beta1/Gateway>,
 C<gateway.networking.k8s.io/v1beta1/GatewayClass>,
 C<gateway.networking.k8s.io/v1beta1/HTTPRoute>) -- again, same purpose as their v1

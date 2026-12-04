@@ -53,11 +53,20 @@ __END__
 
 =head1 SYNOPSIS
 
+    use IO::K8s;
+
     my $k8s = IO::K8s->new(with => ['IO::K8s::AgentSandbox']);
 
     my $sandbox = $k8s->new_object('Sandbox',
         metadata => { name => 'my-sandbox', namespace => 'default' },
-        spec => { ... },
+        spec => {
+            shutdownPolicy => 'Retain',
+            podTemplate    => {
+                spec => {
+                    containers => [ { name => 'agent', image => 'agent:latest' } ],
+                },
+            },
+        },
     );
 
     print $sandbox->to_yaml;
