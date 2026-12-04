@@ -1,0 +1,19 @@
+---
+class: standard
+created: 2026-12-04T06:55:55Z
+id: 209
+priority: low
+status: backlog
+tags:
+- crd
+- providers
+title: reuse_core shape match picks misnamed core classes in provider types
+updated: 2026-12-04T06:55:55Z
+---
+
+Found during the POD audit (2026-12-04). Provider fields reuse a shipped core class by shape alone, so a field ends up typed as an unrelated core class with the same fields, while a correctly named core class exists:
+
+- CertManager/V1/ACMEChallengeSolverHTTP01IngressPodSecurityContext: seccompProfile => Core::V1::AppArmorProfile (Core::V1::SeccompProfile exists), sysctls => [Core::V1::HTTPHeader] (Core::V1::Sysctl exists).
+- Traefik/V1alpha1: middlewares and parentRefs => [Core::V1::SecretReference] (Chain, IngressRouteSpec, LoadBalancerSpec, Mirroring, MirrorService); the Traefik POD documents it that way.
+
+Wire output is identical (same shape), so nothing breaks; the class names in POD, ref() and isa checks are misleading. Question for the worker: should reuse_core prefer a name match (upstream Go type name) over the first shape match, or should these be per-provider classes as the condition classes became in k142? Check other providers for the same pattern.
