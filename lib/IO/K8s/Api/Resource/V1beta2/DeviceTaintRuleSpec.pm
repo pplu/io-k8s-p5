@@ -11,7 +11,7 @@ DeviceSelector defines which device(s) the taint is applied to. All selector cri
 
 =cut
 
-k8s taint => 'Resource::V1::DeviceTaint', 'required';
+k8s taint => 'Resource::V1beta2::DeviceTaint', 'required';
 
 =attr taint
 
