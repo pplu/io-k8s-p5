@@ -8,7 +8,9 @@ k8s digits           => Int;
 k8s encoding         => Str, { enum => [qw(base64 base64url base32 hex raw)], default => 'raw' };
 k8s length           => Int, { required => 'schema', default => 24 };
 k8s noUpper          => Bool, { required => 'schema', default => 0 };
+k8s prefix           => Str;
 k8s secretKeys       => [Str];
+k8s suffix           => Str;
 k8s symbolCharacters => Str;
 k8s symbols          => Int;
 
@@ -50,10 +52,24 @@ Set NoUpper to disable uppercase characters
 
 =cut
 
+=attr prefix
+
+Prefix is prepended to every generated password after encoding.
+It is not counted in length or subject to the character settings.
+
+=cut
+
 =attr secretKeys
 
 SecretKeys defines the keys that will be populated with generated passwords.
 Defaults to "password" when not set.
+
+=cut
+
+=attr suffix
+
+Suffix is appended to every generated password after encoding.
+It is not counted in length or subject to the character settings.
 
 =cut
 

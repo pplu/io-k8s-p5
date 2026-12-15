@@ -4,7 +4,7 @@ our $VERSION = '1.114';
 use Moo;
 with 'IO::K8s::Role::ResourceMap';
 
-sub upstream_version { 'v2.10.0' }  # external-secrets/external-secrets
+sub upstream_version { 'v2.15.0' }  # external-secrets/external-secrets
 
 # Upstream CRD manifests for the pinned upstream_version, consumed by
 # maint/crd-drift-check.pl. Data only -- no fetching happens here. `base`
@@ -115,7 +115,7 @@ Custom Resource Definitions. Registers 25 C<resource_map> entries: six
 Kinds in C<external-secrets.io> and 19 Kinds in
 C<generators.external-secrets.io/v1alpha1> (see
 L</"Included Kinds (generators.external-secrets.io/v1alpha1)"> below),
-matching upstream external-secrets v2.10.0.
+matching upstream external-secrets v2.15.0.
 
 C<generators.external-secrets.io> is a separate upstream API group (Go
 package C<apis/generators/v1alpha1>, not C<apis/externalsecrets/*>) from

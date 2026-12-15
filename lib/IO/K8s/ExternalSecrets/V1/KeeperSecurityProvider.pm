@@ -4,7 +4,7 @@ our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s authRef            => '+IO::K8s::ExternalSecrets::V1::SecretKeySelector', { required => 'schema' };
-k8s folderID           => Str, { required => 'schema' };
+k8s folderID           => Str;
 k8s getByTitleFallback => Bool;
 
 =attr authRef

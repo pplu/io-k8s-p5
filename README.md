@@ -229,7 +229,7 @@ my $group = $k8s->new_object('VolumeGroupSnapshot',
 
 ### External Secrets (25 resource-map entries)
 
-`IO::K8s::ExternalSecrets` covers `external-secrets.io/v1` (ExternalSecret, SecretStore, ClusterSecretStore, ClusterExternalSecret), `external-secrets.io/v1alpha1` (PushSecret, ClusterPushSecret), and 19 Kinds in `generators.external-secrets.io/v1alpha1` (including ClusterGenerator) (upstream v2.10.0). `ClusterSecretStore`, `ClusterExternalSecret`, `ClusterPushSecret` and `ClusterGenerator` are cluster-scoped:
+`IO::K8s::ExternalSecrets` covers `external-secrets.io/v1` (ExternalSecret, SecretStore, ClusterSecretStore, ClusterExternalSecret), `external-secrets.io/v1alpha1` (PushSecret, ClusterPushSecret), and 19 Kinds in `generators.external-secrets.io/v1alpha1` (including ClusterGenerator) (upstream v2.15.0). `ClusterSecretStore`, `ClusterExternalSecret`, `ClusterPushSecret` and `ClusterGenerator` are cluster-scoped:
 
 ```perl
 my $k8s = IO::K8s->new(with => ['IO::K8s::ExternalSecrets']);

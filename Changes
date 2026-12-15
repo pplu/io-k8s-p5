@@ -2,6 +2,12 @@ Revision history for IO-K8s
 
 {{$NEXT}}
 
+  - ExternalSecrets tracks external-secrets v2.15.0: Password prefix and suffix,
+    GithubAccessToken appIDRef and installIDRef, Conjur azure, gcp and iam
+    authentication, Barbican application credentials with authType. The
+    fields v2.15.0 no longer requires (GithubAccessToken appID and
+    installID, Barbican auth username and password, KeeperSecurity folderID)
+    are optional here as well, so a valid object using appIDRef builds.
   - TO_JSON documents the int64 range on perls with 32-bit integers: values
     beyond about 10**15 there go out in exponent form.
   - Requires Carp 1.25, from which croak ends its messages with a full stop
