@@ -1,0 +1,23 @@
+---
+claimed_at: 2026-12-15T05:14:06Z
+claimed_by: typen-core
+class: standard
+completed: 2026-12-15T08:52:54Z
+created: 2026-12-15T04:19:42Z
+id: 220
+priority: low
+started: 2026-12-15T04:58:02Z
+status: done
+tags:
+- core
+- pod
+- upstream
+title: 'Core: POD attribute texts to v1.37.4'
+updated: 2026-12-15T08:52:54Z
+---
+
+260 of 2687 =attr texts in 128 classes differ in wording from the v1.37.4 descriptions (e.g. ReplicaSetSpec.replicas still says replicationcontroller, DeploymentStatus.terminatingReplicas misses the beta paragraph, RollingUpdateDaemonSet.maxSurge typo). Cosmetic; sync mechanically from the swagger descriptions.
+
+2026-12-15 05:13 Commit 9a2a6bb3 auf Branch typen-core. Mechanischer Abgleich: 263 Texte in 129 Klassen (Skript, zweiter Lauf 0 Treffer). Entscheidungen: Markdown-Links -> L<text|url>, Backticks -> C<..> bzw. C<< .. >> bei Spitzklammern (pod-angle-lint sauber); bestehender Grossbuchstabe am Anfang bleibt, wenn nur die Gross-/Kleinschreibung abweicht; Texte, die nur in Markup/Whitespace/Initialbuchstabe abweichen, bleiben unberuehrt. Volle Suite 155 Dateien/1654 Tests gruen.
+
+2026-12-15 08:52 Merged to master 86bb8793 after re-review APPROVED; full offline suite PASS (162 files, 1694 tests), new tests red on old lib.
