@@ -1,0 +1,21 @@
+---
+claimed_at: 2026-12-15T04:46:39Z
+claimed_by: typen-crd-b
+class: standard
+completed: 2026-12-15T08:08:55Z
+created: 2026-12-15T04:19:06Z
+id: 215
+priority: medium
+started: 2026-12-15T04:21:43Z
+status: done
+tags:
+- crd
+- providers
+- upstream
+title: 'GatewayAPI: track v1.7.0 (HTTPRoute retry), GatewayInfrastructure.labels pattern'
+updated: 2026-12-15T08:08:55Z
+---
+
+v1.7.0 moves HTTPRoute.spec.rules[].retry (attempts, backoff, codes; GEP-1731) into the Standard channel: new class HTTPRouteRetry in V1 and V1beta1 (overlay names entry like Timeouts), HTTPRouteRule.retry, round-trip test. The top-level drift run does not see it, --check does. Also: --check DIFFERS on GatewayInfrastructure.labels in V1 and V1beta1 (upstream carries a pattern the classes lack) — align or record in accept_structural_divergence. Rest of v1.7.0 is description text (POD).
+
+2026-12-15 04:46 Commit 32673113 on typen-crd-b. --check GatewayAPI: 145 match, 0 differ (labels pattern aligned in lib, no accept_structural_divergence needed). t/162 red against old lib (no retry accessor). Full suite run once at the end of the branch.
