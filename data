@@ -1,0 +1,14 @@
+---
+class: standard
+created: 2026-12-15T04:19:56Z
+id: 222
+priority: low
+status: backlog
+tags:
+- core
+- upstream
+title: 'Core: track Kubernetes v1.38 once final'
+updated: 2026-12-15T04:19:56Z
+---
+
+v1.38.0-rc.1 (2026-12-10) against v1.37.0: 2 kinds (Scheduling::V1beta1::CompositePodGroup), 32 types, 23 optional fields, 22 fields become required (Job.spec, events/v1 Event reason/action/type/reportingController/reportingInstance, IngressClass.spec, VolumeNodeAffinity.required …), 41 become optional, Resource::V1beta1 (8 kinds) and 2 PodStatus fields removed upstream (keep as back-compat via perl_only). Sync like 1.108 once v1.38.0 is released.
