@@ -442,6 +442,24 @@ ignore_cosmetic_differs:
   - provider: ExternalSecrets
     path: IO/K8s/ExternalSecrets/V1alpha1/WebhookSpec.pm
     reason: "k132: cosmetic differ -- k8s declarations identical to the emitter render after whitespace normalisation; diff is the # ABSTRACT summary and POD prose only"
+  - provider: K3s
+    path: IO/K8s/K3s/V1/AddonSpec.pm
+    reason: "k217: cosmetic differ -- k8s declarations identical to the emitter render after whitespace normalisation; diff is the # ABSTRACT summary and POD prose only"
+  - provider: K3s
+    path: IO/K8s/K3s/V1/ETCDSnapshotError.pm
+    reason: "k217: cosmetic differ -- k8s declarations identical to the emitter render after whitespace normalisation; diff is the # ABSTRACT summary and POD prose only"
+  - provider: K3s
+    path: IO/K8s/K3s/V1/ETCDSnapshotS3.pm
+    reason: "k217: cosmetic differ -- k8s declarations identical to the emitter render after whitespace normalisation; diff is the # ABSTRACT summary and POD prose only"
+  - provider: K3s
+    path: IO/K8s/K3s/V1/ETCDSnapshotSpec.pm
+    reason: "k217: cosmetic differ -- k8s declarations identical to the emitter render after whitespace normalisation; diff is the # ABSTRACT summary and POD prose only"
+  - provider: K3s
+    path: IO/K8s/K3s/V1/ETCDSnapshotStatus.pm
+    reason: "k217: cosmetic differ -- k8s declarations identical to the emitter render after whitespace normalisation; diff is the # ABSTRACT summary and POD prose only"
+  - provider: K3s
+    path: IO/K8s/K3s/V1/HelmChartConfig.pm
+    reason: "k217: cosmetic differ -- k8s declarations identical to the emitter render after whitespace normalisation; diff is the # ABSTRACT summary and POD prose only"
 
 # --check's ACCEPTED DIVERGENCE status (k133, Weg 1): a DIFFERS whose k8s
 # declarations GENUINELY differ from the emitter render and which the
@@ -479,6 +497,12 @@ accept_structural_divergence:
   - provider: ExternalSecrets
     path: IO/K8s/ExternalSecrets/V1alpha1/ClusterGeneratorGenerator.pm
     reason: "k133 Weg 1 / k55 / k120: typed-empty UUIDSpec deliberately kept as a superset -- lib types uuidSpec as +IO::K8s::ExternalSecrets::V1alpha1::UUIDSpec, the emitter renders the opaque map (Opaque; { Str => 1 } before k191)"
+  - provider: K3s
+    path: IO/K8s/K3s/V1/HelmChartConfigSpec.pm
+    reason: "k217: emitter artefact -- spec.values is a typeless field with x-kubernetes-preserve-unknown-fields (structured Helm values, any JSON); the render types it Str with preserve_unknown, lib types it Apiextensions::V1::JSON so a nested map round-trips. lib keeps the JSON type"
+  - provider: K3s
+    path: IO/K8s/K3s/V1/HelmChartSpec.pm
+    reason: "k217: two differences. (1) spec.values: same emitter artefact as HelmChartConfigSpec -- typeless preserve-unknown field, lib keeps Apiextensions::V1::JSON. (2) spec.timeout: lib carries the duration pattern ^([0-9]+(ns|us|<micro>s|ms|s|m|h)?)+$ from the earlier helm-controller CRD; helm-controller v0.17.11 declares timeout as a plain string without pattern, so lib is stricter than upstream. Kept unchanged here (no class change in the --check card); open point on the card: drop the pattern or keep it"
   # CertManager (k135/k139) / PrometheusOperator (k137): the provider-owned
   # condition classes and the status classes that reference them. k136 stopped
   # reuse_core (D5) rendering Meta::V1::Condition here (it over-requires vs

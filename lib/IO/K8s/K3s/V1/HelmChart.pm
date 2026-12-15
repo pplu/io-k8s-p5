@@ -3,7 +3,8 @@ package IO::K8s::K3s::V1::HelmChart;
 our $VERSION = '1.114';
 use IO::K8s::APIObject
     api_version     => 'helm.cattle.io/v1',
-    resource_plural => 'helmcharts';
+    resource_plural => 'helmcharts',
+    subresources    => { status => {} };
 with 'IO::K8s::Role::Namespaced', 'IO::K8s::Role::HelmManaged';
 
 k8s spec   => '+IO::K8s::K3s::V1::HelmChartSpec';

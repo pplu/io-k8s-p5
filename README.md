@@ -167,7 +167,7 @@ my $hc = $k8s->new_object('HelmChart',
 
 ### Gateway API (10 CRD Kinds / 14 served GVKs)
 
-`IO::K8s::GatewayAPI` covers ten Gateway API Kinds across `gateway.networking.k8s.io/v1` and `gateway.networking.k8s.io/v1beta1` (14 served GVKs; upstream v1.6.1, GA/Standard channel only):
+`IO::K8s::GatewayAPI` covers ten Gateway API Kinds across `gateway.networking.k8s.io/v1` and `gateway.networking.k8s.io/v1beta1` (14 served GVKs; upstream v1.7.0, GA/Standard channel only):
 
 ```perl
 my $k8s = IO::K8s->new(with => ['IO::K8s::GatewayAPI']);
@@ -433,7 +433,7 @@ If you are upgrading from an older release:
 - **1.000 → 1.105 (2026-08-08):** Kubernetes core moved from v1.31 to
   v1.36, the bundled CRD providers moved to their current upstream
   versions (Cilium v1.20.0, K3s v1.36.3+k3s1, Traefik v3.7.10,
-  cert-manager v1.21.1, Gateway API v1.7.0, Agent Sandbox v0.5.4).
+  cert-manager v1.21.1, Gateway API v1.6.1, Agent Sandbox v0.5.4).
   The 76 `*List` classes were removed (two of them, the discovery Kinds
   `APIGroupList` and `APIResourceList`, are real classes again since
   1.106); the four stub-only namespaces above were dropped.

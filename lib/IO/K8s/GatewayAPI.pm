@@ -45,13 +45,13 @@ sub resource_map {
         TCPRoute         => 'GatewayAPI::V1::TCPRoute',
         UDPRoute         => 'GatewayAPI::V1::UDPRoute',
         # ReferenceGrant is served at both v1 and v1beta1 as of v1.5.0; v1beta1
-        # remains the storage version as of v1.6.1, so it keeps the short name.
+        # remains the storage version as of v1.7.0, so it keeps the short name.
         # The v1 class is reachable via its domain-qualified key below.
         'gateway.networking.k8s.io/v1/ReferenceGrant' => 'GatewayAPI::V1::ReferenceGrant',
 
         # gateway.networking.k8s.io/v1beta1 -- Gateway, GatewayClass and
         # HTTPRoute are also served here (served: true, storage: false in
-        # the upstream CRD manifest at v1.6.1): older, deprecated tracks of
+        # the upstream CRD manifest at v1.7.0): older, deprecated tracks of
         # Kinds whose storage version is v1 (D7 -- every served version gets
         # a class). Reachable only by their domain-qualified keys, since the
         # short name resolves to each Kind's storage version above.

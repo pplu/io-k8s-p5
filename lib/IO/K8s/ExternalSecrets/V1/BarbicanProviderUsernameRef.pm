@@ -1,5 +1,5 @@
 package IO::K8s::ExternalSecrets::V1::BarbicanProviderUsernameRef;
-# ABSTRACT: BarbicanProviderUsernameRef defines a reference to a secret containing username for the Barbican provider.
+# ABSTRACT: Username / Password authentication fields.
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 

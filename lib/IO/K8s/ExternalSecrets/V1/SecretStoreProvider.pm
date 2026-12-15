@@ -198,7 +198,7 @@ Kubernetes configures this store to sync secrets using a Kubernetes cluster prov
 
 =attr nebiusmysterybox
 
-NebiusMysterybox configures this store to sync secrets using NebiusMysterybox provider
+NebiusMysterybox configures this store to sync secrets using the Nebius SecretStash provider
 
 =cut
 

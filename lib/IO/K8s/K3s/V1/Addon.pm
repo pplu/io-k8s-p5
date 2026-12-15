@@ -3,7 +3,8 @@ package IO::K8s::K3s::V1::Addon;
 our $VERSION = '1.114';
 use IO::K8s::APIObject
     api_version     => 'k3s.cattle.io/v1',
-    resource_plural => 'addons';
+    resource_plural => 'addons',
+    subresources    => {};
 with 'IO::K8s::Role::Namespaced';
 
 k8s spec => '+IO::K8s::K3s::V1::AddonSpec';
