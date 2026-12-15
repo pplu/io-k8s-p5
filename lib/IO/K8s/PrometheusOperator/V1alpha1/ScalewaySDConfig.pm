@@ -16,7 +16,7 @@ k8s proxyFromEnvironment => Bool;
 k8s proxyUrl             => Str, { pattern => qr/^(http|https|socks5):\/\/.+$/ };
 k8s refreshInterval      => Str, { pattern => qr/^(0|(([0-9]+)y)?(([0-9]+)w)?(([0-9]+)d)?(([0-9]+)h)?(([0-9]+)m)?(([0-9]+)s)?(([0-9]+)ms)?)$/ };
 k8s role                 => Str, { required => 'schema', enum => [qw(Instance Baremetal)] };
-k8s secretKey            => 'Core::V1::ConfigMapKeySelector', { required => 'schema' };
+k8s secretKey            => 'Core::V1::SecretKeySelector', { required => 'schema' };
 k8s tagsFilter           => [Str];
 k8s tlsConfig            => '+IO::K8s::PrometheusOperator::V1alpha1::SafeTLSConfig';
 k8s zone                 => Str;

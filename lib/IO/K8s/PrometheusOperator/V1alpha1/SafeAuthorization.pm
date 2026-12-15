@@ -3,7 +3,7 @@ package IO::K8s::PrometheusOperator::V1alpha1::SafeAuthorization;
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 
-k8s credentials => 'Core::V1::ConfigMapKeySelector';
+k8s credentials => 'Core::V1::SecretKeySelector';
 k8s type        => Str;
 
 =attr credentials

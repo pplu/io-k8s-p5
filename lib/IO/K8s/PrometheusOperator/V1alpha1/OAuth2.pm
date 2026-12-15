@@ -4,7 +4,7 @@ our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s clientId             => '+IO::K8s::PrometheusOperator::V1alpha1::SecretOrConfigMap', { required => 'schema' };
-k8s clientSecret         => 'Core::V1::ConfigMapKeySelector', { required => 'schema' };
+k8s clientSecret         => 'Core::V1::SecretKeySelector', { required => 'schema' };
 k8s endpointParams       => HashRef[Str];
 k8s noProxy              => Str;
 k8s proxyConnectHeader   => HashRef[ArrayRef[InstanceOf['IO::K8s::Api::Core::V1::SecretKeySelector']]];

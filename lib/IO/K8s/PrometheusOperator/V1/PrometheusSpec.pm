@@ -4,10 +4,10 @@ our $VERSION = '1.114';
 use utf8;
 use IO::K8s::Resource;
 
-k8s additionalAlertManagerConfigs        => 'Core::V1::ConfigMapKeySelector';
-k8s additionalAlertRelabelConfigs        => 'Core::V1::ConfigMapKeySelector';
+k8s additionalAlertManagerConfigs        => 'Core::V1::SecretKeySelector';
+k8s additionalAlertRelabelConfigs        => 'Core::V1::SecretKeySelector';
 k8s additionalArgs                       => ['+IO::K8s::PrometheusOperator::V1::Argument'];
-k8s additionalScrapeConfigs              => 'Core::V1::ConfigMapKeySelector';
+k8s additionalScrapeConfigs              => 'Core::V1::SecretKeySelector';
 k8s affinity                             => 'Core::V1::Affinity';
 k8s alerting                             => '+IO::K8s::PrometheusOperator::V1::AlertingSpec';
 k8s allowOverlappingBlocks               => Bool;

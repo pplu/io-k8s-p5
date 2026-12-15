@@ -5,7 +5,7 @@ use IO::K8s::Resource;
 
 k8s authorization                  => '+IO::K8s::PrometheusOperator::V1::SafeAuthorization';
 k8s basicAuth                      => '+IO::K8s::PrometheusOperator::V1::BasicAuth';
-k8s bearerTokenSecret              => 'Core::V1::ConfigMapKeySelector';
+k8s bearerTokenSecret              => 'Core::V1::SecretKeySelector';
 k8s convertClassicHistogramsToNHCB => Bool;
 k8s enableHttp2                    => Bool;
 k8s fallbackScrapeProtocol         => Str, { enum => [qw(PrometheusProto OpenMetricsText0.0.1 OpenMetricsText1.0.0 PrometheusText0.0.4 PrometheusText1.0.0)] };

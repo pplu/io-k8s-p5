@@ -7,7 +7,7 @@ k8s authenticationMethod => Str, { enum => [qw(OAuth ManagedIdentity SDK Workloa
 k8s authorization        => '+IO::K8s::PrometheusOperator::V1alpha1::SafeAuthorization';
 k8s basicAuth            => '+IO::K8s::PrometheusOperator::V1alpha1::BasicAuth';
 k8s clientID             => Str;
-k8s clientSecret         => 'Core::V1::ConfigMapKeySelector';
+k8s clientSecret         => 'Core::V1::SecretKeySelector';
 k8s enableHTTP2          => Bool;
 k8s environment          => Str;
 k8s followRedirects      => Bool;

@@ -3,7 +3,7 @@ package IO::K8s::PrometheusOperator::V1alpha1::EC2SDConfig;
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 
-k8s accessKey            => 'Core::V1::ConfigMapKeySelector';
+k8s accessKey            => 'Core::V1::SecretKeySelector';
 k8s enableHTTP2          => Bool;
 k8s filters              => ['+IO::K8s::PrometheusOperator::V1alpha1::Filter'];
 k8s followRedirects      => Bool;
@@ -15,7 +15,7 @@ k8s proxyUrl             => Str, { pattern => qr/^(http|https|socks5):\/\/.+$/ }
 k8s refreshInterval      => Str, { pattern => qr/^(0|(([0-9]+)y)?(([0-9]+)w)?(([0-9]+)d)?(([0-9]+)h)?(([0-9]+)m)?(([0-9]+)s)?(([0-9]+)ms)?)$/ };
 k8s region               => Str;
 k8s roleARN              => Str;
-k8s secretKey            => 'Core::V1::ConfigMapKeySelector';
+k8s secretKey            => 'Core::V1::SecretKeySelector';
 k8s tlsConfig            => '+IO::K8s::PrometheusOperator::V1alpha1::SafeTLSConfig';
 
 =attr accessKey

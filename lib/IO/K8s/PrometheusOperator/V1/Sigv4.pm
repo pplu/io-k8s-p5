@@ -3,12 +3,12 @@ package IO::K8s::PrometheusOperator::V1::Sigv4;
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 
-k8s accessKey          => 'Core::V1::ConfigMapKeySelector';
+k8s accessKey          => 'Core::V1::SecretKeySelector';
 k8s externalId         => Str;
 k8s profile            => Str;
 k8s region             => Str;
 k8s roleArn            => Str;
-k8s secretKey          => 'Core::V1::ConfigMapKeySelector';
+k8s secretKey          => 'Core::V1::SecretKeySelector';
 k8s useFIPSSTSEndpoint => Bool;
 
 =attr accessKey

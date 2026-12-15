@@ -3,7 +3,7 @@ package IO::K8s::PrometheusOperator::V1::GlobalVictorOpsConfig;
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 
-k8s apiKey => 'Core::V1::ConfigMapKeySelector';
+k8s apiKey => 'Core::V1::SecretKeySelector';
 k8s apiURL => Str, { pattern => qr/^(http|https):\/\/.+$/ };
 
 =attr apiKey

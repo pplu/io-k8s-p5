@@ -26,6 +26,15 @@ Revision history for IO-K8s
     subresources (status on HelmChart), so to_crd writes
     spec.versions[].subresources. The HelmChart timeout accepts any duration
     string upstream accepts, such as 1.5h.
+  - PrometheusOperator credential fields are Core::V1::SecretKeySelector, as
+    upstream types them, instead of Core::V1::ConfigMapKeySelector: the
+    basic-auth, sigv4, OAuth2, authorization and TLS key fields, every
+    bearerTokenSecret, tokenRef and keySecret, the receiver secrets of the
+    global Alertmanager configs, and the Prometheus additional*Configs and
+    Thanos objectStorageConfig/tracingConfig (49 fields). Only the configMap
+    half of SecretOrConfigMap stays a ConfigMapKeySelector. The wire format is
+    unchanged; code that checks ref() or isa on those values must use the new
+    class.
   - Traefik and CertManager fields no longer carry the wrong core class that
     merely shares their shape. Traefik: middlewares are MiddlewareRef
     (Traefik::V1alpha1::Route, Service, LoadBalancerSpec, Mirroring,

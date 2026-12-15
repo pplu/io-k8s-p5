@@ -27,7 +27,7 @@ k8s services             => [Str];
 k8s tagSeparator         => Str;
 k8s tags                 => [Str];
 k8s tlsConfig            => '+IO::K8s::PrometheusOperator::V1alpha1::SafeTLSConfig';
-k8s tokenRef             => 'Core::V1::ConfigMapKeySelector';
+k8s tokenRef             => 'Core::V1::SecretKeySelector';
 
 =attr allowStale
 

@@ -4,8 +4,8 @@ our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s apiURL  => Str, { pattern => qr/^(http|https):\/\/.+$/ };
-k8s token   => 'Core::V1::ConfigMapKeySelector';
-k8s tokenID => 'Core::V1::ConfigMapKeySelector';
+k8s token   => 'Core::V1::SecretKeySelector';
+k8s tokenID => 'Core::V1::SecretKeySelector';
 
 =attr apiURL
 

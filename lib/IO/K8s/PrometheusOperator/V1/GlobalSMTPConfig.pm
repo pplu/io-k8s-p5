@@ -4,8 +4,8 @@ our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s authIdentity     => Str;
-k8s authPassword     => 'Core::V1::ConfigMapKeySelector';
-k8s authSecret       => 'Core::V1::ConfigMapKeySelector';
+k8s authPassword     => 'Core::V1::SecretKeySelector';
+k8s authSecret       => 'Core::V1::SecretKeySelector';
 k8s authUsername     => Str;
 k8s forceImplicitTLS => Bool;
 k8s from             => Str;

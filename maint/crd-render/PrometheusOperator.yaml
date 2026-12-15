@@ -38,7 +38,21 @@
 # shared type, and lib's hand-written explanatory comments), the same
 # lib-rewrite follow-up VolumeSnapshot's own overlay left behind -- not a
 # name, field or type this overlay could touch without editing lib.
+#
+# `core_prefer` (k211) settles which wire-identical core class a shape is
+# reused as where the CRD schema cannot say. {key,name,optional} matches
+# ConfigMapKeySelector and SecretKeySelector alike, and the alphabet picked the
+# former; upstream types every credential field (basic auth, sigv4, OAuth2,
+# bearer tokens, receiver secrets, ...) as corev1.SecretKeySelector, and only
+# the `configMap` half of SecretOrConfigMap as a ConfigMapKeySelector. The
+# field rule comes first (first match wins).
 base: IO::K8s::PrometheusOperator
+core_prefer:
+- keys: [key, name, optional]
+  field: configMap
+  class: IO::K8s::Api::Core::V1::ConfigMapKeySelector
+- keys: [key, name, optional]
+  class: IO::K8s::Api::Core::V1::SecretKeySelector
 kinds:
   Alertmanager:
     extra: []

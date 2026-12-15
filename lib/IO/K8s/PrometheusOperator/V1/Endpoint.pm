@@ -6,7 +6,7 @@ use IO::K8s::Resource;
 k8s authorization            => '+IO::K8s::PrometheusOperator::V1::SafeAuthorization';
 k8s basicAuth                => '+IO::K8s::PrometheusOperator::V1::BasicAuth';
 k8s bearerTokenFile          => Str;
-k8s bearerTokenSecret        => 'Core::V1::ConfigMapKeySelector';
+k8s bearerTokenSecret        => 'Core::V1::SecretKeySelector';
 k8s enableHttp2              => Bool;
 k8s filterRunning            => Bool;
 k8s followRedirects          => Bool;

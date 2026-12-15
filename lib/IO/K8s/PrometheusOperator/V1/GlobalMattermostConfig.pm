@@ -3,7 +3,7 @@ package IO::K8s::PrometheusOperator::V1::GlobalMattermostConfig;
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 
-k8s webhookURL => 'Core::V1::ConfigMapKeySelector';
+k8s webhookURL => 'Core::V1::SecretKeySelector';
 
 =attr webhookURL
 

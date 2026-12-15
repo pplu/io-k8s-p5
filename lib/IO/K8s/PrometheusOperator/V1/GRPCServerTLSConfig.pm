@@ -11,7 +11,7 @@ k8s cipherSuites       => [Str];
 k8s curves             => [Str];
 k8s insecureSkipVerify => Bool;
 k8s keyFile            => Str;
-k8s keySecret          => 'Core::V1::ConfigMapKeySelector';
+k8s keySecret          => 'Core::V1::SecretKeySelector';
 k8s maxVersion         => Str, { enum => [qw(TLS10 TLS11 TLS12 TLS13)] };
 k8s minVersion         => Str, { enum => [qw(TLS10 TLS11 TLS12 TLS13)] };
 k8s serverName         => Str;

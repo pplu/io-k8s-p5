@@ -3,8 +3,8 @@ package IO::K8s::PrometheusOperator::V1::BasicAuth;
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 
-k8s password => 'Core::V1::ConfigMapKeySelector';
-k8s username => 'Core::V1::ConfigMapKeySelector';
+k8s password => 'Core::V1::SecretKeySelector';
+k8s username => 'Core::V1::SecretKeySelector';
 
 =attr password
 

@@ -4,7 +4,7 @@ our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s configMap => 'Core::V1::ConfigMapKeySelector';
-k8s secret    => 'Core::V1::ConfigMapKeySelector';
+k8s secret    => 'Core::V1::SecretKeySelector';
 
 =attr configMap
 
