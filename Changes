@@ -65,28 +65,56 @@ Revision history for IO-K8s
     fields that stopped being required and fields whose type changed.
     maint/crd-drift-check.pl descends into nested spec fields and reports
     where required-ness differs, not only missing top-level spec fields.
-  - Required-ness follows the Kubernetes v1.37.4 API verbatim. Now built
-    without the field upstream leaves optional: the status and type of the
-    DaemonSet, Deployment, ReplicaSet and StatefulSet conditions,
-    ControllerRevision.revision, StatefulSetSpec.serviceName,
-    RoleRef.apiGroup, PriorityClass.value, the counters of
-    PodDisruptionBudgetStatus, the spec of DeviceClass, ResourceClaim and
-    ResourceClaimTemplate (and of ResourceClaimTemplateSpec) in all three
-    resource.k8s.io versions, and a few more. Now refused without the field
-    upstream requires: spec of CronJob, HorizontalPodAutoscaler (v1 and
-    v2), ValidatingAdmissionPolicyBinding and IPAddress; policyName and
-    validationActions of ValidatingAdmissionPolicyBindingSpec;
-    TokenReviewSpec.token; metadata of the core/v1 Event, StorageVersion and
-    ResourcePoolStatusRequest; WatchEvent.object; and a few more. An
-    inflate of a manifest that lacks one of those fails as the constructor
-    does.
+  - Required-ness follows the Kubernetes v1.37.4 API verbatim. A valid
+    object builds without these fields, which upstream leaves optional:
+    * admissionregistration.k8s.io v1, v1alpha1, v1beta1: ApplyConfiguration
+      and JSONPatch expression, MutatingAdmissionPolicySpec
+      reinvocationPolicy.
+    * apps/v1: the status and type of DaemonSetCondition,
+      DeploymentCondition, ReplicaSetCondition and StatefulSetCondition;
+      ControllerRevision revision; StatefulSetSpec serviceName.
+    * resource.k8s.io v1, v1beta1, v1beta2: spec of DeviceClass,
+      ResourceClaim, ResourceClaimTemplate and ResourceClaimTemplateSpec.
+    * authentication.k8s.io/v1: TokenRequest spec, TokenRequestSpec
+      audiences, TokenRequestStatus expirationTimestamp and token.
+    * internal.apiserver.k8s.io/v1alpha1: StorageVersion spec and status.
+    * core/v1: NodeAllocatableResourceClaimStatus containers,
+      PodSchedulingGroup podGroupName.
+    * batch/v1: PodFailurePolicyOnPodConditionsPattern status.
+    * discovery.k8s.io/v1: EndpointSlice endpoints.
+    * policy/v1: PodDisruptionBudgetStatus currentHealthy, desiredHealthy,
+      disruptionsAllowed and expectedPods.
+    * rbac.authorization.k8s.io/v1: RoleRef apiGroup.
+    * scheduling.k8s.io/v1: PriorityClass value.
+    The constructor and inflate refuse a missing field which upstream
+    requires:
+    * admissionregistration.k8s.io/v1: ValidatingAdmissionPolicyBinding
+      spec; ValidatingAdmissionPolicyBindingSpec policyName and
+      validationActions.
+    * batch/v1: CronJob spec. networking.k8s.io/v1: IPAddress spec.
+    * autoscaling v1 and v2: HorizontalPodAutoscaler spec.
+    * authentication.k8s.io/v1: TokenReviewSpec token.
+    * internal.apiserver.k8s.io/v1alpha1: ServerStorageVersion apiServerID,
+      encodingVersion and decodableVersions; metadata of StorageVersion.
+    * certificates.k8s.io/v1beta1: PodCertificateRequestSpec
+      stubPKCS10Request.
+    * metadata of the core/v1 Event and of the resource.k8s.io/v1alpha3
+      ResourcePoolStatusRequest; WatchEvent object.
   - IO::K8s::APIObject takes the import parameter metadata_required for a
     Kind whose upstream schema requires metadata.
+  - Resource::V1beta2::DeviceTaintRuleSpec taint is a
+    Resource::V1beta2::DeviceTaint, as upstream, and no longer a
+    Resource::V1::DeviceTaint.
+  - The POD of 22 classes (the API classes of resource.k8s.io and
+    CSIPersistentVolumeSource, the providers, Role::APIObject) writes ASCII
+    only: its dashes, apostrophes and the set symbols of
+    CapacityRequestPolicy are ASCII text, so podchecker reports no
+    non-ASCII character before =encoding.
   - The POD of 129 API classes follows the Kubernetes v1.37.4 field
-    descriptions where their wording had changed (ReplicaSetSpec.replicas no
-    longer cites replicationcontroller, DeploymentStatus.terminatingReplicas
-    has the current beta paragraph, the "immediatedly" typo in
-    RollingUpdateDaemonSet.maxSurge is gone).
+    descriptions where their wording had changed, for instance
+    ReplicaSetSpec.replicas (desired pods, linking the ReplicaSet page),
+    DeploymentStatus.terminatingReplicas (with the beta paragraph) and
+    RollingUpdateDaemonSet.maxSurge (spelled "immediately").
 
 1.113     2026-12-01 03:22:46Z
 
