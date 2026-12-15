@@ -1,0 +1,21 @@
+---
+class: standard
+completed: 2026-12-15T11:35:43Z
+created: 2026-12-15T04:19:28Z
+id: 218
+priority: low
+started: 2026-12-15T10:01:19Z
+status: done
+tags:
+- crd
+- providers
+- upstream
+title: Traefik v3.8.2 and CertManager v1.21.3
+updated: 2026-12-15T11:35:43Z
+---
+
+After k209. Traefik v3.8.2 (no v4 yet): Middleware.spec.tap (16 new classes), peerCertSANs, IngressRoute routes[].respondingTimeouts, Buffering.disableRequestBuffer/disableResponseBuffer, ForwardingTimeouts.readTimeout/writeTimeout, Mirroring.streamBody, ServersTransport.curvePreferences and TLSClientConfig cipherSuites/curvePreferences/minVersion/maxVersion; still traefik.io/v1alpha1. The tap services carry middlewares again — they must get MiddlewareRef, not SecretReference. CertManager v1.21.3: one field, CertificateACMEARIStatus.certID (Str).
+
+Commit auf typen-crd-a: Traefik v3.8.2 (96 match) und CertManager v1.21.3 (82 match), --check beide gruen, Audit Traefik 0 Befunde; CertManager-Audit 12 Altbefunde (PATTERN INVENTED an Quantity-Map-Werten, vor k218 gleich); Test t/197 rot gegen alte lib; Volllauf prove -lr -j2 t/ gruen (167 Dateien, 2356 Tests)
+
+2026-12-15 11:35 Merged to master 45f0792d after re-review APPROVED; full offline suite PASS (168 files, 2362 tests); --check 0 differ for all nine providers.
