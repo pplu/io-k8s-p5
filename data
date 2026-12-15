@@ -1,0 +1,22 @@
+---
+claimed_at: 2026-12-15T04:54:03Z
+claimed_by: typen-crd-a
+class: standard
+completed: 2026-12-15T11:35:02Z
+created: 2026-12-15T04:18:37Z
+id: 211
+priority: high
+started: 2026-12-15T04:53:56Z
+status: done
+tags:
+- crd
+- providers
+title: 'PrometheusOperator: ~49 secret fields typed as Core::V1::ConfigMapKeySelector'
+updated: 2026-12-15T11:35:02Z
+---
+
+Same pattern as k209, bigger: about 49 fields under PrometheusOperator/V1 and V1alpha1 are typed Core::V1::ConfigMapKeySelector where upstream is a SecretKeySelector (the CRD descriptions say 'key of a Secret'). Examples: BasicAuth.password/username, Sigv4.accessKey/secretKey, OAuth2.clientSecret, Authorization.credentials, SecretOrConfigMap.secret, every bearerTokenSecret, keySecret, tokenRef, PrometheusSpec.additionalScrapeConfigs, ThanosSpec.objectStorageConfig, the Global* receiver configs. Only proxyConnectHeader was fixed by hand; the renderer still emits ConfigMapKeySelector there (--check DIFFERS x28). SecretOrConfigMap.configMap is right. Root cause: reuse_core takes the first shape match (key,name,optional). Fix together with k209: a regression test observed red first; --check green afterwards.
+
+2026-12-15 04:53 Fixed by core_prefer rules in maint/crd-render/PrometheusOperator.yaml (configMap field -> ConfigMapKeySelector first, shape -> SecretKeySelector), lib re-typed: 49 fields. --check PrometheusOperator: 132 match, 1 differ (pre-existing Quantity/IntOrStr emitter artifact, not this card); was 29 differ. Commit 240737c9 on typen-crd-a. Test t/101_k211_prom_secret_selectors.t red vs master lib; suite 154 files/1802 tests green.
+
+2026-12-15 11:34 Merged to master 45f0792d after re-review APPROVED; full offline suite PASS (168 files, 2362 tests); --check 0 differ for all nine providers.
