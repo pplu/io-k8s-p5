@@ -12,7 +12,7 @@ k8s tls              => '+IO::K8s::Traefik::V1alpha1::TLSTCP';
 
 EntryPoints defines the list of entry point names to bind to.
 Entry points have to be configured in the static configuration.
-More info: https://doc.traefik.io/traefik/v3.7/reference/install-configuration/entrypoints/
+More info: https://doc.traefik.io/traefik/v3.8/reference/install-configuration/entrypoints/
 Default: all.
 
 =cut
@@ -32,7 +32,7 @@ Routes defines the list of routes.
 =attr tls
 
 TLS defines the TLS configuration on a layer 4 / TCP Route.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/tcp/routing/router/#tls
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/tcp/routing/router/#tls
 
 =cut
 

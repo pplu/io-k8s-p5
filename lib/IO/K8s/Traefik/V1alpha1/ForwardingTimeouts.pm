@@ -7,7 +7,9 @@ k8s dialTimeout           => IntOrStr, { pattern => "^([0-9]+(ns|us|\x{b5}s|ms|s
 k8s idleConnTimeout       => IntOrStr, { pattern => "^([0-9]+(ns|us|\x{b5}s|ms|s|m|h)?)+\$" };
 k8s pingTimeout           => IntOrStr, { pattern => "^([0-9]+(ns|us|\x{b5}s|ms|s|m|h)?)+\$" };
 k8s readIdleTimeout       => IntOrStr, { pattern => "^([0-9]+(ns|us|\x{b5}s|ms|s|m|h)?)+\$" };
+k8s readTimeout           => IntOrStr, { pattern => "^([0-9]+(ns|us|\x{b5}s|ms|s|m|h)?)+\$" };
 k8s responseHeaderTimeout => IntOrStr, { pattern => "^([0-9]+(ns|us|\x{b5}s|ms|s|m|h)?)+\$" };
+k8s writeTimeout          => IntOrStr, { pattern => "^([0-9]+(ns|us|\x{b5}s|ms|s|m|h)?)+\$" };
 
 =attr dialTimeout
 
@@ -33,9 +35,21 @@ ReadIdleTimeout is the timeout after which a health check using ping frame will 
 
 =cut
 
+=attr readTimeout
+
+ReadTimeout is the timeout for reading a response from the proxied server. The timeout between two successive read operations. The connection is closed if nothing is transmitted within this time.
+
+=cut
+
 =attr responseHeaderTimeout
 
 ResponseHeaderTimeout is the amount of time to wait for a server's response headers after fully writing the request (including its body, if any).
+
+=cut
+
+=attr writeTimeout
+
+WriteTimeout is the timeout for transmitting a request to the proxied server. The timeout between two successive write operations. The connection is closed if nothing is transmitted within this time.
 
 =cut
 

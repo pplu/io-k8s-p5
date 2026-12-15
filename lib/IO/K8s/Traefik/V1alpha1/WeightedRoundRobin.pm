@@ -15,7 +15,7 @@ Services defines the list of Kubernetes Service and/or TraefikService to load-ba
 =attr sticky
 
 Sticky defines whether sticky sessions are enabled.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/kubernetes/crd/http/traefikservice/#stickiness-and-load-balancing
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/kubernetes/crd/http/traefikservice/#stickiness-and-load-balancing
 
 =cut
 

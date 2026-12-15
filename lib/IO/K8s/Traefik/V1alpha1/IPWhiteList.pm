@@ -9,7 +9,7 @@ k8s sourceRange => [Str];
 =attr ipStrategy
 
 IPStrategy holds the IP strategy configuration used by Traefik to determine the client IP.
-More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/ipallowlist/#ipstrategy
+More info: https://doc.traefik.io/traefik/v3.8/middlewares/http/ipallowlist/#ipstrategy
 
 =cut
 

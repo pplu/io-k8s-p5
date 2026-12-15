@@ -16,14 +16,14 @@ k8s sniStrict                => Bool;
 =attr alpnProtocols
 
 ALPNProtocols defines the list of supported application level protocols for the TLS handshake, in order of preference.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/tls/tls-certificates/#certificates-stores#alpn-protocols
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/tls/tls-certificates/#certificates-stores#alpn-protocols
 
 =cut
 
 =attr cipherSuites
 
 CipherSuites defines the list of supported cipher suites for TLS versions up to TLS 1.2.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/tls/tls-certificates/#certificates-stores#cipher-suites
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/tls/tls-certificates/#certificates-stores#cipher-suites
 
 =cut
 
@@ -36,7 +36,7 @@ ClientAuth defines the server's policy for TLS Client Authentication.
 =attr curvePreferences
 
 CurvePreferences defines the preferred elliptic curves.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/tls/tls-certificates/#certificates-stores#curve-preferences
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/tls/tls-certificates/#certificates-stores#curve-preferences
 
 =cut
 

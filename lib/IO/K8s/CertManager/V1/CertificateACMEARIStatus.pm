@@ -3,11 +3,20 @@ package IO::K8s::CertManager::V1::CertificateACMEARIStatus;
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 
+k8s certID          => Str;
 k8s explanationURL  => Str;
 k8s lastChecked     => Time;
 k8s lastError       => Str;
 k8s nextCheck       => Time;
 k8s suggestedWindow => '+IO::K8s::CertManager::V1::ACMERenewalWindow';
+
+=attr certID
+
+CertID is the ARI CertID (RFC 9773) of the certificate this renewal information was
+fetched for. This is used to determine if we need to re-fetch the renewal information
+as changed cert id means that ARI fetched before is stale.
+
+=cut
 
 =attr explanationURL
 

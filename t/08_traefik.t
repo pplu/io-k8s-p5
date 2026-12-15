@@ -201,7 +201,7 @@ subtest 'pk8s DSL with Traefik kinds' => sub {
 };
 
 # --- Full depth round-trip (k95/D5): each Kind's manifest, written from
-# the upstream traefik/traefik v3.7.12 Go sources (pkg/provider/kubernetes/
+# the upstream traefik/traefik v3.8.2 Go sources (pkg/provider/kubernetes/
 # crd/traefikio/v1alpha1, pkg/config/dynamic), inflates into typed nested
 # objects several levels deep and TO_JSON reproduces it exactly. ---
 

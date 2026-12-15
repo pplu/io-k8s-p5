@@ -21,6 +21,7 @@ k8s scheme             => Str;
 k8s serversTransport   => Str;
 k8s sticky             => '+IO::K8s::Traefik::V1alpha1::Sticky';
 k8s strategy           => Str, { enum => [qw(wrr p2c hrw leasttime RoundRobin)] };
+k8s streamBody         => Bool;
 k8s weight             => Int, { minimum => 0 };
 
 =attr healthCheck
@@ -137,7 +138,7 @@ Can only be used on a Kubernetes Service.
 =attr sticky
 
 Sticky defines the sticky sessions configuration.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/load-balancing/service/#sticky-sessions
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/load-balancing/service/#sticky-sessions
 
 =cut
 
@@ -146,6 +147,16 @@ More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/h
 Strategy defines the load balancing strategy between the servers.
 Supported values are: wrr (Weighed round-robin), p2c (Power of two choices), hrw (Highest Random Weight), and leasttime (Least-Time).
 RoundRobin value is deprecated and supported for backward compatibility.
+
+=cut
+
+=attr streamBody
+
+StreamBody defines whether the request body is streamed to the mirrors while the main service reads it,
+instead of being buffered in memory before reaching the main service.
+A mirror reading the body too slowly is aborted, so that it never slows the main request down.
+It has no effect when MirrorBody is false, and cannot be used with MaxBodySize.
+Default value is false.
 
 =cut
 

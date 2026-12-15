@@ -9,14 +9,14 @@ k8s namespace => Str;
 =attr name
 
 Name defines the name of the referenced TLSStore.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/kubernetes/crd/http/tlsstore/
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/kubernetes/crd/http/tlsstore/
 
 =cut
 
 =attr namespace
 
 Namespace defines the namespace of the referenced TLSStore.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/kubernetes/crd/http/tlsstore/
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/kubernetes/crd/http/tlsstore/
 
 =cut
 

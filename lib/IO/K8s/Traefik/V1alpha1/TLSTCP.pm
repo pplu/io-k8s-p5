@@ -14,14 +14,14 @@ k8s store        => '+IO::K8s::Traefik::V1alpha1::ObjectReference';
 
 CertResolver defines the name of the certificate resolver to use.
 Cert resolvers have to be configured in the static configuration.
-More info: https://doc.traefik.io/traefik/v3.7/reference/install-configuration/tls/certificate-resolvers/acme/
+More info: https://doc.traefik.io/traefik/v3.8/reference/install-configuration/tls/certificate-resolvers/acme/
 
 =cut
 
 =attr domains
 
 Domains defines the list of domains that will be used to issue certificates.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/tcp/tls/#domains
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/tcp/tls/#domains
 
 =cut
 
@@ -29,7 +29,7 @@ More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/t
 
 Options defines the reference to a TLSOption, that specifies the parameters of the TLS connection.
 If not defined, the `default` TLSOption is used.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/tcp/tls/#tls-options
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/tcp/tls/#tls-options
 
 =cut
 

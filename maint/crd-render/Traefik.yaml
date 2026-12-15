@@ -3,7 +3,7 @@
 # Read by maint/crd-drift-check.pl --render/--check for --provider Traefik.
 # `names` maps the logical path below each Kind (what
 # IO::K8s::AutoGen::class_path returns, e.g. "Spec::RateLimit") to the
-# upstream Go type name at the pinned upstream_version (v3.7.12):
+# upstream Go type name at the pinned upstream_version (v3.8.2):
 #   pkg/provider/kubernetes/crd/traefikio/v1alpha1/*.go (CRD-local types)
 #   pkg/config/dynamic/*.go ("dynamic.X" types embedded by the CRD types)
 #   pkg/types/domains.go (types.Domain), pkg/tls/tls.go (tls.GeneratedCert)
@@ -28,6 +28,7 @@ kinds:
       Spec::RoutesItem: Route
       Spec::RoutesItem::MiddlewaresItem: MiddlewareRef
       Spec::RoutesItem::Observability: RouterObservabilityConfig
+      Spec::RoutesItem::RespondingTimeouts: RouterRespondingTimeouts
       Spec::RoutesItem::ServicesItem: Service
       Spec::RoutesItem::ServicesItem::HealthCheck: ServerHealthCheck
       Spec::RoutesItem::ServicesItem::MiddlewaresItem: MiddlewareRef
@@ -71,6 +72,8 @@ kinds:
     no_reuse_core:
     - Spec::Chain::MiddlewaresItem
     - Spec::Errors::Service::MiddlewaresItem
+    - Spec::Tap::Request::Service::MiddlewaresItem
+    - Spec::Tap::Response::Service::MiddlewaresItem
     names:
       Spec::AddPrefix: AddPrefix
       Spec::BasicAuth: BasicAuth
@@ -117,6 +120,23 @@ kinds:
       Spec::Retry: Retry
       Spec::StripPrefix: StripPrefix
       Spec::StripPrefixRegex: StripPrefixRegex
+      Spec::Tap: Tap
+      Spec::Tap::Request: TapRequest
+      Spec::Tap::Request::Service: Service
+      Spec::Tap::Request::Service::HealthCheck: ServerHealthCheck
+      Spec::Tap::Request::Service::MiddlewaresItem: MiddlewareRef
+      Spec::Tap::Request::Service::PassiveHealthCheck: PassiveServerHealthCheck
+      Spec::Tap::Request::Service::ResponseForwarding: ResponseForwarding
+      Spec::Tap::Request::Service::Sticky: Sticky
+      Spec::Tap::Request::Service::Sticky::Cookie: Cookie
+      Spec::Tap::Response: TapResponse
+      Spec::Tap::Response::Service: Service
+      Spec::Tap::Response::Service::HealthCheck: ServerHealthCheck
+      Spec::Tap::Response::Service::MiddlewaresItem: MiddlewareRef
+      Spec::Tap::Response::Service::PassiveHealthCheck: PassiveServerHealthCheck
+      Spec::Tap::Response::Service::ResponseForwarding: ResponseForwarding
+      Spec::Tap::Response::Service::Sticky: Sticky
+      Spec::Tap::Response::Service::Sticky::Cookie: Cookie
     with:
     - IO::K8s::Role::Namespaced
     - IO::K8s::Role::MiddlewareBuilder
@@ -133,6 +153,7 @@ kinds:
     extra: []
     names:
       Spec::ForwardingTimeouts: ForwardingTimeouts
+      Spec::PeerCertSANsItem: SAN
       Spec::RootCAsItem: RootCA
       Spec::Spiffe: Spiffe
     with:
@@ -142,6 +163,7 @@ kinds:
     names:
       Spec::ProxyProtocol: ProxyProtocol
       Spec::Tls: TLSClientConfig
+      Spec::Tls::PeerCertSANsItem: SAN
       Spec::Tls::RootCAsItem: RootCA
       Spec::Tls::Spiffe: Spiffe
     with:

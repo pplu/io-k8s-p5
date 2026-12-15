@@ -3,7 +3,7 @@
 # Read by maint/crd-drift-check.pl --render/--check for --provider CertManager.
 # `names` maps the logical path below each Kind (what
 # IO::K8s::AutoGen::class_path returns, e.g. "Spec::Solver::Dns01::Route53")
-# to the upstream Go type name at the pinned upstream_version (v1.21.1):
+# to the upstream Go type name at the pinned upstream_version (v1.21.3):
 #   pkg/apis/certmanager/v1/types_certificate.go, types_certificaterequest.go,
 #   types_issuer.go (github.com/cert-manager/cert-manager -- IssuerSpec is
 #   the literal same Go type embedded by both Issuer and ClusterIssuer, so

@@ -13,7 +13,7 @@ k8s tls              => '+IO::K8s::Traefik::V1alpha1::TLS';
 
 EntryPoints defines the list of entry point names to bind to.
 Entry points have to be configured in the static configuration.
-More info: https://doc.traefik.io/traefik/v3.7/reference/install-configuration/entrypoints/
+More info: https://doc.traefik.io/traefik/v3.8/reference/install-configuration/entrypoints/
 Default: all.
 
 =cut
@@ -28,7 +28,7 @@ IngressClassName defines the name of the IngressClass cluster resource.
 
 ParentRefs defines references to parent IngressRoute resources for multi-layer routing.
 When set, this IngressRoute's routers will be children of the referenced parent IngressRoute's routers.
-More info: https://doc.traefik.io/traefik/v3.7/routing/routers/#parentrefs
+More info: https://doc.traefik.io/traefik/v3.8/routing/routers/#parentrefs
 
 =cut
 
@@ -41,7 +41,7 @@ Routes defines the list of routes.
 =attr tls
 
 TLS defines the TLS configuration.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/routing/router/#tls
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/routing/router/#tls
 
 =cut
 

@@ -113,7 +113,7 @@ Can only be used on a Kubernetes Service.
 =attr sticky
 
 Sticky defines the sticky sessions configuration.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/load-balancing/service/#sticky-sessions
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/load-balancing/service/#sticky-sessions
 
 =cut
 

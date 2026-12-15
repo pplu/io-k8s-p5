@@ -11,7 +11,7 @@ k8s routes           => ['+IO::K8s::Traefik::V1alpha1::RouteUDP'], { required =>
 
 EntryPoints defines the list of entry point names to bind to.
 Entry points have to be configured in the static configuration.
-More info: https://doc.traefik.io/traefik/v3.7/reference/install-configuration/entrypoints/
+More info: https://doc.traefik.io/traefik/v3.8/reference/install-configuration/entrypoints/
 Default: all.
 
 =cut

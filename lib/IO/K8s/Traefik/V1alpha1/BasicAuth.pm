@@ -11,7 +11,7 @@ k8s secret       => Str;
 =attr headerField
 
 HeaderField defines a header field to store the authenticated user.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/basicauth/#headerfield
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/basicauth/#headerfield
 
 =cut
 

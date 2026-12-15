@@ -29,12 +29,13 @@ k8s replacePathRegex  => '+IO::K8s::Traefik::V1alpha1::ReplacePathRegex';
 k8s retry             => '+IO::K8s::Traefik::V1alpha1::Retry';
 k8s stripPrefix       => '+IO::K8s::Traefik::V1alpha1::StripPrefix';
 k8s stripPrefixRegex  => '+IO::K8s::Traefik::V1alpha1::StripPrefixRegex';
+k8s tap               => '+IO::K8s::Traefik::V1alpha1::Tap';
 
 =attr addPrefix
 
 AddPrefix holds the add prefix middleware configuration.
 This middleware updates the path of a request before forwarding it.
-More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/addprefix/
+More info: https://doc.traefik.io/traefik/v3.8/middlewares/http/addprefix/
 
 =cut
 
@@ -42,7 +43,7 @@ More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/addprefix/
 
 BasicAuth holds the basic auth middleware configuration.
 This middleware restricts access to your services to known users.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/basicauth/
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/basicauth/
 
 =cut
 
@@ -50,7 +51,7 @@ More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/h
 
 Buffering holds the buffering middleware configuration.
 This middleware retries or limits the size of requests that can be forwarded to backends.
-More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/buffering/#maxrequestbodybytes
+More info: https://doc.traefik.io/traefik/v3.8/middlewares/http/buffering/#maxrequestbodybytes
 
 =cut
 
@@ -58,7 +59,7 @@ More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/buffering/#maxre
 
 Chain holds the configuration of the chain middleware.
 This middleware enables to define reusable combinations of other pieces of middleware.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/chain/
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/chain/
 
 =cut
 
@@ -72,7 +73,7 @@ CircuitBreaker holds the circuit breaker configuration.
 
 Compress holds the compress middleware configuration.
 This middleware compresses responses before sending them to the client, using gzip, brotli, or zstd compression.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/compress/
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/compress/
 
 =cut
 
@@ -87,7 +88,7 @@ This middleware exists to enable the correct behavior until at least the default
 
 DigestAuth holds the digest auth middleware configuration.
 This middleware restricts access to your services to known users.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/digestauth/
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/digestauth/
 
 =cut
 
@@ -101,7 +102,7 @@ EncodedCharacters configures which encoded characters are allowed in the request
 
 ErrorPage holds the custom error middleware configuration.
 This middleware returns a custom page in lieu of the default, according to configured ranges of HTTP Status codes.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/errorpages/
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/errorpages/
 
 =cut
 
@@ -109,7 +110,7 @@ More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/h
 
 ForwardAuth holds the forward auth middleware configuration.
 This middleware delegates the request authentication to a Service.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/forwardauth/
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/forwardauth/
 
 =cut
 
@@ -124,7 +125,7 @@ This middleware converts a gRPC web request to an HTTP/2 gRPC request.
 
 Headers holds the headers middleware configuration.
 This middleware manages the requests and responses headers.
-More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/headers/#customrequestheaders
+More info: https://doc.traefik.io/traefik/v3.8/middlewares/http/headers/#customrequestheaders
 
 =cut
 
@@ -132,7 +133,7 @@ More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/headers/#customr
 
 InFlightReq holds the in-flight request middleware configuration.
 This middleware limits the number of requests being processed and served concurrently.
-More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/inflightreq/
+More info: https://doc.traefik.io/traefik/v3.8/middlewares/http/inflightreq/
 
 =cut
 
@@ -140,7 +141,7 @@ More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/inflightreq/
 
 IPAllowList holds the IP allowlist middleware configuration.
 This middleware limits allowed requests based on the client IP.
-More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/ipallowlist/
+More info: https://doc.traefik.io/traefik/v3.8/middlewares/http/ipallowlist/
 
 =cut
 
@@ -154,14 +155,14 @@ Deprecated: please use IPAllowList instead.
 
 PassTLSClientCert holds the pass TLS client cert middleware configuration.
 This middleware adds the selected data from the passed client TLS certificate to a header.
-More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/passtlsclientcert/
+More info: https://doc.traefik.io/traefik/v3.8/middlewares/http/passtlsclientcert/
 
 =cut
 
 =attr plugin
 
 Plugin defines the middleware plugin configuration.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/overview/#community-middlewares
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/overview/#community-middlewares
 
 =cut
 
@@ -169,7 +170,7 @@ More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/h
 
 RateLimit holds the rate limit configuration.
 This middleware ensures that services will receive a fair amount of requests, and allows one to define what fair is.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/ratelimit/
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/ratelimit/
 
 =cut
 
@@ -177,7 +178,7 @@ More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/h
 
 RedirectRegex holds the redirect regex middleware configuration.
 This middleware redirects a request using regex matching and replacement.
-More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/redirectregex/#regex
+More info: https://doc.traefik.io/traefik/v3.8/middlewares/http/redirectregex/#regex
 
 =cut
 
@@ -185,7 +186,7 @@ More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/redirectregex/#r
 
 RedirectScheme holds the redirect scheme middleware configuration.
 This middleware redirects requests from a scheme/port to another.
-More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/redirectscheme/
+More info: https://doc.traefik.io/traefik/v3.8/middlewares/http/redirectscheme/
 
 =cut
 
@@ -193,7 +194,7 @@ More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/redirectscheme/
 
 ReplacePath holds the replace path middleware configuration.
 This middleware replaces the path of the request URL and store the original path in an X-Replaced-Path header.
-More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/replacepath/
+More info: https://doc.traefik.io/traefik/v3.8/middlewares/http/replacepath/
 
 =cut
 
@@ -201,7 +202,7 @@ More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/replacepath/
 
 ReplacePathRegex holds the replace path regex middleware configuration.
 This middleware replaces the path of a URL using regex matching and replacement.
-More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/replacepathregex/
+More info: https://doc.traefik.io/traefik/v3.8/middlewares/http/replacepathregex/
 
 =cut
 
@@ -210,7 +211,7 @@ More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/replacepathregex
 Retry holds the retry middleware configuration.
 This middleware reissues requests a given number of times to a backend server if that server does not reply.
 As soon as the server answers, the middleware stops retrying, regardless of the response status.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/retry/
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/retry/
 
 =cut
 
@@ -218,7 +219,7 @@ More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/h
 
 StripPrefix holds the strip prefix middleware configuration.
 This middleware removes the specified prefixes from the URL path.
-More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/stripprefix/
+More info: https://doc.traefik.io/traefik/v3.8/middlewares/http/stripprefix/
 
 =cut
 
@@ -226,7 +227,15 @@ More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/stripprefix/
 
 StripPrefixRegex holds the strip prefix regex middleware configuration.
 This middleware removes the matching prefixes from the URL path.
-More info: https://doc.traefik.io/traefik/v3.7/middlewares/http/stripprefixregex/
+More info: https://doc.traefik.io/traefik/v3.8/middlewares/http/stripprefixregex/
+
+=cut
+
+=attr tap
+
+Tap holds the tap middleware configuration.
+This middleware sends a copy of the requests and responses going through it to Kubernetes Services.
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/tap/
 
 =cut
 

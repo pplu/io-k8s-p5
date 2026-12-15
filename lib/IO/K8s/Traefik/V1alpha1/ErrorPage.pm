@@ -29,7 +29,7 @@ The {url} variable can be used in order to insert the escaped request URL.
 =attr service
 
 Service defines the reference to a Kubernetes Service that will serve the error page.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/errorpages/#service
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/errorpages/#service
 
 =cut
 

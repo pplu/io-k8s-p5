@@ -131,7 +131,7 @@ my $cnp = $k8s->new_object('CiliumNetworkPolicy',
 
 ### Traefik (10 CRDs)
 
-`IO::K8s::Traefik` covers `traefik.io/v1alpha1` (upstream v3.7.12):
+`IO::K8s::Traefik` covers `traefik.io/v1alpha1` (upstream v3.8.2):
 
 ```perl
 my $k8s = IO::K8s->new(with => ['IO::K8s::Traefik']);
@@ -143,7 +143,7 @@ my $ir = $k8s->new_object('IngressRoute',
 
 ### cert-manager (6 CRDs)
 
-`IO::K8s::CertManager` covers `cert-manager.io/v1` and `acme.cert-manager.io/v1` (upstream v1.21.1):
+`IO::K8s::CertManager` covers `cert-manager.io/v1` and `acme.cert-manager.io/v1` (upstream v1.21.3):
 
 ```perl
 my $k8s = IO::K8s->new(with => ['IO::K8s::CertManager']);

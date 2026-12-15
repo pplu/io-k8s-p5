@@ -17,7 +17,7 @@ InFlightConn defines the InFlightConn middleware configuration.
 
 IPAllowList defines the IPAllowList middleware configuration.
 This middleware accepts/refuses connections based on the client IP.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/tcp/middlewares/ipallowlist/
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/tcp/middlewares/ipallowlist/
 
 =cut
 
@@ -25,7 +25,7 @@ More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/t
 
 IPWhiteList defines the IPWhiteList middleware configuration.
 This middleware accepts/refuses connections based on the client IP.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/tcp/middlewares/ipwhitelist/
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/tcp/middlewares/ipwhitelist/
 
 Deprecated: please use IPAllowList instead.
 

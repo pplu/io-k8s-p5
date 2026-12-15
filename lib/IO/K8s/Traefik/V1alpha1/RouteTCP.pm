@@ -12,7 +12,7 @@ k8s syntax      => Str, { enum => [qw(v3 v2)] };
 =attr match
 
 Match defines the router's rule.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/tcp/routing/rules-and-priority/
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/tcp/routing/rules-and-priority/
 
 =cut
 
@@ -25,7 +25,7 @@ Middlewares defines the list of references to MiddlewareTCP resources.
 =attr priority
 
 Priority defines the router's priority.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/tcp/routing/rules-and-priority/#priority
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/tcp/routing/rules-and-priority/#priority
 
 =cut
 
@@ -38,7 +38,7 @@ Services defines the list of TCP services.
 =attr syntax
 
 Syntax defines the router's rule syntax.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/tcp/routing/rules-and-priority/#rulesyntax
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/tcp/routing/rules-and-priority/#rulesyntax
 
 Deprecated: Please do not use this field and rewrite the router rules to use the v3 syntax.
 

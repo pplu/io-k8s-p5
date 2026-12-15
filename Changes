@@ -26,6 +26,14 @@ Revision history for IO-K8s
     subresources (status on HelmChart), so to_crd writes
     spec.versions[].subresources. The HelmChart timeout accepts any duration
     string upstream accepts, such as 1.5h.
+  - Traefik tracks Traefik v3.8.2: the tap middleware (request and response
+    records sent to a service, whose middlewares are MiddlewareRef like those
+    of every other service), routes[].respondingTimeouts, Buffering
+    disableRequestBuffer and disableResponseBuffer, ForwardingTimeouts
+    readTimeout and writeTimeout, Mirroring streamBody, ServersTransport
+    curvePreferences and peerCertSANs, and TLSClientConfig cipherSuites,
+    curvePreferences, minVersion, maxVersion and peerCertSANs. CertManager
+    tracks cert-manager v1.21.3: CertificateACMEARIStatus certID.
   - PrometheusOperator tracks prometheus-operator v0.96.0: extraScrapeMetrics
     on the scraping Kinds, Prometheus retentionPercentage and
     ruleConfigMapsMinimumCount, Alertmanager alertmanagerConfigFileSystemMode,

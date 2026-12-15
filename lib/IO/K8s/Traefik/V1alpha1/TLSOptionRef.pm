@@ -9,14 +9,14 @@ k8s namespace => Str;
 =attr name
 
 Name defines the name of the referenced TLSOption.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/kubernetes/crd/http/tlsoption/
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/kubernetes/crd/http/tlsoption/
 
 =cut
 
 =attr namespace
 
 Namespace defines the namespace of the referenced TLSOption.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/kubernetes/crd/http/tlsoption/
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/kubernetes/crd/http/tlsoption/
 
 =cut
 

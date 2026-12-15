@@ -54,7 +54,7 @@ This can be a reference to a named port.
 =attr proxyProtocol
 
 ProxyProtocol defines the PROXY protocol configuration.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/tcp/service/#proxy-protocol
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/tcp/service/#proxy-protocol
 
 Deprecated: ProxyProtocol will not be supported in future APIVersions, please use ServersTransport to configure ProxyProtocol instead.
 

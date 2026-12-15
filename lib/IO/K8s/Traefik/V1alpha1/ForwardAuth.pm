@@ -46,7 +46,7 @@ AuthResponseHeaders defines the list of headers to copy from the authentication 
 =attr authResponseHeadersRegex
 
 AuthResponseHeadersRegex defines the regex to match headers to copy from the authentication server response and set on forwarded request, after stripping all headers that match the regex.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/forwardauth/#authresponseheadersregex
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/forwardauth/#authresponseheadersregex
 
 =cut
 
@@ -65,7 +65,7 @@ ForwardBody defines whether to send the request body to the authentication serve
 =attr headerField
 
 HeaderField defines a header field to store the authenticated user.
-More info: https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/forwardauth/#headerfield
+More info: https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/forwardauth/#headerfield
 
 =cut
 
