@@ -35,7 +35,7 @@ using API version C<agents.x-k8s.io/v1alpha1>. The C<spec> and C<status> fields 
 typed inline structs generated from the upstream AgentSandbox Go types.
 
 As of upstream AgentSandbox v0.5.4, this API version is still served but is no longer
-the storage version — C<agents.x-k8s.io/v1beta1> (see
+the storage version - C<agents.x-k8s.io/v1beta1> (see
 L<IO::K8s::AgentSandbox::V1beta1::Sandbox>) is now canonical. This C<v1alpha1> track
 still carries C<spec.replicas> / C<status.replicas>, unlike C<v1beta1>, but has gained
 C<spec.service> and C<status.podIPs>.

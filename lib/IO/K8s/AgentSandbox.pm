@@ -96,7 +96,7 @@ C<PodMetadata>, C<PersistentVolumeClaimTemplate>, C<EmbeddedObjectMetadata> --
 C<Sandbox> and C<SandboxTemplate> both embed agent-sandbox's C<SandboxBlueprint>
 inline) is one shared class, not a copy per Kind.
 
-Each kind ships two API versions on disk — C<v1alpha1> (served through the v0.5.x
+Each kind ships two API versions on disk - C<v1alpha1> (served through the v0.5.x
 line and B<removed upstream at v1.0.0>: agent-sandbox's v1.0.0 tag ships no
 C<api/v1alpha1> directory at all, so there is no manifest left to render it from) and
 C<v1beta1> (the current, and now only, upstream-served version). The C<v1alpha1>
@@ -109,7 +109,7 @@ domain-qualified lookup (e.g. C<agents.x-k8s.io/v1alpha1/Sandbox>).
 
 AgentSandbox manages isolated, stateful, singleton workloads for AI agent runtimes.
 
-Not loaded by default — opt in via the C<with> constructor parameter of
+Not loaded by default - opt in via the C<with> constructor parameter of
 L<IO::K8s> or by calling C<< $k8s->add('IO::K8s::AgentSandbox') >> at runtime.
 
 =head2 Included CRDs (agents.x-k8s.io/v1beta1, agents.x-k8s.io/v1alpha1)

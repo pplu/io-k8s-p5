@@ -22,7 +22,7 @@ of attributes.
     );
 
     $props->default->value;    # 'nginx'
-    $props->TO_JSON->{default} # 'nginx' — bare, not { value => 'nginx' }
+    $props->TO_JSON->{default} # 'nginx' - bare, not { value => 'nginx' }
 
 The C<spec_*> methods of L<IO::K8s::Role::SpecBuilder> walk through a field
 of this class into its value, the way the wire JSON reads: on a K3s

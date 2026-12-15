@@ -29,7 +29,7 @@ Must not contain more than 10 entries. Must be sorted in ascending order.
 
 If this field is set, Default must be defined and it must be included in ValidValues list.
 
-If the requested amount does not match any valid value but smaller than some valid values, the scheduler calculates the smallest valid value that is greater than or equal to the request. That is: min(ceil(requestedValue) ∈ validValues), where requestedValue ≤ max(validValues).
+If the requested amount does not match any valid value but smaller than some valid values, the scheduler calculates the smallest valid value that is greater than or equal to the request. That is: C<< min(ceil(requestedValue) in validValues), where requestedValue <= max(validValues) >>.
 
 If the requested amount exceeds all valid values, the request violates the policy, and this device cannot be allocated.
 

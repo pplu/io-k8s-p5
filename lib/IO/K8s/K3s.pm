@@ -60,18 +60,18 @@ __END__
 Resource map provider for L<K3s|https://k3s.io/> Custom Resource Definitions.
 Registers 4 CRD classes covering C<helm.cattle.io/v1> and C<k3s.cattle.io/v1>.
 
-Not loaded by default — opt in via the C<with> constructor parameter of
+Not loaded by default - opt in via the C<with> constructor parameter of
 L<IO::K8s> or by calling C<< $k8s->add('IO::K8s::K3s') >> at runtime.
 
 =head2 Included CRDs (helm.cattle.io/v1)
 
-HelmChart, HelmChartConfig — namespace-scoped.
+HelmChart, HelmChartConfig - namespace-scoped.
 
 =head2 Included CRDs (k3s.cattle.io/v1)
 
-Addon — namespace-scoped.
+Addon - namespace-scoped.
 
-ETCDSnapshotFile — cluster-scoped.
+ETCDSnapshotFile - cluster-scoped.
 
 =seealso
 

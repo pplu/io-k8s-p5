@@ -96,7 +96,7 @@ Gateway, GatewayClass, HTTPRoute and ReferenceGrant.
 The Gateway API is an official Kubernetes SIG-Network project that provides
 expressive, extensible, and role-oriented interfaces for service networking.
 
-Not loaded by default — opt in via the C<with> constructor parameter of
+Not loaded by default - opt in via the C<with> constructor parameter of
 L<IO::K8s> or by calling C<< $k8s->add('IO::K8s::GatewayAPI') >> at runtime.
 
 =head2 Included CRDs (gateway.networking.k8s.io/v1)

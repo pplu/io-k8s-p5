@@ -1049,7 +1049,7 @@ sub condition_message {
 Add an ownerReference pointing to another API object.
 Returns C<$self> for chaining.
 
-The owner must carry a C<metadata.uid> — the uid is assigned by the API
+The owner must carry a C<metadata.uid> - the uid is assigned by the API
 server, so only an object read back from the cluster can be referenced.
 A locally built owner (no metadata, or no uid) makes set_owner die,
 naming the owner.
@@ -1057,11 +1057,11 @@ naming the owner.
 C<< controller => 0|1 >> (default 1) marks the reference as the managing
 controller. Kubernetes allows at most one ownerReference with
 C<controller: true> per object: adding a second one dies, naming the
-existing controller reference — pass C<< controller => 0 >> for
+existing controller reference - pass C<< controller => 0 >> for
 additional, non-controlling owners.
 
 Setting the same owner twice (same uid) is an idempotent no-op, even
-when the repeated call asks for C<controller> — the existing reference
+when the repeated call asks for C<controller> - the existing reference
 is left untouched.
 
 C<blockOwnerDeletion> is never set; upstream defaults it to false.

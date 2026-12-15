@@ -78,7 +78,7 @@ class, not a copy per Kind -- most notably C<IssuerSpec>/C<IssuerStatus>
 themselves, the literal same Go types embedded by both C<Issuer> and
 C<ClusterIssuer>, so those two Kinds share their entire spec/status tree.
 
-Not loaded by default — opt in via the C<with> constructor parameter of
+Not loaded by default - opt in via the C<with> constructor parameter of
 L<IO::K8s> or by calling C<< $k8s->add('IO::K8s::CertManager') >> at runtime.
 
 =head2 Included CRDs (cert-manager.io/v1)

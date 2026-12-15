@@ -33,9 +33,9 @@ C<extensions.agents.x-k8s.io/v1alpha1>. The C<spec> and C<status> fields are typ
 inline structs generated from the upstream AgentSandbox Go types.
 
 As of upstream AgentSandbox v0.5.4, this API version is still served but is no longer
-the storage version — C<extensions.agents.x-k8s.io/v1beta1> (see
+the storage version - C<extensions.agents.x-k8s.io/v1beta1> (see
 L<IO::K8s::AgentSandbox::V1beta1::SandboxWarmPool>) is now canonical. This C<v1alpha1>
-track has gained C<spec.updateStrategy.type> (C<Recreate> or C<OnReplenish>) — the
+track has gained C<spec.updateStrategy.type> (C<Recreate> or C<OnReplenish>) - the
 same addition made to the C<v1beta1> track.
 
 =seealso
