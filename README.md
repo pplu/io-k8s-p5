@@ -194,7 +194,7 @@ my $sandbox = $k8s->new_object('Sandbox',
 
 ### Prometheus Operator (10 CRDs)
 
-`IO::K8s::PrometheusOperator` covers `monitoring.coreos.com/v1` (Prometheus, Alertmanager, ServiceMonitor, PodMonitor, PrometheusRule, Probe, ThanosRuler) and `monitoring.coreos.com/v1alpha1` (ScrapeConfig, AlertmanagerConfig, PrometheusAgent) (upstream v0.93.1):
+`IO::K8s::PrometheusOperator` covers `monitoring.coreos.com/v1` (Prometheus, Alertmanager, ServiceMonitor, PodMonitor, PrometheusRule, Probe, ThanosRuler) and `monitoring.coreos.com/v1alpha1` (ScrapeConfig, AlertmanagerConfig, PrometheusAgent) (upstream v0.96.0):
 
 ```perl
 my $k8s = IO::K8s->new(with => ['IO::K8s::PrometheusOperator']);

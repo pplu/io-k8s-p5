@@ -1,7 +1,7 @@
 # PrometheusOperator CRD emitter overlay (D5/D6, k95 conventions, k120).
 #
 # Read by maint/crd-drift-check.pl --render/--check for --provider
-# PrometheusOperator, at the pinned upstream_version (v0.93.1,
+# PrometheusOperator, at the pinned upstream_version (v0.96.0,
 # github.com/prometheus-operator/prometheus-operator). `names` maps the
 # logical path below each Kind (what IO::K8s::AutoGen::class_path returns,
 # e.g. Spec::ClusterTLS) to the bare upstream Go type name -- which is the
@@ -91,6 +91,7 @@ kinds:
       Spec::AlertmanagerConfiguration::Global::Webex: GlobalWebexConfig
       Spec::AlertmanagerConfiguration::Global::Wechat: GlobalWeChatConfig
       Spec::AlertmanagerConfiguration::TemplatesItem: SecretOrConfigMap
+      Spec::AutoGomemlimit: AutoGomemlimitSpec
       Spec::ClusterTLS: ClusterTLSConfig
       Spec::ClusterTLS::Client: SafeTLSConfig
       Spec::ClusterTLS::Client::Ca: SecretOrConfigMap
@@ -319,6 +320,7 @@ kinds:
       Spec::ReceiversItem::WechatConfigsItem::HttpConfig::TlsConfig::Ca: SecretOrConfigMap
       Spec::ReceiversItem::WechatConfigsItem::HttpConfig::TlsConfig::Cert: SecretOrConfigMap
       Spec::Route: Route
+      Spec::Route::LabelsItem: KeyValue
       Spec::Route::MatchersItem: Matcher
       Status: ConfigResourceStatus
       Status::BindingsItem: WorkloadBinding
@@ -429,6 +431,7 @@ kinds:
       Spec::RemoteWriteItem::AzureAd::Sdk: AzureSDK
       Spec::RemoteWriteItem::AzureAd::WorkloadIdentity: AzureWorkloadIdentity
       Spec::RemoteWriteItem::BasicAuth: BasicAuth
+      Spec::RemoteWriteItem::GoogleIAM: GoogleIAM
       Spec::RemoteWriteItem::MetadataConfig: MetadataConfig
       Spec::RemoteWriteItem::Oauth2: OAuth2
       Spec::RemoteWriteItem::Oauth2::ClientId: SecretOrConfigMap
@@ -496,6 +499,7 @@ kinds:
     - Spec::ExcludedFromEnforcementItem
     names:
       Spec: PrometheusAgentSpec
+      Spec::AdditionalArgsItem: Argument
       Spec::ApiserverConfig: APIServerConfig
       Spec::ApiserverConfig::Authorization: Authorization
       Spec::ApiserverConfig::BasicAuth: BasicAuth
@@ -515,6 +519,7 @@ kinds:
       Spec::RemoteWriteItem::AzureAd::Sdk: AzureSDK
       Spec::RemoteWriteItem::AzureAd::WorkloadIdentity: AzureWorkloadIdentity
       Spec::RemoteWriteItem::BasicAuth: BasicAuth
+      Spec::RemoteWriteItem::GoogleIAM: GoogleIAM
       Spec::RemoteWriteItem::MetadataConfig: MetadataConfig
       Spec::RemoteWriteItem::Oauth2: OAuth2
       Spec::RemoteWriteItem::Oauth2::ClientId: SecretOrConfigMap
@@ -560,7 +565,6 @@ kinds:
       Spec::Web::TlsConfig: WebTLSConfig
       Spec::Web::TlsConfig::Cert: SecretOrConfigMap
       Spec::Web::TlsConfig::Client_ca: SecretOrConfigMap
-      Spec::AdditionalArgsItem: Argument
       Status: PrometheusStatus
       Status::ConditionsItem: Condition
       Status::ShardStatusesItem: ShardStatus
@@ -814,6 +818,7 @@ kinds:
     - Spec::ExcludedFromEnforcementItem
     names:
       Spec: ThanosRulerSpec
+      Spec::AdditionalArgsItem: Argument
       Spec::ExcludedFromEnforcementItem: ObjectReference
       Spec::GrpcServerTlsConfig: GRPCServerTLSConfig
       Spec::GrpcServerTlsConfig::Ca: SecretOrConfigMap
@@ -829,6 +834,7 @@ kinds:
       Spec::RemoteWriteItem::AzureAd::Sdk: AzureSDK
       Spec::RemoteWriteItem::AzureAd::WorkloadIdentity: AzureWorkloadIdentity
       Spec::RemoteWriteItem::BasicAuth: BasicAuth
+      Spec::RemoteWriteItem::GoogleIAM: GoogleIAM
       Spec::RemoteWriteItem::MetadataConfig: MetadataConfig
       Spec::RemoteWriteItem::Oauth2: OAuth2
       Spec::RemoteWriteItem::Oauth2::ClientId: SecretOrConfigMap
@@ -856,6 +862,5 @@ kinds:
       Spec::Web::TlsConfig: WebTLSConfig
       Spec::Web::TlsConfig::Cert: SecretOrConfigMap
       Spec::Web::TlsConfig::Client_ca: SecretOrConfigMap
-      Spec::AdditionalArgsItem: Argument
       Status: ThanosRulerStatus
       Status::ConditionsItem: Condition

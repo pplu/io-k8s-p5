@@ -7,7 +7,7 @@ k8s apiVersion => Str;
 k8s kind       => Str;
 k8s metadata   => '+IO::K8s::PrometheusOperator::V1alpha1::EmbeddedObjectMetadata';
 k8s spec       => 'Core::V1::PersistentVolumeClaimSpec';
-k8s status     => '+IO::K8s::PrometheusOperator::V1alpha1::PersistentVolumeClaimStatus';
+k8s status     => 'Core::V1::PersistentVolumeClaimStatus';
 
 =attr apiVersion
 

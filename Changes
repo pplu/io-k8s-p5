@@ -26,6 +26,19 @@ Revision history for IO-K8s
     subresources (status on HelmChart), so to_crd writes
     spec.versions[].subresources. The HelmChart timeout accepts any duration
     string upstream accepts, such as 1.5h.
+  - PrometheusOperator tracks prometheus-operator v0.96.0: extraScrapeMetrics
+    on the scraping Kinds, Prometheus retentionPercentage and
+    ruleConfigMapsMinimumCount, Alertmanager alertmanagerConfigFileSystemMode,
+    autoGomemlimit, clusterPeerName and web.corsOrigin, Telegram botToken and
+    botTokenFile, remote write googleIAM, mode, queueConfig.shardByLabels and
+    sigv4.serviceName, AlertmanagerConfig route labels, Slack
+    postUpdatesToThread and Rocket.Chat messageText. The Hetzner role and
+    OpenStack availability enums take the upstream spellings only (Hcloud,
+    Robot; Public, Admin, Internal), web clientAuthType is an enum, queue
+    sizes are at least 0. storage.emptyDir, volumeMounts and the volume claim
+    template status are Core::V1::EmptyDirVolumeSource, VolumeMount and
+    PersistentVolumeClaimStatus now; code that checks ref() or isa on those
+    values must use the core names.
   - PrometheusOperator covers all ten upstream CRDs: ThanosRuler
     (monitoring.coreos.com/v1), AlertmanagerConfig and PrometheusAgent
     (monitoring.coreos.com/v1alpha1) join the resource map, typed to full

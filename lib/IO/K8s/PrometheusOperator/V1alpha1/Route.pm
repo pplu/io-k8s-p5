@@ -8,6 +8,7 @@ k8s continue            => Bool;
 k8s groupBy             => [Str];
 k8s groupInterval       => Str, { pattern => qr/^(0|(([0-9]+)y)?(([0-9]+)w)?(([0-9]+)d)?(([0-9]+)h)?(([0-9]+)m)?(([0-9]+)s)?(([0-9]+)ms)?)$/ };
 k8s groupWait           => Str, { pattern => qr/^(0|(([0-9]+)y)?(([0-9]+)w)?(([0-9]+)d)?(([0-9]+)h)?(([0-9]+)m)?(([0-9]+)s)?(([0-9]+)ms)?)$/ };
+k8s labels              => ['+IO::K8s::PrometheusOperator::V1alpha1::KeyValue'];
 k8s matchers            => ['+IO::K8s::PrometheusOperator::V1alpha1::Matcher'];
 k8s muteTimeIntervals   => [Str];
 k8s receiver            => Str;
@@ -48,6 +49,16 @@ Example: "5m"
 
 groupWait defines how long to wait before sending the initial notification.
 Example: "30s"
+
+=cut
+
+=attr labels
+
+labels defines the list of labels that will be attached to the alerts matching this route.
+They can be inherited by child routes and can be overridden by child routes.
+The values support template expressions.
+
+It requires Alertmanager >= 0.34.0.
 
 =cut
 

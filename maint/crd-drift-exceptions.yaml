@@ -212,6 +212,15 @@ ignore_unrendered:
     path: IO/K8s/AgentSandbox/V1beta1/PodTemplate.pm
     reason: "k156: podTemplate now reuses Core::V1::PodTemplateSpec; this per-provider copy is unreferenced. Kept shipped rather than removed (removal would need IO::K8s::Deprecated stubs -- deferred)"
   - provider: PrometheusOperator
+    path: IO/K8s/PrometheusOperator/V1/EmptyDirVolumeSource.pm
+    reason: "k213: since v0.96.0 storage.emptyDir (mode) has the shape of Core::V1::EmptyDirVolumeSource and reuses it; this per-provider copy is unreferenced. Kept shipped rather than removed (removal would need IO::K8s::Deprecated stubs -- deferred)"
+  - provider: PrometheusOperator
+    path: IO/K8s/PrometheusOperator/V1/PersistentVolumeClaimStatus.pm
+    reason: "k213: since v0.96.0 the volumeClaimTemplate status (healthStatus) has the shape of Core::V1::PersistentVolumeClaimStatus and reuses it; this per-provider copy is unreferenced. Kept shipped rather than removed (removal would need IO::K8s::Deprecated stubs -- deferred)"
+  - provider: PrometheusOperator
+    path: IO/K8s/PrometheusOperator/V1/VolumeMount.pm
+    reason: "k213: since v0.96.0 volumeMounts (bindMountOptions) have the shape of Core::V1::VolumeMount and reuse it; this per-provider copy is unreferenced. Kept shipped rather than removed (removal would need IO::K8s::Deprecated stubs -- deferred)"
+  - provider: PrometheusOperator
     path: IO/K8s/PrometheusOperator/V1/PersistentVolumeClaimTemplate.pm
     reason: "k156: storage.ephemeral.volumeClaimTemplate (Prometheus + PrometheusAgent, via the shared EphemeralVolumeSource) now reuses Core::V1::PersistentVolumeClaimTemplate; this per-provider copy is unreferenced. Kept shipped rather than removed (removal would need IO::K8s::Deprecated stubs -- deferred)"
   - provider: ExternalSecrets
@@ -518,12 +527,6 @@ accept_structural_divergence:
   - provider: ExternalSecrets
     path: IO/K8s/ExternalSecrets/V1alpha1/ClusterGeneratorGenerator.pm
     reason: "k133 Weg 1 / k55 / k120: typed-empty UUIDSpec deliberately kept as a superset -- lib types uuidSpec as +IO::K8s::ExternalSecrets::V1alpha1::UUIDSpec, the emitter renders the opaque map (Opaque; { Str => 1 } before k191)"
-  - provider: PrometheusOperator
-    path: IO/K8s/PrometheusOperator/V1/PersistentVolumeClaimStatus.pm
-    reason: "k212: emitter artefact -- upstream puts the Quantity pattern on the map VALUES (additionalProperties, x-kubernetes-int-or-string); the render types allocatedResources and capacity as HashRef[IntOrStr] with the pattern on the map itself, where it constrains nothing. lib types both HashRef[Quantity]"
-  - provider: PrometheusOperator
-    path: IO/K8s/PrometheusOperator/V1alpha1/PersistentVolumeClaimStatus.pm
-    reason: "k212: same emitter artefact as the V1 class (PrometheusAgent storage.volumeClaimTemplate.status); lib types allocatedResources and capacity HashRef[Quantity]"
   - provider: K3s
     path: IO/K8s/K3s/V1/HelmChartConfigSpec.pm
     reason: "k217: emitter artefact -- spec.values is a typeless field with x-kubernetes-preserve-unknown-fields (structured Helm values, any JSON); the render types it Str with preserve_unknown, lib types it Apiextensions::V1::JSON so a nested map round-trips. lib keeps the JSON type"

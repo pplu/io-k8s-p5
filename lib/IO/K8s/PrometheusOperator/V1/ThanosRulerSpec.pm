@@ -67,7 +67,7 @@ k8s tracingConfig                      => 'Core::V1::SecretKeySelector';
 k8s tracingConfigFile                  => Str;
 k8s updateStrategy                     => '+IO::K8s::PrometheusOperator::V1::StatefulSetUpdateStrategy';
 k8s version                            => Str;
-k8s volumeMounts                       => ['+IO::K8s::PrometheusOperator::V1::VolumeMount'];
+k8s volumeMounts                       => ['Core::V1::VolumeMount'];
 k8s volumes                            => ['Core::V1::Volume'];
 k8s web                                => '+IO::K8s::PrometheusOperator::V1::ThanosRulerWebSpec';
 

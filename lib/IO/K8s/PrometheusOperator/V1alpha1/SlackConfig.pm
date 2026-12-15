@@ -3,31 +3,32 @@ package IO::K8s::PrometheusOperator::V1alpha1::SlackConfig;
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 
-k8s actions       => ['+IO::K8s::PrometheusOperator::V1alpha1::SlackAction'];
-k8s apiURL        => 'Core::V1::SecretKeySelector';
-k8s callbackId    => Str;
-k8s channel       => Str;
-k8s color         => Str;
-k8s fallback      => Str;
-k8s fields        => ['+IO::K8s::PrometheusOperator::V1alpha1::SlackField'];
-k8s footer        => Str;
-k8s httpConfig    => '+IO::K8s::PrometheusOperator::V1alpha1::HTTPConfig';
-k8s iconEmoji     => Str;
-k8s iconURL       => Str;
-k8s imageURL      => Str;
-k8s linkNames     => Bool;
-k8s messageText   => Str;
-k8s mrkdwnIn      => [Str];
-k8s pretext       => Str;
-k8s sendResolved  => Bool;
-k8s shortFields   => Bool;
-k8s text          => Str;
-k8s thumbURL      => Str;
-k8s timeout       => Str, { pattern => qr/^(0|(([0-9]+)y)?(([0-9]+)w)?(([0-9]+)d)?(([0-9]+)h)?(([0-9]+)m)?(([0-9]+)s)?(([0-9]+)ms)?)$/ };
-k8s title         => Str;
-k8s titleLink     => Str;
-k8s updateMessage => Bool;
-k8s username      => Str;
+k8s actions             => ['+IO::K8s::PrometheusOperator::V1alpha1::SlackAction'];
+k8s apiURL              => 'Core::V1::SecretKeySelector';
+k8s callbackId          => Str;
+k8s channel             => Str;
+k8s color               => Str;
+k8s fallback            => Str;
+k8s fields              => ['+IO::K8s::PrometheusOperator::V1alpha1::SlackField'];
+k8s footer              => Str;
+k8s httpConfig          => '+IO::K8s::PrometheusOperator::V1alpha1::HTTPConfig';
+k8s iconEmoji           => Str;
+k8s iconURL             => Str;
+k8s imageURL            => Str;
+k8s linkNames           => Bool;
+k8s messageText         => Str;
+k8s mrkdwnIn            => [Str];
+k8s postUpdatesToThread => Bool;
+k8s pretext             => Str;
+k8s sendResolved        => Bool;
+k8s shortFields         => Bool;
+k8s text                => Str;
+k8s thumbURL            => Str;
+k8s timeout             => Str, { pattern => qr/^(0|(([0-9]+)y)?(([0-9]+)w)?(([0-9]+)d)?(([0-9]+)h)?(([0-9]+)m)?(([0-9]+)s)?(([0-9]+)ms)?)$/ };
+k8s title               => Str;
+k8s titleLink           => Str;
+k8s updateMessage       => Bool;
+k8s username            => Str;
 
 =attr actions
 
@@ -123,6 +124,15 @@ It requires Alertmanager >= v0.31.0.
 
 mrkdwnIn defines which fields should be parsed as Slack markdown.
 Valid values include "pretext", "text", and "fields".
+
+=cut
+
+=attr postUpdatesToThread
+
+postUpdatesToThread posts subsequent notifications of an alert group as
+replies in the thread of the initial message instead of new channel messages.
+Please note that Webhook URLs do not support threads.
+It requires Alertmanager >= v0.35.0.
 
 =cut
 

@@ -6,6 +6,7 @@ use IO::K8s::Resource;
 k8s attachMetadata                 => '+IO::K8s::PrometheusOperator::V1::AttachMetadata';
 k8s bodySizeLimit                  => Str, { pattern => qr/(^0|([0-9]*[.])?[0-9]+((K|M|G|T|E|P)i?)?B)$/ };
 k8s convertClassicHistogramsToNHCB => Bool;
+k8s extraScrapeMetrics             => Bool;
 k8s fallbackScrapeProtocol         => Str, { enum => [qw(PrometheusProto OpenMetricsText0.0.1 OpenMetricsText1.0.0 PrometheusText0.0.4 PrometheusText1.0.0)] };
 k8s jobLabel                       => Str;
 k8s keepDroppedTargets             => Int, { minimum => 0 };
@@ -48,6 +49,16 @@ It requires Prometheus >= v2.28.0.
 
 convertClassicHistogramsToNHCB defines whether to convert all scraped classic histograms into a native histogram with custom buckets.
 It requires Prometheus >= v3.0.0.
+
+=cut
+
+=attr extraScrapeMetrics
+
+extraScrapeMetrics defines whether to store additional time series for each scrape:
+`scrape_timeout_seconds`, `scrape_sample_limit` and `scrape_body_size_bytes`.
+These metrics help monitor how close targets are to their configured limits.
+
+It requires Prometheus >= v3.10.0.
 
 =cut
 

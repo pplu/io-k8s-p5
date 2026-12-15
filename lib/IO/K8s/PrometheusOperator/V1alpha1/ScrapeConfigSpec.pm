@@ -17,6 +17,7 @@ k8s ec2SDConfigs                   => ['+IO::K8s::PrometheusOperator::V1alpha1::
 k8s enableCompression              => Bool;
 k8s enableHTTP2                    => Bool;
 k8s eurekaSDConfigs                => ['+IO::K8s::PrometheusOperator::V1alpha1::EurekaSDConfig'];
+k8s extraScrapeMetrics             => Bool;
 k8s fallbackScrapeProtocol         => Str, { enum => [qw(PrometheusProto OpenMetricsText0.0.1 OpenMetricsText1.0.0 PrometheusText0.0.4 PrometheusText1.0.0)] };
 k8s fileSDConfigs                  => ['+IO::K8s::PrometheusOperator::V1alpha1::FileSDConfig'];
 k8s gceSDConfigs                   => ['+IO::K8s::PrometheusOperator::V1alpha1::GCESDConfig'];
@@ -155,6 +156,16 @@ enableHTTP2 defines whether to enable HTTP2.
 =attr eurekaSDConfigs
 
 eurekaSDConfigs defines a list of Eureka service discovery configurations.
+
+=cut
+
+=attr extraScrapeMetrics
+
+extraScrapeMetrics defines whether to store additional time series for each scrape:
+`scrape_timeout_seconds`, `scrape_sample_limit` and `scrape_body_size_bytes`.
+These metrics help monitor how close targets are to their configured limits.
+
+It requires Prometheus >= v3.10.0.
 
 =cut
 

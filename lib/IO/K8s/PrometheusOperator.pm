@@ -4,7 +4,7 @@ our $VERSION = '1.114';
 use Moo;
 with 'IO::K8s::Role::ResourceMap';
 
-sub upstream_version { 'v0.93.1' }  # prometheus-operator/prometheus-operator
+sub upstream_version { 'v0.96.0' }  # prometheus-operator/prometheus-operator
 
 # Upstream CRD manifests for the pinned upstream_version, consumed by
 # maint/crd-drift-check.pl. Data only -- no fetching happens here. `base`
@@ -75,7 +75,7 @@ C<monitoring.coreos.com/v1> (C<Alertmanager>, C<Prometheus>,
 C<ServiceMonitor>, C<PodMonitor>, C<Probe>, C<PrometheusRule>,
 C<ThanosRuler>) and C<monitoring.coreos.com/v1alpha1>
 (C<AlertmanagerConfig>, C<PrometheusAgent>, C<ScrapeConfig>), matching
-upstream prometheus-operator v0.93.1. All ten Kinds are namespaced.
+upstream prometheus-operator v0.96.0. All ten Kinds are namespaced.
 
 Every Kind is modeled to full depth: each Kind's C<spec> (and, where
 upstream declares one, C<status>) is a typed object graph of further

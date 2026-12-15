@@ -6,7 +6,7 @@ use IO::K8s::Resource;
 k8s cert                     => '+IO::K8s::PrometheusOperator::V1::SecretOrConfigMap';
 k8s certFile                 => Str;
 k8s cipherSuites             => [Str];
-k8s clientAuthType           => Str;
+k8s clientAuthType           => Str, { enum => [qw(NoClientCert RequestClientCert RequireAnyClientCert VerifyClientCertIfGiven RequireAndVerifyClientCert)] };
 k8s clientCAFile             => Str;
 k8s client_ca                => '+IO::K8s::PrometheusOperator::V1::SecretOrConfigMap';
 k8s curvePreferences         => [Str];

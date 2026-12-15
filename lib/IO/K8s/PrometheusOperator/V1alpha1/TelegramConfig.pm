@@ -70,7 +70,7 @@ This is the content that will be sent to the specified chat.
 
 messageThreadID defines the Telegram Group Topic ID for threaded messages.
 This allows sending messages to specific topics within Telegram groups.
-It requires Alertmanager >= 0.26.0.
+It requires Alertmanager >= 0.28.0.
 
 =cut
 

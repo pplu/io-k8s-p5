@@ -7,7 +7,7 @@ k8s allTenants                  => Bool;
 k8s applicationCredentialId     => Str;
 k8s applicationCredentialName   => Str;
 k8s applicationCredentialSecret => 'Core::V1::SecretKeySelector';
-k8s availability                => Str, { enum => [qw(Public public Admin admin Internal internal)] };
+k8s availability                => Str, { enum => [qw(Public Admin Internal)] };
 k8s domainID                    => Str;
 k8s domainName                  => Str;
 k8s identityEndpoint            => Str, { pattern => qr/^https?:\/\/.+$/ };

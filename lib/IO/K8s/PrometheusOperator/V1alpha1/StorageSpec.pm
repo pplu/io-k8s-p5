@@ -4,7 +4,7 @@ our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s disableMountSubPath => Bool;
-k8s emptyDir            => '+IO::K8s::PrometheusOperator::V1alpha1::EmptyDirVolumeSource';
+k8s emptyDir            => 'Core::V1::EmptyDirVolumeSource';
 k8s ephemeral           => '+IO::K8s::PrometheusOperator::V1alpha1::EphemeralVolumeSource';
 k8s volumeClaimTemplate => '+IO::K8s::PrometheusOperator::V1alpha1::EmbeddedPersistentVolumeClaim';
 

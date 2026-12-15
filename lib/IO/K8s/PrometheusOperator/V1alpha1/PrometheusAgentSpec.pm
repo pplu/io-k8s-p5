@@ -31,6 +31,7 @@ k8s enforcedTargetLimit                  => Int, { minimum => 0 };
 k8s excludedFromEnforcement              => ['+IO::K8s::PrometheusOperator::V1alpha1::ObjectReference'];
 k8s externalLabels                       => HashRef[Str];
 k8s externalUrl                          => Str;
+k8s extraScrapeMetrics                   => Bool;
 k8s hostAliases                          => ['Core::V1::HostAlias'];
 k8s hostNetwork                          => Bool;
 k8s hostUsers                            => Bool;
@@ -104,7 +105,7 @@ k8s tracingConfig                        => '+IO::K8s::PrometheusOperator::V1alp
 k8s tsdb                                 => '+IO::K8s::PrometheusOperator::V1alpha1::TSDBSpec';
 k8s updateStrategy                       => '+IO::K8s::PrometheusOperator::V1alpha1::StatefulSetUpdateStrategy';
 k8s version                              => Str;
-k8s volumeMounts                         => ['+IO::K8s::PrometheusOperator::V1alpha1::VolumeMount'];
+k8s volumeMounts                         => ['Core::V1::VolumeMount'];
 k8s volumes                              => ['Core::V1::Volume'];
 k8s walCompression                       => Bool;
 k8s web                                  => '+IO::K8s::PrometheusOperator::V1alpha1::PrometheusWebSpec';
@@ -450,6 +451,16 @@ Labels defined by `spec.replicaExternalLabelName` and
 externalUrl defines the external URL under which the Prometheus service is externally
 available. This is necessary to generate correct URLs (for instance if
 Prometheus is accessible behind an Ingress resource).
+
+=cut
+
+=attr extraScrapeMetrics
+
+extraScrapeMetrics defines whether to store additional time series for each scrape:
+`scrape_timeout_seconds`, `scrape_sample_limit` and `scrape_body_size_bytes`.
+These metrics help monitor how close targets are to their configured limits.
+
+It requires Prometheus >= v2.32.0.
 
 =cut
 

@@ -25,7 +25,7 @@ k8s tag                     => Str;
 k8s tracingConfig           => 'Core::V1::SecretKeySelector';
 k8s tracingConfigFile       => Str;
 k8s version                 => Str;
-k8s volumeMounts            => ['+IO::K8s::PrometheusOperator::V1::VolumeMount'];
+k8s volumeMounts            => ['Core::V1::VolumeMount'];
 
 =attr additionalArgs
 

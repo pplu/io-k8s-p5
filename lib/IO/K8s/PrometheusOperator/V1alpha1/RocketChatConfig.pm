@@ -13,6 +13,7 @@ k8s httpConfig   => '+IO::K8s::PrometheusOperator::V1alpha1::HTTPConfig';
 k8s iconURL      => Str;
 k8s imageURL     => Str;
 k8s linkNames    => Bool;
+k8s messageText  => Str;
 k8s sendResolved => Bool;
 k8s shortFields  => Bool;
 k8s text         => Str;
@@ -88,6 +89,15 @@ This embeds an image directly in the message attachment.
 
 linkNames defines whether to enable automatic linking of usernames and channels.
 When true, @username and #channel references become clickable links.
+
+=cut
+
+=attr messageText
+
+messageText is a top-level message text, shown above the attachment
+and used in desktop and push notifications.
+If unset, notifications show only a generic placeholder.
+It requires Alertmanager >= v0.35.0.
 
 =cut
 
