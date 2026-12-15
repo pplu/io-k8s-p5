@@ -619,6 +619,11 @@ sub _literal {
 # compiles a string pattern with qr/$p/, and an inline (?i) sets exactly
 # what the /i modifier set.
 #
+# An inline-flag group that upstream wrote itself -- AlertmanagerConfig's
+# months pattern has `((?i)january|...)` in the middle of the text -- is no
+# ECMA262 either, and IO::K8s::CRD croaks on a qr// carrying one. It takes
+# the same plain-string path: the text goes back out as upstream wrote it.
+#
 # The other thing a qr// cannot always carry is the pattern's own BYTES
 # (k114). Rendering one means writing the text back as `qr/.../` SOURCE, and
 # _escape_pattern_body has to escape whatever Perl would otherwise
@@ -659,6 +664,7 @@ sub _pattern_literal {
     $flags =~ s/[up]//g;
     return _scalar_literal(_fold_pattern_flags($pattern, $flags)) if length $flags;
 
+    return _scalar_literal($pattern) if $pattern =~ /\(\?[a-z^-]+[:)]/;
     return _literal($value) if _qr_round_trips($pattern);
     return _scalar_literal($pattern);
 }

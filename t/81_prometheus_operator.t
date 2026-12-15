@@ -15,13 +15,16 @@ my %v1_classes = (
     PodMonitor     => { plural => 'podmonitors',     namespaced => 1 },
     Probe          => { plural => 'probes',          namespaced => 1 },
     PrometheusRule => { plural => 'prometheusrules', namespaced => 1 },
+    ThanosRuler    => { plural => 'thanosrulers',    namespaced => 1 },
 );
 
 my %v1alpha1_classes = (
-    ScrapeConfig => { plural => 'scrapeconfigs', namespaced => 1 },
+    AlertmanagerConfig => { plural => 'alertmanagerconfigs', namespaced => 1 },
+    PrometheusAgent    => { plural => 'prometheusagents',    namespaced => 1 },
+    ScrapeConfig       => { plural => 'scrapeconfigs',       namespaced => 1 },
 );
 
-# --- Load all 7 Kind classes ---
+# --- Load all 10 Kind classes ---
 
 subtest 'load all PrometheusOperator classes' => sub {
     for my $kind (sort keys %v1_classes) {
@@ -68,7 +71,7 @@ subtest 'IO::K8s::PrometheusOperator resource_map' => sub {
     is($provider->upstream_version, 'v0.93.1', 'upstream_version');
 
     my $map = $provider->resource_map;
-    is(scalar keys %$map, 7, 'resource_map has 7 entries');
+    is(scalar keys %$map, 10, 'resource_map has 10 entries');
 
     for my $kind (sort keys %v1_classes) {
         ok(exists $map->{$kind}, "$kind in resource_map");

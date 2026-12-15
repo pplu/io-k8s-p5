@@ -26,6 +26,10 @@ Revision history for IO-K8s
     subresources (status on HelmChart), so to_crd writes
     spec.versions[].subresources. The HelmChart timeout accepts any duration
     string upstream accepts, such as 1.5h.
+  - PrometheusOperator covers all ten upstream CRDs: ThanosRuler
+    (monitoring.coreos.com/v1), AlertmanagerConfig and PrometheusAgent
+    (monitoring.coreos.com/v1alpha1) join the resource map, typed to full
+    depth like the others, and the drift check reads all ten manifests.
   - PrometheusOperator credential fields are Core::V1::SecretKeySelector, as
     upstream types them, instead of Core::V1::ConfigMapKeySelector: the
     basic-auth, sigv4, OAuth2, authorization and TLS key fields, every

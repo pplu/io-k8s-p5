@@ -364,13 +364,16 @@ subtest 'registry guard: every k8s-attribute target class is loadable' => sub {
     # K/M/G/T/E/P(i) prefix" pattern), abort|warn-enum-shaped (abort,
     # PrometheusOperator's RuleGroup.partial_response_strategy), and
     # filename-shaped (config.yaml, PrometheusOperator's
-    # V1alpha1::FileSDConfig.files, which requires a .json/.yml/.yaml suffix).
+    # V1alpha1::FileSDConfig.files, which requires a .json/.yml/.yaml suffix),
+    # and the AlertmanagerConfig time-interval shapes (22:00 for a clock time,
+    # march for a month, monday for a weekday, 2024 for a year).
     # Every call site below greps this same pool for the first entry that
     # satisfies the field's own pattern rather than assuming one fixed shape --
     # a value the field's own constraint rejects isn't a valid instance of it.
     my @PATTERN_CANDIDATES = (
         '100', '404', '500', '8080', 'a', 'b', '1h', '10.0.0.1', '10.0.0.0/24', '65000:1:1', 'https://example.com',
         '@daily', 'test@project.iam.gserviceaccount.com', 'serviceaccount-abc', '512MB', 'abort', 'config.yaml',
+        '22:00', 'march', 'monday', '2024',
     );
 
     sub synth_scalar {

@@ -16,13 +16,16 @@ sub crd_sources {
         status => 'ok',
         base   => "https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/$v/example/prometheus-operator-crd",
         files  => [
+            'monitoring.coreos.com_alertmanagerconfigs.yaml',
             'monitoring.coreos.com_alertmanagers.yaml',
             'monitoring.coreos.com_podmonitors.yaml',
             'monitoring.coreos.com_probes.yaml',
+            'monitoring.coreos.com_prometheusagents.yaml',
             'monitoring.coreos.com_prometheuses.yaml',
             'monitoring.coreos.com_prometheusrules.yaml',
             'monitoring.coreos.com_scrapeconfigs.yaml',
             'monitoring.coreos.com_servicemonitors.yaml',
+            'monitoring.coreos.com_thanosrulers.yaml',
         ],
     };
 }
@@ -36,8 +39,11 @@ sub resource_map {
         PodMonitor     => 'PrometheusOperator::V1::PodMonitor',
         Probe          => 'PrometheusOperator::V1::Probe',
         PrometheusRule => 'PrometheusOperator::V1::PrometheusRule',
+        ThanosRuler    => 'PrometheusOperator::V1::ThanosRuler',
         # monitoring.coreos.com/v1alpha1
-        ScrapeConfig   => 'PrometheusOperator::V1alpha1::ScrapeConfig',
+        AlertmanagerConfig => 'PrometheusOperator::V1alpha1::AlertmanagerConfig',
+        PrometheusAgent    => 'PrometheusOperator::V1alpha1::PrometheusAgent',
+        ScrapeConfig       => 'PrometheusOperator::V1alpha1::ScrapeConfig',
     };
 }
 
@@ -64,11 +70,12 @@ __END__
 =head1 DESCRIPTION
 
 Resource map provider for L<Prometheus Operator|https://prometheus-operator.dev/>
-Custom Resource Definitions. Registers 7 resource_map entries covering
+Custom Resource Definitions. Registers 10 resource_map entries covering
 C<monitoring.coreos.com/v1> (C<Alertmanager>, C<Prometheus>,
-C<ServiceMonitor>, C<PodMonitor>, C<Probe>, C<PrometheusRule>) and
-C<monitoring.coreos.com/v1alpha1> (C<ScrapeConfig>), matching upstream
-prometheus-operator v0.93.1. All seven Kinds are namespaced.
+C<ServiceMonitor>, C<PodMonitor>, C<Probe>, C<PrometheusRule>,
+C<ThanosRuler>) and C<monitoring.coreos.com/v1alpha1>
+(C<AlertmanagerConfig>, C<PrometheusAgent>, C<ScrapeConfig>), matching
+upstream prometheus-operator v0.93.1. All ten Kinds are namespaced.
 
 Every Kind is modeled to full depth: each Kind's C<spec> (and, where
 upstream declares one, C<status>) is a typed object graph of further
@@ -98,7 +105,10 @@ C<RelabelConfig>) again across its many service-discovery blocks
 (C<KubernetesSDConfig>, C<ConsulSDConfig>, C<DockerSDConfig>, ...); those
 get their own C<IO::K8s::PrometheusOperator::V1alpha1::*> copies rather
 than reaching across into C<::V1::*>, matching Cilium's own rule that a Go
-type is never shared I<across> version directories.
+type is never shared I<across> version directories. C<AlertmanagerConfig>
+(its C<HTTPConfig> chain) and C<PrometheusAgent> (the fields it shares with
+C<Prometheus>, such as C<RemoteWriteSpec>, C<StorageSpec> and
+C<PrometheusStatus>) follow the same rule.
 
 Three upstream types -- C<Argument> (C<additionalArgs>, on C<Alertmanager>,
 C<Prometheus> and C<Prometheus>'s embedded C<Thanos> sidecar spec),
@@ -120,11 +130,12 @@ runtime.
 
 =head2 Included CRDs (monitoring.coreos.com/v1)
 
-Alertmanager, Prometheus, ServiceMonitor, PodMonitor, Probe, PrometheusRule
+Alertmanager, Prometheus, ServiceMonitor, PodMonitor, Probe, PrometheusRule,
+ThanosRuler
 
 =head2 Included CRDs (monitoring.coreos.com/v1alpha1)
 
-ScrapeConfig
+AlertmanagerConfig, PrometheusAgent, ScrapeConfig
 
 =seealso
 
