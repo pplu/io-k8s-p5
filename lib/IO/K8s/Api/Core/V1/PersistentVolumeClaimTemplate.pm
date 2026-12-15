@@ -13,7 +13,7 @@ k8s metadata => 'Meta::V1::ObjectMeta';
 
 =attr metadata
 
-Standard object's metadata. See L<IO::K8s::Apimachinery::Pkg::Apis::Meta::V1::ObjectMeta>.
+May contain labels and annotations that will be copied into the PVC when creating it. No other fields are allowed and will be rejected during validation.
 
 =cut
 

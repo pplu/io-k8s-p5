@@ -21,8 +21,7 @@ k8s spec => 'Admissionregistration::V1::ValidatingAdmissionPolicyBindingSpec', '
 
 =attr spec
 
-Specification of the desired behavior of the ValidatingAdmissionPolicyBinding.
-
+spec defines the desired behavior of the ValidatingAdmissionPolicyBinding.
 
 =cut
 =seealso

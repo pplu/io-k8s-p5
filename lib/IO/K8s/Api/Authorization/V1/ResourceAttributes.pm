@@ -9,8 +9,6 @@ k8s fieldSelector => 'Authorization::V1::FieldSelectorAttributes';
 
 fieldSelector describes the limitation on access based on field.  It can only limit access, not broaden it.
 
-This field  is alpha-level. To use this field, you must enable the `AuthorizeWithSelectors` feature gate (disabled by default).
-
 =cut
 
 k8s group => Str;
@@ -26,8 +24,6 @@ k8s labelSelector => 'Authorization::V1::LabelSelectorAttributes';
 =attr labelSelector
 
 labelSelector describes the limitation on access based on labels.  It can only limit access, not broaden it.
-
-This field  is alpha-level. To use this field, you must enable the `AuthorizeWithSelectors` feature gate (disabled by default).
 
 =cut
 

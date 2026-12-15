@@ -29,7 +29,7 @@ k8s limit => Int;
 
 Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
 
-Default: 100. Minimum: 1. Maximum: 1000.
+Default: 100 Minimum: 1 Maximum: 1000
 
 =cut
 

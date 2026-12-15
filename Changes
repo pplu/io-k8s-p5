@@ -82,6 +82,11 @@ Revision history for IO-K8s
     does.
   - IO::K8s::APIObject takes the import parameter metadata_required for a
     Kind whose upstream schema requires metadata.
+  - The POD of 129 API classes follows the Kubernetes v1.37.4 field
+    descriptions where their wording had changed (ReplicaSetSpec.replicas no
+    longer cites replicationcontroller, DeploymentStatus.terminatingReplicas
+    has the current beta paragraph, the "immediatedly" typo in
+    RollingUpdateDaemonSet.maxSurge is gone).
 
 1.113     2026-12-01 03:22:46Z
 

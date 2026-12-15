@@ -17,8 +17,7 @@ k8s spec => 'Admissionregistration::V1::ValidatingAdmissionPolicySpec';
 
 =attr spec
 
-Specification of the desired behavior of the ValidatingAdmissionPolicy.
-
+spec defines the desired behavior of the ValidatingAdmissionPolicy.
 
 =cut
 
@@ -26,8 +25,7 @@ k8s status => 'Admissionregistration::V1::ValidatingAdmissionPolicyStatus';
 
 =attr status
 
-The status of the ValidatingAdmissionPolicy, including warnings that are useful to determine if the policy behaves in the expected way. Populated by the system. Read-only.
-
+status represents the current status of the ValidatingAdmissionPolicy, including warnings that are useful to determine if the policy behaves in the expected way. Populated by the system. Read-only.
 
 =cut
 =seealso

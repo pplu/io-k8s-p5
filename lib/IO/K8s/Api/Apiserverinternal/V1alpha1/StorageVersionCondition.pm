@@ -7,7 +7,7 @@ k8s lastTransitionTime => Time;
 
 =attr lastTransitionTime
 
-Last time the condition transitioned from one status to another.
+lastTransitionTime is the last time the condition transitioned from one status to another.
 
 =cut
 
@@ -15,7 +15,7 @@ k8s message => Str, 'required';
 
 =attr message
 
-A human readable message indicating details about the transition.
+message is a human readable string indicating details about the transition.
 
 =cut
 
@@ -23,7 +23,7 @@ k8s observedGeneration => Int;
 
 =attr observedGeneration
 
-If set, this represents the .metadata.generation that the condition was set based upon.
+observedGeneration represents the .metadata.generation that the condition was set based upon, if field is set.
 
 =cut
 
@@ -31,7 +31,7 @@ k8s reason => Str, 'required';
 
 =attr reason
 
-The reason for the condition's last transition.
+reason for the condition's last transition.
 
 =cut
 

@@ -7,7 +7,7 @@ k8s averageUtilization => Int;
 
 =attr averageUtilization
 
-currentAverageUtilization is the current value of the average of the resource metric across all relevant pods, represented as a percentage of the requested value of the resource for the pods.
+averageUtilization is the current value of the average of the resource metric across all relevant pods, represented as a percentage of the requested value of the resource for the pods.
 
 =cut
 

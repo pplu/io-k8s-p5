@@ -7,7 +7,7 @@ k8s userInfo => 'Authentication::V1::UserInfo';
 
 =attr userInfo
 
-User attributes of the user making this request.
+userInfo is a set of attributes belonging to the user making this request.
 
 =cut
 

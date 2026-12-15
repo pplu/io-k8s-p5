@@ -13,7 +13,7 @@ k8s metadata => 'Meta::V1::ObjectMeta';
 
 =attr metadata
 
-Standard object's metadata. See L<IO::K8s::Apimachinery::Pkg::Apis::Meta::V1::ObjectMeta>.
+ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
 
 =cut
 

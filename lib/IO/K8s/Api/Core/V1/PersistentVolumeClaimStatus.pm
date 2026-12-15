@@ -44,8 +44,6 @@ When this field is not set, it means that no resize operation is in progress for
 
 A controller that receives PVC update with previously unknown resourceName or ClaimResourceStatus should ignore the update for the purpose it was designed. For example - a controller that only is responsible for resizing capacity of the volume, should ignore PVC updates that change other valid resources associated with PVC.
 
-This is an alpha field and requires enabling RecoverVolumeExpansionFailure feature.
-
 =cut
 
 k8s allocatedResources => HashRef[Quantity];
@@ -61,8 +59,6 @@ Apart from above values - keys that are unprefixed or have kubernetes.io prefix 
 Capacity reported here may be larger than the actual capacity when a volume expansion operation is requested. For storage quota, the larger value from allocatedResources and PVC.spec.resources is used. If allocatedResources is not set, PVC.spec.resources alone is used for quota calculation. If a volume expansion capacity request is lowered, allocatedResources is only lowered if there are no expansion operations in progress and if the actual volume capacity is equal or lower than the requested capacity.
 
 A controller that receives PVC update with previously unknown resourceName should ignore the update for the purpose it was designed. For example - a controller that only is responsible for resizing capacity of the volume, should ignore PVC updates that change other valid resources associated with PVC.
-
-This is an alpha field and requires enabling RecoverVolumeExpansionFailure feature.
 
 =cut
 
@@ -86,7 +82,7 @@ k8s currentVolumeAttributesClassName => Str;
 
 =attr currentVolumeAttributesClassName
 
-currentVolumeAttributesClassName is the current name of the VolumeAttributesClass the PVC is using. When unset, there is no VolumeAttributeClass applied to this PersistentVolumeClaim This is a beta field and requires enabling VolumeAttributesClass feature (off by default).
+currentVolumeAttributesClassName is the current name of the VolumeAttributesClass the PVC is using. When unset, there is no VolumeAttributeClass applied to this PersistentVolumeClaim
 
 =cut
 
@@ -102,7 +98,7 @@ k8s modifyVolumeStatus => 'Core::V1::ModifyVolumeStatus';
 
 =attr modifyVolumeStatus
 
-ModifyVolumeStatus represents the status object of ControllerModifyVolume operation. When this is unset, there is no ModifyVolume operation being attempted. This is a beta field and requires enabling VolumeAttributesClass feature (off by default).
+ModifyVolumeStatus represents the status object of ControllerModifyVolume operation. When this is unset, there is no ModifyVolume operation being attempted.
 
 =cut
 

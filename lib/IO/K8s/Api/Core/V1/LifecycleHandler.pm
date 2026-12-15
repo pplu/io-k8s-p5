@@ -7,7 +7,7 @@ k8s exec => 'Core::V1::ExecAction';
 
 =attr exec
 
-Exec specifies the action to take.
+Exec specifies a command to execute in the container.
 
 =cut
 
@@ -15,7 +15,7 @@ k8s httpGet => 'Core::V1::HTTPGetAction';
 
 =attr httpGet
 
-HTTPGet specifies the http request to perform.
+HTTPGet specifies an HTTP GET request to perform.
 
 =cut
 
@@ -23,7 +23,7 @@ k8s sleep => 'Core::V1::SleepAction';
 
 =attr sleep
 
-Sleep represents the duration that the container should sleep before being terminated.
+Sleep represents a duration that the container should sleep.
 
 =cut
 
@@ -31,7 +31,7 @@ k8s tcpSocket => 'Core::V1::TCPSocketAction';
 
 =attr tcpSocket
 
-Deprecated. TCPSocket is NOT supported as a LifecycleHandler and kept for the backward compatibility. There are no validation of this field and lifecycle hooks will fail in runtime when tcp handler is specified.
+Deprecated. TCPSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified.
 
 =cut
 

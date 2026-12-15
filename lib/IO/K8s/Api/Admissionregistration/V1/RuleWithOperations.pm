@@ -7,7 +7,7 @@ k8s apiGroups => [Str];
 
 =attr apiGroups
 
-APIGroups is the API groups the resources belong to. '*' is all groups. If '*' is present, the length of the slice must be one. Required.
+apiGroups is the API groups the resources belong to. '*' is all groups. If '*' is present, the length of the slice must be one. Required.
 
 =cut
 
@@ -15,7 +15,7 @@ k8s apiVersions => [Str];
 
 =attr apiVersions
 
-APIVersions is the API versions the resources belong to. '*' is all versions. If '*' is present, the length of the slice must be one. Required.
+apiVersions is the API versions the resources belong to. '*' is all versions. If '*' is present, the length of the slice must be one. Required.
 
 =cut
 

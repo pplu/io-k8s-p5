@@ -7,7 +7,7 @@ k8s requestMappings => ['Core::V1::ContainerExtendedResourceRequest'], 'required
 
 =attr requestMappings
 
-RequestMappings identifies the mapping of extended resource requests in each container to their corresponding requests within the special ResourceClaim.
+RequestMappings identifies the mapping of <container, extended resource backed by DRA> to  device request in the generated ResourceClaim.
 
 =cut
 

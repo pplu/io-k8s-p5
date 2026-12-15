@@ -31,7 +31,7 @@ k8s envFrom => ['Core::V1::EnvFromSource'];
 
 =attr envFrom
 
-List of sources to populate environment variables in the container. The keys defined within a source must be a C_IDENTIFIER. All invalid keys will be reported as an event when the container is starting. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
+List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except '='. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
 
 =cut
 
@@ -111,7 +111,7 @@ k8s restartPolicy => Str;
 
 =attr restartPolicy
 
-Restart policy for the container to manage the restart behavior of each container within a pod. This may only be set for init containers. You cannot set this field on ephemeral containers.
+Restart policy for the container to manage the restart behavior of each container within a pod. You cannot set this field on ephemeral containers.
 
 =cut
 
@@ -119,7 +119,7 @@ k8s restartPolicyRules => ['Core::V1::ContainerRestartRule'];
 
 =attr restartPolicyRules
 
-Represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod's RestartPolicy.
+Represents a list of rules to be checked to determine if the container should be restarted on exit. You cannot set this field on ephemeral containers.
 
 =cut
 

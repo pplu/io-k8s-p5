@@ -7,7 +7,7 @@ k8s containers => [Str];
 
 =attr containers
 
-Containers lists the names of the containers in the Pod that use this ResourceClaim to consume node-allocatable resources.
+Containers lists the names of all containers in this pod that reference the claim.
 
 =cut
 
@@ -31,7 +31,7 @@ k8s resourceClaimName => Str, 'required';
 
 =attr resourceClaimName
 
-ResourceClaimName is the name of the ResourceClaim that was generated for the Pod to track allocation of node-allocatable resources.
+ResourceClaimName is the resource claim referenced by the pod that resulted in this node allocatable resource allocation.
 
 =cut
 

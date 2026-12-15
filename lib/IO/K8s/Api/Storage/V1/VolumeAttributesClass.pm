@@ -17,8 +17,7 @@ k8s driverName => Str, 'required';
 
 =attr driverName
 
-Name of the CSI driver This field is immutable.
-
+driverName is the name of the CSI driver This field is immutable.
 
 =cut
 

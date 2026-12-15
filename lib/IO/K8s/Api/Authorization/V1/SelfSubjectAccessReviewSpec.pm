@@ -15,7 +15,7 @@ k8s resourceAttributes => 'Authorization::V1::ResourceAttributes';
 
 =attr resourceAttributes
 
-ResourceAuthorizationAttributes describes information for a resource access request
+resourceAttributes describes information for a resource access request
 
 =cut
 

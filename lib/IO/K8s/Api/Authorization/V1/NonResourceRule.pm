@@ -15,7 +15,7 @@ k8s verbs => [Str], 'required';
 
 =attr verbs
 
-Verb is a list of kubernetes non-resource API verbs, like: get, post, put, delete, patch, head, options.  "*" means all.
+verbs is a list of kubernetes non-resource API verbs, like: get, post, put, delete, patch, head, options.  "*" means all.
 
 =cut
 

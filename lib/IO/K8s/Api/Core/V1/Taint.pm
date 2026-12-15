@@ -23,7 +23,7 @@ k8s timeAdded => Time;
 
 =attr timeAdded
 
-TimeAdded represents the time at which the taint was added. It is only written for NoExecute taints.
+TimeAdded represents the time at which the taint was added.
 
 =cut
 

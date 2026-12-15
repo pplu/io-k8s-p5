@@ -15,7 +15,7 @@ k8s forZones => ['Discovery::V1::ForZone'];
 
 =attr forZones
 
-forZones indicates the zone(s) this endpoint should be consumed by to enable topology aware routing.
+forZones indicates the zone(s) this endpoint should be consumed by when using topology aware routing. May contain a maximum of 8 entries.
 
 =cut
 

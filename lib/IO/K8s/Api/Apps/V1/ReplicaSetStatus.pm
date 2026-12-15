@@ -7,7 +7,7 @@ k8s availableReplicas => Int;
 
 =attr availableReplicas
 
-The number of available replicas (ready for at least minReadySeconds) for this replica set.
+The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
 
 =cut
 
@@ -23,7 +23,7 @@ k8s fullyLabeledReplicas => Int;
 
 =attr fullyLabeledReplicas
 
-The number of pods that have labels matching the labels of the pod template of the replicaset.
+The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
 
 =cut
 
@@ -39,7 +39,7 @@ k8s readyReplicas => Int;
 
 =attr readyReplicas
 
-readyReplicas is the number of pods targeted by this ReplicaSet with a Ready Condition.
+The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
 
 =cut
 
@@ -47,7 +47,7 @@ k8s replicas => Int, 'required';
 
 =attr replicas
 
-Replicas is the most recently observed number of replicas. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller/#what-is-a-replicationcontroller
+Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 
 =cut
 
@@ -55,9 +55,9 @@ k8s terminatingReplicas => Int;
 
 =attr terminatingReplicas
 
-Total number of terminating pods targeted by this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 
-This is a beta field. It is only populated by servers that enable the DeploymentReplicaSetTerminatingReplicas feature gate.
+This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 
 =cut
 

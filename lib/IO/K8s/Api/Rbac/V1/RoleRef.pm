@@ -7,7 +7,7 @@ k8s apiGroup => Str;
 
 =attr apiGroup
 
-APIGroup is the group for the resource being referenced
+apiGroup is the group for the resource being referenced
 
 =cut
 

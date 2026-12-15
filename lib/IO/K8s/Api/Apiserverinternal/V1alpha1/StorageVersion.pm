@@ -26,8 +26,7 @@ k8s status => 'Apiserverinternal::V1alpha1::StorageVersionStatus';
 
 =attr status
 
-API server instances report the version they can decode and the version they encode objects to when persisting objects in the backend.
-
+status on the version the API server instance can decode from and encode objects to when persisting objects in the backend.
 
 =cut
 =seealso

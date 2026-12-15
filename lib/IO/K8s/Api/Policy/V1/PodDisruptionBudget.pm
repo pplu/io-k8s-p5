@@ -18,8 +18,7 @@ k8s spec => 'Policy::V1::PodDisruptionBudgetSpec';
 
 =attr spec
 
-Specification of the desired behavior of the PodDisruptionBudget.
-
+spec is the specification of the desired behavior of the PodDisruptionBudget.
 
 =cut
 
@@ -27,8 +26,7 @@ k8s status => 'Policy::V1::PodDisruptionBudgetStatus';
 
 =attr status
 
-Most recently observed status of the PodDisruptionBudget.
-
+status is the most recently observed status of the PodDisruptionBudget.
 
 =cut
 =seealso

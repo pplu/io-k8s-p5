@@ -7,7 +7,7 @@ k8s exec => 'Core::V1::ExecAction';
 
 =attr exec
 
-Exec specifies the action to take.
+Exec specifies a command to execute in the container.
 
 =cut
 
@@ -23,7 +23,7 @@ k8s grpc => 'Core::V1::GRPCAction';
 
 =attr grpc
 
-GRPC specifies an action involving a GRPC port.
+GRPC specifies a GRPC HealthCheckRequest.
 
 =cut
 
@@ -31,7 +31,7 @@ k8s httpGet => 'Core::V1::HTTPGetAction';
 
 =attr httpGet
 
-HTTPGet specifies the http request to perform.
+HTTPGet specifies an HTTP GET request to perform.
 
 =cut
 
@@ -63,7 +63,7 @@ k8s tcpSocket => 'Core::V1::TCPSocketAction';
 
 =attr tcpSocket
 
-TCPSocket specifies an action involving a TCP port.
+TCPSocket specifies a connection to a TCP port.
 
 =cut
 

@@ -7,9 +7,9 @@ k8s counters => { 'Resource::V1::Counter' => 1 }, 'required';
 
 =attr counters
 
-Counters defines the set of counters for this CounterSet. The name of each counter must be unique in that set and must be a DNS label. The maximum number of counters is 32.
+Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
 
-The counters are not allocatable by themselves, but can be referenced by devices. When a device is allocated, the portion of counters it uses will no longer be available for use by other devices.
+The maximum number of counters is 32.
 
 =cut
 

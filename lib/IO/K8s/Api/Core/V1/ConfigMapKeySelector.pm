@@ -7,7 +7,7 @@ k8s key => Str, 'required';
 
 =attr key
 
-The key to select.
+The key to select from the ConfigMap's Data field. Keys in the BinaryData field are not currently propagated to container env vars.
 
 =cut
 

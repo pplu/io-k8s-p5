@@ -7,7 +7,7 @@ k8s name => Str;
 
 =attr name
 
-Required.
+Name is this DNS resolver option's name. Required.
 
 =cut
 

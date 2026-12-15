@@ -7,7 +7,7 @@ k8s name => Str, 'required';
 
 =attr name
 
-Name of the environment variable. Must be a C_IDENTIFIER.
+Name of the environment variable. May consist of any printable ASCII characters except '='.
 
 =cut
 

@@ -15,7 +15,7 @@ k8s mountPath => Str, 'required';
 
 =attr mountPath
 
-Path within the container at which the volume should be mounted.  Must not contain ':'.
+Path within the container at which the volume should be mounted.
 
 =cut
 

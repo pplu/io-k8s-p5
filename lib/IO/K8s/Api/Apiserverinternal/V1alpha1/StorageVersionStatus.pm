@@ -7,7 +7,7 @@ k8s commonEncodingVersion => Str;
 
 =attr commonEncodingVersion
 
-If all API server instances agree on the same encoding storage version, then this field is set to that version. Otherwise this field is left empty. API servers should finish updating its storageVersionStatus entry before serving write operations, so that this field will be in sync with the reality.
+commonEncodingVersion is set to an encoding storage version if all API server instances share that same version. If they don't share one storage version, this field is left empty. API servers should finish updating its storageVersionStatus entry before serving write operations, so that this field will be in sync with the reality.
 
 =cut
 
@@ -15,7 +15,7 @@ k8s conditions => ['Apiserverinternal::V1alpha1::StorageVersionCondition'];
 
 =attr conditions
 
-The latest available observations of the storageVersion's state.
+conditions lists the latest available observations of the storageVersion's state.
 
 =cut
 
@@ -23,7 +23,7 @@ k8s storageVersions => ['Apiserverinternal::V1alpha1::ServerStorageVersion'];
 
 =attr storageVersions
 
-The reported versions per API server instance.
+storageVersions lists the reported versions per API server instance.
 
 =cut
 

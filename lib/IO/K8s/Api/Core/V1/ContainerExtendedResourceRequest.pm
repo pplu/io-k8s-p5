@@ -7,7 +7,7 @@ k8s containerName => Str, 'required';
 
 =attr containerName
 
-The name of the container requesting resources, referring to a container in the pod's containers or initContainers list.
+The name of the container requesting resources.
 
 =cut
 

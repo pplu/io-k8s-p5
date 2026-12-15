@@ -7,7 +7,7 @@ k8s apiServerID => Str, 'required';
 
 =attr apiServerID
 
-The ID of the reporting API server.
+apiServerID is the ID of the reporting API server.
 
 =cut
 
@@ -15,7 +15,7 @@ k8s decodableVersions => [Str], 'required';
 
 =attr decodableVersions
 
-The API server can decode objects encoded in these versions. The encodingVersion must be included in the decodableVersions.
+decodableVersions are the encoding versions the API server can handle to decode. The API server can decode objects encoded in these versions. The encodingVersion must be included in the decodableVersions.
 
 =cut
 
@@ -23,7 +23,7 @@ k8s encodingVersion => Str, 'required';
 
 =attr encodingVersion
 
-The API server encodes the object to this version when persisting it in the backend (e.g., etcd).
+encodingVersion the API server encodes the object to when persisting it in the backend (e.g., etcd).
 
 =cut
 
@@ -31,7 +31,7 @@ k8s servedVersions => [Str];
 
 =attr servedVersions
 
-The API server can serve these versions. DecodableVersions must include all ServedVersions.
+servedVersions lists all versions the API server can serve. DecodableVersions must include all ServedVersions.
 
 =cut
 

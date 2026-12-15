@@ -7,7 +7,7 @@ k8s availableReplicas => Int;
 
 =attr availableReplicas
 
-Total number of available pods (ready for at least minReadySeconds) targeted by this deployment.
+Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
 
 =cut
 
@@ -39,7 +39,7 @@ k8s readyReplicas => Int;
 
 =attr readyReplicas
 
-readyReplicas is the number of pods targeted by this Deployment with a Ready Condition.
+Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
 
 =cut
 
@@ -47,7 +47,7 @@ k8s replicas => Int;
 
 =attr replicas
 
-Total number of non-terminated pods targeted by this deployment (their labels match the selector).
+Total number of non-terminating pods targeted by this deployment (their labels match the selector).
 
 =cut
 
@@ -57,7 +57,7 @@ k8s terminatingReplicas => Int;
 
 Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 
-This is a beta field. It is only populated by servers that enable the DeploymentReplicaSetTerminatingReplicas feature gate.
+This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 
 =cut
 
@@ -73,7 +73,7 @@ k8s updatedReplicas => Int;
 
 =attr updatedReplicas
 
-Total number of non-terminated pods targeted by this deployment that have the desired template spec.
+Total number of non-terminating pods targeted by this deployment that have the desired template spec.
 
 =cut
 

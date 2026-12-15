@@ -7,7 +7,7 @@ k8s apiGroups => [Str];
 
 =attr apiGroups
 
-APIGroups is the name of the APIGroup that contains the resources.  If multiple API groups are specified, any action requested against one of the enumerated resources in any API group will be allowed.  "*" means all.
+apiGroups is the name of the APIGroup that contains the resources.  If multiple API groups are specified, any action requested against one of the enumerated resources in any API group will be allowed.  "*" means all.
 
 =cut
 
@@ -32,7 +32,7 @@ k8s verbs => [Str], 'required';
 
 =attr verbs
 
-Verb is a list of kubernetes resource API verbs, like: get, list, watch, create, update, delete, proxy.  "*" means all.
+verbs is a list of kubernetes resource API verbs, like: get, list, watch, create, update, delete, proxy.  "*" means all.
 
 =cut
 

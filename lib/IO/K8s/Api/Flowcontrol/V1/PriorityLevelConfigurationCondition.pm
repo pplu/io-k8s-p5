@@ -31,7 +31,7 @@ k8s status => Str;
 
 =attr status
 
-`status` is the status of the condition. Can be True, False, Unknown. Required.
+C<status> is the status of the condition. Should be specified and set to one of True, False, Unknown.
 
 =cut
 

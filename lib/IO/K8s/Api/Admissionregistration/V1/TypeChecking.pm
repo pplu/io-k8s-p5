@@ -7,7 +7,7 @@ k8s expressionWarnings => ['Admissionregistration::V1::ExpressionWarning'];
 
 =attr expressionWarnings
 
-The type checking warnings for each expression.
+expressionWarnings contains the type checking warnings for each expression.
 
 =cut
 

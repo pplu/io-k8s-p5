@@ -7,7 +7,7 @@ k8s podGroupName => Str;
 
 =attr podGroupName
 
-PodGroupName is the name of a PodGroup object in the scheduling.k8s.io group that this pod belongs to for gang-scheduling purposes. The PodGroup must exist in the same namespace as this pod.
+PodGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
 
 =cut
 

@@ -7,7 +7,7 @@ k8s apiVersion => Str;
 
 =attr apiVersion
 
-APIVersion is the API group version the resources belong to. In format of "group/version". Required.
+apiVersion is the API group version the resources belong to. In format of "group/version". Required.
 
 =cut
 

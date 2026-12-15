@@ -7,7 +7,7 @@ k8s apiVersion => Str;
 
 =attr apiVersion
 
-API version of the referent.
+apiVersion is API version of the referent.
 
 =cut
 
@@ -15,7 +15,7 @@ k8s kind => Str;
 
 =attr kind
 
-Kind of the referent. Valid kinds are 'Pod' and 'Secret'.
+Kind of the referent. Valid kinds are 'Pod', 'Secret', 'Node', 'ValidatingWebhookConfiguration', and 'MutatingWebhookConfiguration'.
 
 =cut
 
@@ -31,7 +31,7 @@ k8s uid => Str;
 
 =attr uid
 
-UID of the referent.
+uid of the referent.
 
 =cut
 
