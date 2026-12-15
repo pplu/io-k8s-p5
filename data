@@ -1,0 +1,23 @@
+---
+class: standard
+completed: 2026-12-15T11:35:16Z
+created: 2026-12-15T04:18:44Z
+id: 212
+priority: high
+started: 2026-12-15T09:23:55Z
+status: done
+tags:
+- crd
+- providers
+title: 'PrometheusOperator: ThanosRuler, AlertmanagerConfig and PrometheusAgent are
+  missing'
+updated: 2026-12-15T11:35:16Z
+---
+
+crd_sources lists only 7 of the 10 upstream CRD files, so crd-drift-check never sees ThanosRuler (monitoring.coreos.com/v1), AlertmanagerConfig (v1alpha1) and PrometheusAgent (v1alpha1); they are missing at the pinned v0.93.1. No exception records them as left out on purpose. Extend crd_sources and resource_map to all 10 files, render the classes through maint/crd-render/PrometheusOperator.yaml (PrometheusAgent shares much with Prometheus), tests and POD. Do it after the SecretKeySelector card so the new classes do not inherit the wrong type.
+
+2026-12-15 09:24 Test t/195 rot gegen alte lib (resource_map 7, Klassen fehlen), Klassen aus Overlay gerendert (82 neu), --check gruen, Audit 0 Befunde
+
+Commit auf typen-crd-a: ThanosRuler, AlertmanagerConfig, PrometheusAgent, 82 Klassen, --check gruen (206 match, 0 differ), Audit 0 Befunde, Test t/195
+
+2026-12-15 11:35 Merged to master 45f0792d after re-review APPROVED; full offline suite PASS (168 files, 2362 tests); --check 0 differ for all nine providers.
