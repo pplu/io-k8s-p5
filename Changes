@@ -22,6 +22,10 @@ Revision history for IO-K8s
   - K3s: spec of Addon, ETCDSnapshotFile, HelmChart and HelmChartConfig is
     optional, as in the CRDs; the drift check reads their schemas from
     k3s-io/api and k3s-io/helm-controller now.
+  - K3s: Addon, ETCDSnapshotFile and HelmChart declare their upstream
+    subresources (status on HelmChart), so to_crd writes
+    spec.versions[].subresources. The HelmChart timeout accepts any duration
+    string upstream accepts, such as 1.5h.
   - TO_JSON documents the int64 range on perls with 32-bit integers: values
     beyond about 10**15 there go out in exponent form.
   - Requires Carp 1.25, from which croak ends its messages with a full stop

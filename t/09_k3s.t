@@ -4,6 +4,7 @@ use strict;
 use warnings;
 use Test::More;
 use Test::Exception;
+use JSON::MaybeXS qw( decode_json );
 use IO::K8s;
 use IO::K8s::K3s;
 
@@ -430,6 +431,29 @@ subtest 'HelmManaged builder methods on the typed HelmChartSpec' => sub {
 
     my $re = $k8s->inflate($k8s->object_to_json($chart));
     is($re->spec->set->{replicas}, 3, 'JSON round-trip preserves builder-written spec.set');
+};
+
+subtest 'subresources as the upstream CRDs serve them' => sub {
+    is_deeply(IO::K8s::K3s::V1::Addon->subresources, {}, 'Addon: empty subresources');
+    is_deeply(IO::K8s::K3s::V1::ETCDSnapshotFile->subresources, {}, 'ETCDSnapshotFile: empty subresources');
+    is_deeply(IO::K8s::K3s::V1::HelmChart->subresources, { status => {} }, 'HelmChart: status subresource');
+    ok(!IO::K8s::K3s::V1::HelmChartConfig->can('subresources'), 'HelmChartConfig: none');
+
+    for my $pair ([Addon => {}], [ETCDSnapshotFile => {}], [HelmChart => { status => {} }]) {
+        my ($name, $want) = @$pair;
+        my $class = "IO::K8s::K3s::V1::$name";
+        is_deeply(decode_json($class->to_crd->to_json)->{spec}{versions}[0]{subresources}, $want, "$name: to_crd writes spec.versions[].subresources");
+    }
+    ok(!exists decode_json(IO::K8s::K3s::V1::HelmChartConfig->to_crd->to_json)->{spec}{versions}[0]{subresources},
+        'HelmChartConfig: to_crd writes no subresources');
+};
+
+subtest 'HelmChart spec.timeout takes any duration string' => sub {
+    for my $t ('1.5h', '5m', '1h30m', '90s') {
+        my $spec;
+        lives_ok { $spec = IO::K8s::K3s::V1::HelmChartSpec->new(chart => 'x', timeout => $t) } "timeout $t accepted";
+        is($spec->timeout, $t, "timeout $t kept") if $spec;
+    }
 };
 
 done_testing;
