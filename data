@@ -1,0 +1,21 @@
+---
+claimed_at: 2026-12-15T04:48:30Z
+claimed_by: typen-crd-b
+class: standard
+completed: 2026-12-15T08:09:02Z
+created: 2026-12-15T04:19:14Z
+id: 216
+priority: low
+started: 2026-12-15T04:22:09Z
+status: done
+tags:
+- crd
+- providers
+- upstream
+title: 'AgentSandbox: track v1.0.14'
+updated: 2026-12-15T08:09:02Z
+---
+
+v1.0.14 adds Sandbox/SandboxTemplate spec.failedPodPolicy (enum Retain/Recreate, default Retain) and SandboxWarmPool spec.readinessGracePeriodSeconds (int, min 30); volumeClaimTemplates gains maxItems/maxLength constraints. Same four kinds, v1beta1. The embedded PodSpec paths are already covered by the core classes (k156).
+
+2026-12-15 04:48 Commit 6fc3edb5 on typen-crd-b. --check AgentSandbox: 19 match, 0 differ (13 not-rendered are the existing k88/k156 exceptions). t/163 red against old lib. volumeClaimTemplates maxItems/maxLength: rendered classes unchanged, nothing to do. Full suite once at branch end.
