@@ -13,6 +13,9 @@ Revision history for IO-K8s
     HTTPRouteRetry in V1 and V1beta1, GatewayInfrastructure labels check
     their values against the upstream pattern, and the POD follows the
     v1.7.0 wording.
+  - AgentSandbox tracks agent-sandbox v1.0.14: failedPodPolicy (Retain or
+    Recreate) on Sandbox and SandboxTemplate, readinessGracePeriodSeconds
+    (at least 30) on SandboxWarmPool.
   - TO_JSON documents the int64 range on perls with 32-bit integers: values
     beyond about 10**15 there go out in exponent form.
   - Requires Carp 1.25, from which croak ends its messages with a full stop

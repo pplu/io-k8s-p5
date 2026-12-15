@@ -4,7 +4,7 @@ our $VERSION = '1.114';
 use Moo;
 with 'IO::K8s::Role::ResourceMap';
 
-sub upstream_version { 'v1.0.0' }  # kubernetes-sigs/agent-sandbox
+sub upstream_version { 'v1.0.14' }  # kubernetes-sigs/agent-sandbox
 
 # Upstream CRD manifests for the pinned upstream_version, consumed by
 # maint/crd-drift-check.pl. Data only -- no fetching here. The canonical
@@ -74,7 +74,7 @@ __END__
 =head1 DESCRIPTION
 
 Resource map provider for L<AgentSandbox|https://github.com/kubernetes-sigs/agent-sandbox>
-Custom Resource Definitions, matching upstream AgentSandbox v1.0.0. Registers 4 short
+Custom Resource Definitions, matching upstream AgentSandbox v1.0.14. Registers 4 short
 names covering 4 CRD kinds:
 
 =over 4
