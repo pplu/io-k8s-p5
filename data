@@ -1,0 +1,21 @@
+---
+class: standard
+completed: 2026-12-15T11:35:29Z
+created: 2026-12-15T04:18:50Z
+id: 213
+priority: medium
+started: 2026-12-15T09:43:21Z
+status: done
+tags:
+- crd
+- providers
+- upstream
+title: 'PrometheusOperator: track v0.96.0'
+updated: 2026-12-15T11:35:29Z
+---
+
+v0.96.0 (2026-12-14) is backward compatible: no kinds removed or added, no version changes. New spec fields: extraScrapeMetrics (PodMonitor, Probe, Prometheus, ServiceMonitor, ScrapeConfig), Prometheus retentionPercentage and ruleConfigMapsMinimumCount, Alertmanager alertmanagerConfigFileSystemMode, autoGomemlimit and clusterPeerName; deeper: web.corsOrigin, Telegram botToken/botTokenFile, remoteWrite googleIAM, mode, queueConfig.shardByLabels, sigv4.serviceName, AlertmanagerConfig rocketchat.messageText, slack.postUpdatesToThread, route.labels; Hetzner/OpenStack enums lose the lower-case values. Check with --check and a nested schema diff, not only the top-level drift run.
+
+Commit auf typen-crd-a: v0.96.0, --check gruen (205 match, 0 differ), Audit 0 Befunde, Test t/196 rot gegen HEAD(k212) in separatem Worktree
+
+2026-12-15 11:35 Merged to master 45f0792d after re-review APPROVED; full offline suite PASS (168 files, 2362 tests); --check 0 differ for all nine providers.
