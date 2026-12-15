@@ -109,6 +109,10 @@ type is never shared I<across> version directories. C<AlertmanagerConfig>
 (its C<HTTPConfig> chain) and C<PrometheusAgent> (the fields it shares with
 C<Prometheus>, such as C<RemoteWriteSpec>, C<StorageSpec> and
 C<PrometheusStatus>) follow the same rule.
+Because of that, the v1alpha1 Kinds (C<ScrapeConfig>, C<AlertmanagerConfig>,
+C<PrometheusAgent>) carry their own C<V1alpha1> classes for the types they
+share with C<v1> upstream: an object of such a class is not an C<isa> of the
+C<V1> class of the same Go type, and the other way round.
 
 Three upstream types -- C<Argument> (C<additionalArgs>, on C<Alertmanager>,
 C<Prometheus> and C<Prometheus>'s embedded C<Thanos> sidecar spec),

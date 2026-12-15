@@ -71,7 +71,7 @@ __END__
 Resource map provider for L<Traefik|https://traefik.io/> Custom Resource
 Definitions. Registers 10 CRD classes for C<traefik.io/v1alpha1>, modeled to
 full depth: C<spec> (and, where upstream declares one, C<status>) is a typed
-object graph of 81 further C<IO::K8s::Traefik::V1alpha1::*> classes, one per
+object graph of 86 further C<IO::K8s::Traefik::V1alpha1::*> classes, one per
 upstream Go structure, named after the upstream Go types
 (L<IO::K8s::Traefik::V1alpha1::Middleware|IO::K8s::Traefik::V1alpha1::Middleware>'s
 C<rateLimit> is an C<IO::K8s::Traefik::V1alpha1::RateLimit>, and so on down)
@@ -82,8 +82,9 @@ L<MiddlewareRef|IO::K8s::Traefik::V1alpha1::MiddlewareRef>, C<tls.options> a
 L<TLSOptionRef|IO::K8s::Traefik::V1alpha1::TLSOptionRef>, C<tls.store> a
 L<TLSStoreRef|IO::K8s::Traefik::V1alpha1::TLSStoreRef> and C<parentRefs>
 L<IngressRouteRef|IO::K8s::Traefik::V1alpha1::IngressRouteRef> (the TCP
-route's are L<ObjectReference|IO::K8s::Traefik::V1alpha1::ObjectReference>). A Go
-type used by more than one Kind (C<Service>, C<Sticky>, C<Cookie>,
+route's are
+L<ObjectReference|IO::K8s::Traefik::V1alpha1::ObjectReference>). A Go type
+used by more than one Kind (C<Service>, C<Sticky>, C<Cookie>,
 C<ServerHealthCheck>, C<IPStrategy>, ...) is one shared class, not a copy per
 Kind.
 

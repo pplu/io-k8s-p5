@@ -47,10 +47,15 @@ Revision history for IO-K8s
     template status are Core::V1::EmptyDirVolumeSource, VolumeMount and
     PersistentVolumeClaimStatus now; code that checks ref() or isa on those
     values must use the core names.
+    The v1alpha1 Kinds (ScrapeConfig, AlertmanagerConfig, PrometheusAgent)
+    carry their own V1alpha1 classes for the types they share with v1
+    upstream, so isa across V1 and V1alpha1 does not hold.
   - PrometheusOperator covers all ten upstream CRDs: ThanosRuler
     (monitoring.coreos.com/v1), AlertmanagerConfig and PrometheusAgent
     (monitoring.coreos.com/v1alpha1) join the resource map, typed to full
     depth like the others, and the drift check reads all ten manifests.
+    IO::K8s::CRD::Emitter renders a pattern with an inline flag group, such
+    as the months pattern of AlertmanagerConfig, as a plain string.
   - PrometheusOperator credential fields are Core::V1::SecretKeySelector, as
     upstream types them, instead of Core::V1::ConfigMapKeySelector: the
     basic-auth, sigv4, OAuth2, authorization and TLS key fields, every
