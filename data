@@ -1,0 +1,23 @@
+---
+claimed_at: 2026-12-15T04:45:21Z
+claimed_by: typen-crd-b
+class: standard
+completed: 2026-12-15T08:08:48Z
+created: 2026-12-15T04:18:58Z
+id: 214
+priority: medium
+started: 2026-12-15T04:21:36Z
+status: done
+tags:
+- crd
+- providers
+- upstream
+title: 'ExternalSecrets: track v2.15.0, with the loosened required fields'
+updated: 2026-12-15T08:08:48Z
+---
+
+v2.15.0 adds fields only (no kinds, no versions): Password.prefix/suffix (also ClusterGenerator.passwordSpec), GithubAccessToken.appIDRef/installIDRef, Conjur auth azure/gcp/iam, Barbican applicationCredentialID/applicationCredentialSecret/authType. Upstream no longer requires GithubAccessToken appID/installID, Barbican auth.username/password and KeeperSecurity folderID; the classes still mark them required => 'schema', so a valid object using appIDRef fails or is dropped on inflate. Follow upstream required verbatim. Pin, POD, tests.
+
+2026-12-15 04:45 Commit 6a45f5cb on typen-crd-b. Suite green offline (153 files, 1648 tests); t/161 red against old lib. Remaining --check DIFFERS (Nebius*, SecretStoreProvider, BarbicanProviderUsernameRef abstract) predate this change.
+
+2026-12-15 07:49 Review: the new pin v2.15.0 brought 5 description-text DIFFERS (not pre-existing as first reported); upstream texts taken in 4c77df72, --check 0 differ.
