@@ -1,0 +1,33 @@
+---
+claimed_at: 2026-12-12T21:59:01Z
+claimed_by: k209-reuse-core
+class: standard
+completed: 2026-12-15T11:34:48Z
+created: 2026-12-04T06:55:55Z
+id: 209
+priority: low
+started: 2026-12-12T21:35:47Z
+status: done
+tags:
+- crd
+- providers
+title: reuse_core shape match picks misnamed core classes in provider types
+updated: 2026-12-15T11:34:48Z
+---
+
+Found during the POD audit (2026-12-04). Provider fields reuse a shipped core class by shape alone, so a field ends up typed as an unrelated core class with the same fields, while a correctly named core class exists:
+
+- CertManager/V1/ACMEChallengeSolverHTTP01IngressPodSecurityContext: seccompProfile => Core::V1::AppArmorProfile (Core::V1::SeccompProfile exists), sysctls => [Core::V1::HTTPHeader] (Core::V1::Sysctl exists).
+- Traefik/V1alpha1: middlewares and parentRefs => [Core::V1::SecretReference] (Chain, IngressRouteSpec, LoadBalancerSpec, Mirroring, MirrorService); the Traefik POD documents it that way.
+
+Wire output is identical (same shape), so nothing breaks; the class names in POD, ref() and isa checks are misleading. Question for the worker: should reuse_core prefer a name match (upstream Go type name) over the first shape match, or should these be per-provider classes as the condition classes became in k142? Check other providers for the same pattern.
+
+Baseline: prove -lr t/ passed (152 files, 1643 tests). Root-cause audit is in progress; implementation waits for a new regression test observed red.
+
+2026-12-15 04:20 Full list from the 2026-12-15 analysis. Traefik (Go types v3.7.12): middlewares -> [MiddlewareRef] in Route, Service, LoadBalancerSpec, Mirroring, MirrorService, Chain; TLS.options -> TLSOptionRef, TLS.store -> TLSStoreRef; IngressRouteSpec.parentRefs -> [IngressRouteRef]; RouteTCP.middlewares, TLSTCP.options/store -> ObjectReference (TCP type). No core class fits: own provider classes. CertManager: PodSecurityContext.seccompProfile -> Core::V1::SeccompProfile, .sysctls -> [Core::V1::Sysctl], PodSpec.resources -> own ACMEChallengeSolverHTTP01IngressPodResources (limits, requests). Route: no_reuse_core + names in maint/crd-render/<Provider>.yaml (k142 pattern). Cilium, K3s, GatewayAPI, AgentSandbox, VolumeSnapshot, ExternalSecrets: no cases. PrometheusOperator: see k211.
+
+2026-12-15 04:41 Decision: no name-based reuse in AutoGen -- a CRD schema carries no Go type names, so the heuristic cannot prefer a name match. Overlay-driven instead: new AutoGen option core_prefer (shape + optional field -> class, only picks among already-compatible wire-identical candidates; provider-wide key core_prefer: in maint/crd-render/<Provider>.yaml). CertManager seccompProfile/sysctls via core_prefer; Traefik refs and CertManager PodResources via no_reuse_core + names (k142 pattern), 5+1 new classes. Other providers: no cases. Commit 02ea7faa on branch typen-crd-a. New test t/100_k209_core_prefer.t red against master lib (verified), suite 153 files/1648 tests green, --check Traefik/CertManager green.
+
+2026-12-15 10:44 typen-crd-a: review fixes: audit compares hash-value constraints against additionalProperties (t/198), Traefik POD count 86 and rewrap, Emitter inline-flag tests, Changes and PrometheusOperator POD on V1/V1alpha1 isa
+
+2026-12-15 11:34 Merged to master 45f0792d after re-review APPROVED; full offline suite PASS (168 files, 2362 tests); --check 0 differ for all nine providers.
