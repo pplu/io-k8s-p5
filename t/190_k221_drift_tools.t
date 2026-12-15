@@ -127,4 +127,92 @@ YAML
     'a field the class requires and upstream does not is reported');
 };
 
+subtest 'crd-drift-check: exceptions reach the nested walk and the extra version' => sub {
+  my $crd = path($dir, 'crd-exc');
+  $crd->mkpath;
+  my $schema = <<'YAML';
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [source]
+              properties:
+                driver:
+                  type: string
+                source:
+                  type: object
+                  required: [snapshotHandle]
+                  properties:
+                    snapshotHandle:
+                      type: string
+                    volumeHandle:
+                      type: string
+                    brandNewField:
+                      type: string
+YAML
+  $crd->child('vsc.yaml')->spew_utf8(<<"YAML");
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: volumesnapshotcontents.snapshot.storage.k8s.io
+spec:
+  group: snapshot.storage.k8s.io
+  names:
+    kind: VolumeSnapshotContent
+    plural: volumesnapshotcontents
+  scope: Cluster
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+$schema    - name: v1beta99
+      served: true
+      storage: false
+      schema:
+        openAPIV3Schema:
+$schema
+YAML
+  my $gvk  = 'snapshot.storage.k8s.io/v1/VolumeSnapshotContent';
+  my $gvk2 = 'snapshot.storage.k8s.io/v1beta99/VolumeSnapshotContent';
+  my $run = sub {
+    my ($yaml) = @_;
+    my $ex = path($dir, 'exc.yaml');
+    $ex->spew_utf8($yaml);
+    return run_json("$maint/crd-drift-check.pl", '--provider', 'VolumeSnapshot', '--dir', "$crd",
+      '--exceptions', "$ex", '--format', 'json')->{providers}[0];
+  };
+
+  my $p = $run->("ignore_missing_kinds: []\n");
+  is_deeply([ map { $_->[0] } @{ $p->{missing_kind} } ], [$gvk2],
+    'without an exception the extra upstream version is a missing Kind');
+
+  $p = $run->(<<'YAML');
+ignore_missing_kinds:
+  - provider: VolumeSnapshot
+    gvk: snapshot.storage.k8s.io/v1beta99/VolumeSnapshotContent
+    reason: test
+YAML
+  is_deeply($p->{missing_kind}, [], 'ignore_missing_kinds drops the Kind from the report');
+  is_deeply([ grep { $_->[0] eq 'ignore_missing_kinds' } @{ $p->{suppressed} } ],
+    [[ 'ignore_missing_kinds', $gvk2, 'test' ]], 'and lists it as suppressed');
+  is_deeply([ map { $_->[2] } grep { $_->[0] eq $gvk } @{ $p->{missing_field} } ],
+    ['source.brandNewField'], 'the shipped version still has its nested findings');
+  is_deeply([ grep { $_->[0] eq $gvk2 } @{ $p->{missing_field} } ], [],
+    'the excepted version has no nested findings');
+
+  $p = $run->(<<'YAML');
+ignore_missing_fields:
+  - provider: VolumeSnapshot
+    gvk: snapshot.storage.k8s.io/v1/VolumeSnapshotContent
+    field: source.brandNewField
+    reason: test
+YAML
+  is_deeply([ grep { $_->[0] eq $gvk } @{ $p->{missing_field} } ], [],
+    'ignore_missing_fields hides a nested path');
+  is_deeply([ map { $_->[1] } grep { $_->[0] eq 'ignore_missing_fields' } @{ $p->{suppressed} } ],
+    ["$gvk.source.brandNewField"], 'and lists the nested path as suppressed');
+};
+
 done_testing;
