@@ -1,0 +1,22 @@
+---
+claimed_at: 2026-12-15T04:57:50Z
+claimed_by: typen-core
+class: standard
+completed: 2026-12-15T08:52:39Z
+created: 2026-12-15T04:19:35Z
+id: 219
+priority: high
+started: 2026-12-15T04:57:37Z
+status: done
+tags:
+- core
+- upstream
+title: 'Core: required-ness to v1.37.4 verbatim, spec/v1.37.4.json'
+updated: 2026-12-15T08:52:39Z
+---
+
+Structural coverage against v1.37.4 is complete (0 in every tier; the v1.37.4 swagger equals v1.37.0). required differs in about 66 places. Upstream optional, Perl required (valid objects fail construction): Apps DaemonSet/Deployment/ReplicaSet/StatefulSetCondition status+type, ControllerRevision.revision, Resource::{V1,V1beta1,V1beta2} DeviceClass/ResourceClaim/ResourceClaimTemplate(Spec).spec. Upstream required, Perl optional: CronJob.spec, HorizontalPodAutoscaler.spec (V1, V2), ValidatingAdmissionPolicyBinding.spec and BindingSpec.policyName/validationActions, TokenReviewSpec.token, IPAddress.spec, core/v1 Event.metadata, WatchEvent.object and more; older ones like StatefulSetSpec.serviceName, RoleRef.apiGroup, PriorityClass.value, PodDisruptionBudgetStatus.*. The rule is required-ness verbatim. Add spec/v1.37.4.json as reference. Changes entry naming what now fails or passes construction.
+
+2026-12-15 04:57 Commit 9e7d3123 auf Branch typen-core. spec/v1.37.4.json liegt lokal im Worktree-spec/ (gitignoriert laut .gitignore, daher nicht committet); die Quelle ist das Cache-Exemplar. Entscheidungen: (1) StorageVersion/Event/ResourcePoolStatusRequest.metadata: neuer APIObject-Importparameter metadata_required => 1 (die Rolle deklariert metadata optional; k8s() darf sie nicht neu deklarieren). (2) Die Karte nennt StatefulSetSpec.serviceName, RoleRef.apiGroup, PriorityClass.value, PodDisruptionBudgetStatus.* als Perl-optional; real waren sie Perl-required und upstream-optional, jetzt optional. Tool-Befund nach Fix: REQUIRED DIFFERS 0. Volle Suite vor dem Fix von t/137: 152/153 grün, t/137 pinnte die Known-Liste (angepasst).
+
+2026-12-15 08:52 Merged to master 86bb8793 after re-review APPROVED; full offline suite PASS (162 files, 1694 tests), new tests red on old lib.
