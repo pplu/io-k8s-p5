@@ -8,6 +8,11 @@ Revision history for IO-K8s
     fields v2.15.0 no longer requires (GithubAccessToken appID and
     installID, Barbican auth username and password, KeeperSecurity folderID)
     are optional here as well, so a valid object using appIDRef builds.
+  - GatewayAPI tracks Gateway API v1.7.0: HTTPRoute rules[].retry (attempts,
+    backoff, codes) is a Standard-channel field now and comes as
+    HTTPRouteRetry in V1 and V1beta1, GatewayInfrastructure labels check
+    their values against the upstream pattern, and the POD follows the
+    v1.7.0 wording.
   - TO_JSON documents the int64 range on perls with 32-bit integers: values
     beyond about 10**15 there go out in exponent form.
   - Requires Carp 1.25, from which croak ends its messages with a full stop

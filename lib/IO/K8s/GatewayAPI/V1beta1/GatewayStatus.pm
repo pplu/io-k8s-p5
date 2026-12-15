@@ -51,6 +51,7 @@ Known condition types are:
 * "Accepted"
 * "Programmed"
 * "Ready"
+* "AddressesAssigned"
 
 =cut
 

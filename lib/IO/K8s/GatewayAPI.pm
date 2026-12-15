@@ -4,7 +4,7 @@ our $VERSION = '1.114';
 use Moo;
 with 'IO::K8s::Role::ResourceMap';
 
-sub upstream_version { 'v1.6.1' }  # kubernetes-sigs/gateway-api (GA/Standard channel only)
+sub upstream_version { 'v1.7.0' }  # kubernetes-sigs/gateway-api (GA/Standard channel only)
 
 # Upstream CRD manifests for the pinned upstream_version, consumed by
 # maint/crd-drift-check.pl. Data only -- no fetching here. GA/Standard

@@ -142,6 +142,7 @@ kinds:
       Spec::RulesItem::MatchesItem::HeadersItem: HTTPHeaderMatch
       Spec::RulesItem::MatchesItem::Path: HTTPPathMatch
       Spec::RulesItem::MatchesItem::QueryParamsItem: HTTPQueryParamMatch
+      Spec::RulesItem::Retry: HTTPRouteRetry
       Spec::RulesItem::Timeouts: HTTPRouteTimeouts
       Status::ParentsItem: RouteParentStatus
       Status::ParentsItem::ParentRef: ParentReference

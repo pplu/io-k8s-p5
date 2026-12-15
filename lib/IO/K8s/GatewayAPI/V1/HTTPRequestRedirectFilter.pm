@@ -86,7 +86,7 @@ Unknown values here must result in the implementation setting the
 Accepted Condition for the Route to `status: False`, with a
 Reason of `UnsupportedValue`.
 
-Support: Core
+Support: statusCode 301 and 302 are Core; all others are Extended.
 
 =cut
 

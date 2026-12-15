@@ -4,7 +4,7 @@ our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s annotations   => HashRef[Str];
-k8s labels        => HashRef[Str];
+k8s labels        => HashRef[Str], { pattern => qr/^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$/ };
 k8s parametersRef => '+IO::K8s::GatewayAPI::V1::LocalParametersReference';
 
 =attr annotations

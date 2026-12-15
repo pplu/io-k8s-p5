@@ -7,6 +7,7 @@ k8s backendRefs => ['+IO::K8s::GatewayAPI::V1::HTTPBackendRef'];
 k8s filters     => ['+IO::K8s::GatewayAPI::V1::HTTPRouteFilter'];
 k8s matches     => ['+IO::K8s::GatewayAPI::V1::HTTPRouteMatch'], { default => [{'path' => {'type' => 'PathPrefix','value' => '/'}}] };
 k8s name        => Str, { pattern => qr/^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$/ };
+k8s retry       => '+IO::K8s::GatewayAPI::V1::HTTPRouteRetry';
 k8s timeouts    => '+IO::K8s::GatewayAPI::V1::HTTPRouteTimeouts';
 
 =attr backendRefs
@@ -154,6 +155,19 @@ parent a request is coming from, a HTTP 404 status code MUST be returned.
 =attr name
 
 Name is the name of the route rule. This name MUST be unique within a Route if it is set.
+
+Support: Extended
+
+=cut
+
+=attr retry
+
+Retry defines the configuration for when to retry an HTTP request.
+
+A request is retried when attempts is greater than 0 and the backend did
+not process it. This is the case when the connection could not be
+established, or when the backend explicitly rejected the request, either
+before processing it or with one of the configured status codes.
 
 Support: Extended
 
