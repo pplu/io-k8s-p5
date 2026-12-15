@@ -60,6 +60,11 @@ Revision history for IO-K8s
     class and Kind counts; ExternalSecrets conditions have their own
     classes; dead links to Net::IP::Error, IO::K8s::APIObject/save and the
     upstream AdmissionRequest.
+  - maint/spec-drift-check.pl compares required-ness in both directions and
+    field types against the shipped classes, and its compare mode reports
+    fields that stopped being required and fields whose type changed.
+    maint/crd-drift-check.pl descends into nested spec fields and reports
+    where required-ness differs, not only missing top-level spec fields.
 
 1.113     2026-12-01 03:22:46Z
 
