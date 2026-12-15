@@ -30,6 +30,9 @@
 # reachable via their domain-qualified resource_map keys; satisfied,
 # removed. See lib/IO/K8s/GatewayAPI.pm.)
 ignore_missing_kinds:
+  - provider: Cilium
+    gvk: cilium.io/v2alpha1/CiliumNodeConfig
+    reason: "k217: added at v1.20.5 as a deprecated extra version of the v2 CRD with the same schema as cilium.io/v2/CiliumNodeConfig; v2 is the modelled track, no v2alpha1 class"
   - provider: GatewayAPI
     gvk: gateway.networking.k8s.io/v1alpha2/TCPRoute
     reason: "k95: served: false at v1.6.1 (graduated to v1); nothing upstream serves to model"
@@ -467,6 +470,9 @@ ignore_cosmetic_differs:
 # reference-site divergences here, rather than drop the class (Deprecated) or
 # teach AutoGen a forced-struct hook.
 accept_structural_divergence:
+  - provider: Cilium
+    path: IO/K8s/Cilium/V2/IPAMStatus.pm
+    reason: "k217: emitter artefact -- upstream puts the release-ips/release-ipv6s enum (marked-for-release, ready-for-release, do-not-release, released) on the map VALUES (additionalProperties); the render attaches it to the HashRef[Str] itself, where it constrains nothing. lib keeps the plain map of strings"
   - provider: ExternalSecrets
     path: IO/K8s/ExternalSecrets/V1alpha1/UUID.pm
     reason: "k133 Weg 1 / k55 / k120: typed-empty UUIDSpec deliberately kept as a superset -- lib types spec as +IO::K8s::ExternalSecrets::V1alpha1::UUIDSpec, the emitter renders the opaque map (Opaque; { Str => 1 } before k191)"

@@ -62,7 +62,7 @@ subtest 'IO::K8s::K3s resource_map' => sub {
 
 subtest 'IO::K8s::K3s upstream_version' => sub {
     my $provider = IO::K8s::K3s->new;
-    is($provider->upstream_version, 'v1.36.4+k3s1', 'upstream_version reports latest tracked k3s release');
+    is($provider->upstream_version, 'v1.37.3+k3s1', 'upstream_version reports latest tracked k3s release');
 };
 
 # --- new(with => ['IO::K8s::K3s']) integration ---
@@ -243,8 +243,8 @@ subtest 'pk8s DSL with K3s kinds' => sub {
 };
 
 # --- Full-depth round-trip (k95/D5/D6: K3s hand-modeled from the upstream
-# Go types -- helm.cattle.io/v1 from k3s-io/helm-controller v0.17.7,
-# k3s.cattle.io/v1 from k3s-io/api v0.1.4, both vendored by k3s v1.36.4+k3s1)
+# Go types -- helm.cattle.io/v1 from k3s-io/helm-controller v0.17.11,
+# k3s.cattle.io/v1 from k3s-io/api v0.2.1, both vendored by k3s v1.37.3+k3s1)
 
 subtest 'full depth round-trip: HelmChart' => sub {
     my $k8s = IO::K8s->new(with => ['IO::K8s::K3s']);

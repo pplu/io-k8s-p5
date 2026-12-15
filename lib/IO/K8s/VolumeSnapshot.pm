@@ -4,7 +4,7 @@ our $VERSION = '1.114';
 use Moo;
 with 'IO::K8s::Role::ResourceMap';
 
-sub upstream_version { 'v8.6.0' }  # kubernetes-csi/external-snapshotter
+sub upstream_version { 'v8.7.1' }  # kubernetes-csi/external-snapshotter
 
 =method upstream_version
 
@@ -100,7 +100,7 @@ __END__
 Resource-map provider for the VolumeSnapshot and VolumeGroupSnapshot Custom
 Resource Definitions from the
 L<external-snapshotter|https://github.com/kubernetes-csi/external-snapshotter>
-project, pinned to external-snapshotter v8.6.0. Its C<crd_sources> lists the
+project, pinned to external-snapshotter v8.7.1. Its C<crd_sources> lists the
 six raw CRD manifests for that release.
 
 The provider has 12 raw resource-map entries. The three snapshot Kinds,
@@ -145,6 +145,6 @@ L<IO::K8s>
 
 L<VolumeSnapshot documentation|https://kubernetes.io/docs/concepts/storage/volume-snapshots/>
 
-L<external-snapshotter CRDs|https://github.com/kubernetes-csi/external-snapshotter/tree/v8.6.0/client/config/crd>
+L<external-snapshotter CRDs|https://github.com/kubernetes-csi/external-snapshotter/tree/v8.7.1/client/config/crd>
 
 =cut

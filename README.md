@@ -119,7 +119,7 @@ my $k8s = IO::K8s->new(with => [
 
 ### Cilium (31 resource-map entries: 22 current Kind keys + 9 back-compat GVK keys)
 
-`IO::K8s::Cilium` covers `cilium.io/v2` and `cilium.io/v2alpha1` (upstream v1.20.1). Its 22 current short-name keys come from the provider's current CRD Kinds; the other nine entries are domain-qualified back-compat tracks:
+`IO::K8s::Cilium` covers `cilium.io/v2` and `cilium.io/v2alpha1` (upstream v1.20.5). Its 22 current short-name keys come from the provider's current CRD Kinds; the other nine entries are domain-qualified back-compat tracks:
 
 ```perl
 my $k8s = IO::K8s->new(with => ['IO::K8s::Cilium']);
@@ -155,7 +155,7 @@ my $cert = $k8s->new_object('Certificate',
 
 ### K3s (4 CRDs)
 
-`IO::K8s::K3s` covers `helm.cattle.io/v1` and `k3s.cattle.io/v1` (upstream v1.36.4+k3s1):
+`IO::K8s::K3s` covers `helm.cattle.io/v1` and `k3s.cattle.io/v1` (upstream v1.37.3+k3s1):
 
 ```perl
 my $k8s = IO::K8s->new(with => ['IO::K8s::K3s']);
@@ -206,7 +206,7 @@ my $sm = $k8s->new_object('ServiceMonitor',
 
 ### VolumeSnapshot (6 CRD Kinds / 12 served GVKs)
 
-`IO::K8s::VolumeSnapshot` covers `snapshot.storage.k8s.io/v1` and all three served `groupsnapshot.storage.k8s.io` tracks (`v1`, `v1beta1`, `v1beta2`) from external-snapshotter v8.6.0. `VolumeSnapshot` and `VolumeGroupSnapshot` are namespaced; their Class and Content Kinds are cluster-scoped.
+`IO::K8s::VolumeSnapshot` covers `snapshot.storage.k8s.io/v1` and all three served `groupsnapshot.storage.k8s.io` tracks (`v1`, `v1beta1`, `v1beta2`) from external-snapshotter v8.7.1. `VolumeSnapshot` and `VolumeGroupSnapshot` are namespaced; their Class and Content Kinds are cluster-scoped.
 
 Bare group-snapshot names select the pinned upstream's **storage version `v1beta2`**, not `v1`. An explicit `apiVersion` selects any served track. The beta1 content status uses `volumeSnapshotHandlePairList`; v1 and v1beta2 use the typed `volumeSnapshotInfoList` instead.
 

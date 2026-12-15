@@ -16,6 +16,12 @@ Revision history for IO-K8s
   - AgentSandbox tracks agent-sandbox v1.0.14: failedPodPolicy (Retain or
     Recreate) on Sandbox and SandboxTemplate, readinessGracePeriodSeconds
     (at least 30) on SandboxWarmPool.
+  - Cilium, VolumeSnapshot and K3s track Cilium v1.20.5, external-snapshotter
+    v8.7.1 and K3s v1.37.3+k3s1. The deprecated cilium.io/v2alpha1
+    CiliumNodeConfig stays unmodelled, in favour of v2.
+  - K3s: spec of Addon, ETCDSnapshotFile, HelmChart and HelmChartConfig is
+    optional, as in the CRDs; the drift check reads their schemas from
+    k3s-io/api and k3s-io/helm-controller now.
   - TO_JSON documents the int64 range on perls with 32-bit integers: values
     beyond about 10**15 there go out in exponent form.
   - Requires Carp 1.25, from which croak ends its messages with a full stop

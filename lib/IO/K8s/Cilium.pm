@@ -4,7 +4,7 @@ our $VERSION = '1.114';
 use Moo;
 with 'IO::K8s::Role::ResourceMap';
 
-sub upstream_version { 'v1.20.1' }  # cilium/cilium
+sub upstream_version { 'v1.20.5' }  # cilium/cilium
 
 # Upstream CRD manifests for the pinned upstream_version, consumed by
 # maint/crd-drift-check.pl. Data only -- no fetching happens here. `base`
@@ -111,7 +111,7 @@ Resource map provider for L<Cilium|https://cilium.io/> Custom Resource
 Definitions. Registers 31 resource_map entries (22 short-name keys plus 9
 domain-qualified back-compat keys: the seven v2alpha1 BGP/CIDR/LB tracks,
 CiliumBGPPeeringPolicy and CiliumExternalWorkload) covering C<cilium.io/v2> and C<cilium.io/v2alpha1>,
-matching upstream Cilium v1.20.1.
+matching upstream Cilium v1.20.5.
 
 C<cilium.io/v2> is modeled to full depth, apart from one back-compat Kind
 (see below): every Kind's C<spec> (and, where
@@ -273,7 +273,7 @@ C<CiliumBGPNodeConfig> split above and removed from newer Cilium releases.
 
 =item * C<cilium.io/v2/CiliumExternalWorkload> -- represented a non-Kubernetes workload
 (e.g. a VM) joined to the cluster mesh. The external-workloads feature itself was
-removed from Cilium at v1.18, ahead of this provider's pinned v1.20.1.
+removed from Cilium at v1.18, ahead of this provider's pinned v1.20.5.
 
 =back
 

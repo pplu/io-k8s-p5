@@ -6,7 +6,7 @@ use IO::K8s::APIObject
     resource_plural => 'addons';
 with 'IO::K8s::Role::Namespaced';
 
-k8s spec => '+IO::K8s::K3s::V1::AddonSpec', { required => 'schema' };
+k8s spec => '+IO::K8s::K3s::V1::AddonSpec';
 
 =attr spec
 

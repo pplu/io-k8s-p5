@@ -6,7 +6,7 @@ use IO::K8s::APIObject
     resource_plural => 'helmcharts';
 with 'IO::K8s::Role::Namespaced', 'IO::K8s::Role::HelmManaged';
 
-k8s spec   => '+IO::K8s::K3s::V1::HelmChartSpec', { required => 'schema' };
+k8s spec   => '+IO::K8s::K3s::V1::HelmChartSpec';
 k8s status => '+IO::K8s::K3s::V1::HelmChartStatus';
 
 =attr spec

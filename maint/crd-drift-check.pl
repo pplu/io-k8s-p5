@@ -1041,14 +1041,18 @@ sub suggest_for {
 }
 
 # --render's own GVK set: every served GVK the manifests describe, not only
-# a reported gap.
+# a reported gap -- except a GVK ignore_missing_kinds records as deliberately
+# not shipped (a deprecated extra version with the schema of the modelled
+# one, say): rendering it would only report a MISSING IN LIB nobody can fix.
 sub render_for {
-    my ($opt, $provider, $upstream) = @_;
+    my ($opt, $provider, $upstream, $exceptions) = @_;
     my $overlay = load_overlay($opt, $provider);
     my %files;
     my %functional;
     my %origins;
     for my $gvk (sort keys %$upstream) {
+        next if $exceptions
+            && (gvk_excepted($provider, $gvk, $exceptions->{ignore_missing_kinds}))[0];
         my $u = $upstream->{$gvk};
         my $kind_overlay = $overlay->{kinds}{$u->{kind}} // {};
         my $rendered = render_gvk($opt, $provider, $u, $kind_overlay);
@@ -1342,7 +1346,7 @@ my %rendered_by_provider;
 if ($opt->{render} || $opt->{render_dir} || $opt->{check}) {
     for my $r (@results) {
         my $upstream = $upstream_by_provider{ $r->{provider} } or next;
-        $rendered_by_provider{ $r->{provider} } = render_for($opt, $r->{provider}, $upstream);
+        $rendered_by_provider{ $r->{provider} } = render_for($opt, $r->{provider}, $upstream, $exceptions);
     }
 }
 
