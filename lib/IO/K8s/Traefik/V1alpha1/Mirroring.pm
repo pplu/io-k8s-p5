@@ -6,7 +6,7 @@ use IO::K8s::Resource;
 k8s healthCheck        => '+IO::K8s::Traefik::V1alpha1::ServerHealthCheck';
 k8s kind               => Str, { enum => [qw(Service TraefikService)] };
 k8s maxBodySize        => Int;
-k8s middlewares        => ['Core::V1::SecretReference'];
+k8s middlewares        => ['+IO::K8s::Traefik::V1alpha1::MiddlewareRef'];
 k8s mirrorBody         => Bool;
 k8s mirrors            => ['+IO::K8s::Traefik::V1alpha1::MirrorService'];
 k8s name               => Str, { required => 'schema' };

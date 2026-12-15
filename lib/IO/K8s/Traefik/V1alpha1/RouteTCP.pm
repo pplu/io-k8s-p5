@@ -4,7 +4,7 @@ our $VERSION = '1.114';
 use IO::K8s::Resource;
 
 k8s match       => Str, { required => 'schema' };
-k8s middlewares => ['Core::V1::SecretReference'];
+k8s middlewares => ['+IO::K8s::Traefik::V1alpha1::ObjectReference'];
 k8s priority    => Int, { maximum => '9223372036854775000' };
 k8s services    => ['+IO::K8s::Traefik::V1alpha1::ServiceTCP'];
 k8s syntax      => Str, { enum => [qw(v3 v2)] };

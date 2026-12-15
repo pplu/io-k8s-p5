@@ -61,7 +61,7 @@ __END__
 Resource map provider for L<cert-manager|https://cert-manager.io/> Custom
 Resource Definitions. Registers 6 CRD classes covering C<cert-manager.io/v1>
 and C<acme.cert-manager.io/v1>, modeled to full depth: C<spec> (and, where
-upstream declares one, C<status>) is a typed object graph of 75 further
+upstream declares one, C<status>) is a typed object graph of 76 further
 C<IO::K8s::CertManager::V1::*> classes, one per upstream Go structure, named
 after the upstream Go types
 (L<IO::K8s::CertManager::V1::Certificate|IO::K8s::CertManager::V1::Certificate>'s

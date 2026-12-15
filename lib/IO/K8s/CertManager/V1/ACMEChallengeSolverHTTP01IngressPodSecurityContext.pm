@@ -9,9 +9,9 @@ k8s runAsGroup          => Int;
 k8s runAsNonRoot        => Bool;
 k8s runAsUser           => Int;
 k8s seLinuxOptions      => 'Core::V1::SELinuxOptions';
-k8s seccompProfile      => 'Core::V1::AppArmorProfile';
+k8s seccompProfile      => 'Core::V1::SeccompProfile';
 k8s supplementalGroups  => [Int];
-k8s sysctls             => ['Core::V1::HTTPHeader'];
+k8s sysctls             => ['Core::V1::Sysctl'];
 
 =attr fsGroup
 

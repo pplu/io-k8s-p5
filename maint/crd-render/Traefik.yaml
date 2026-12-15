@@ -17,28 +17,46 @@ kinds:
   IngressRoute:
     extra:
     - sub _route_format { 'traefik' }
+    no_reuse_core:
+    - Spec::ParentRefsItem
+    - Spec::RoutesItem::MiddlewaresItem
+    - Spec::RoutesItem::ServicesItem::MiddlewaresItem
+    - Spec::Tls::Options
+    - Spec::Tls::Store
     names:
+      Spec::ParentRefsItem: IngressRouteRef
       Spec::RoutesItem: Route
+      Spec::RoutesItem::MiddlewaresItem: MiddlewareRef
       Spec::RoutesItem::Observability: RouterObservabilityConfig
       Spec::RoutesItem::ServicesItem: Service
       Spec::RoutesItem::ServicesItem::HealthCheck: ServerHealthCheck
+      Spec::RoutesItem::ServicesItem::MiddlewaresItem: MiddlewareRef
       Spec::RoutesItem::ServicesItem::PassiveHealthCheck: PassiveServerHealthCheck
       Spec::RoutesItem::ServicesItem::ResponseForwarding: ResponseForwarding
       Spec::RoutesItem::ServicesItem::Sticky: Sticky
       Spec::RoutesItem::ServicesItem::Sticky::Cookie: Cookie
       Spec::Tls: TLS
       Spec::Tls::DomainsItem: Domain
+      Spec::Tls::Options: TLSOptionRef
+      Spec::Tls::Store: TLSStoreRef
     with:
     - IO::K8s::Role::Namespaced
     - IO::K8s::Role::Routable
   IngressRouteTCP:
     extra: []
+    no_reuse_core:
+    - Spec::RoutesItem::MiddlewaresItem
+    - Spec::Tls::Options
+    - Spec::Tls::Store
     names:
       Spec::RoutesItem: RouteTCP
+      Spec::RoutesItem::MiddlewaresItem: ObjectReference
       Spec::RoutesItem::ServicesItem: ServiceTCP
       Spec::RoutesItem::ServicesItem::ProxyProtocol: ProxyProtocol
       Spec::Tls: TLSTCP
       Spec::Tls::DomainsItem: Domain
+      Spec::Tls::Options: ObjectReference
+      Spec::Tls::Store: ObjectReference
     with:
     - IO::K8s::Role::Namespaced
   IngressRouteUDP:
@@ -50,11 +68,15 @@ kinds:
     - IO::K8s::Role::Namespaced
   Middleware:
     extra: []
+    no_reuse_core:
+    - Spec::Chain::MiddlewaresItem
+    - Spec::Errors::Service::MiddlewaresItem
     names:
       Spec::AddPrefix: AddPrefix
       Spec::BasicAuth: BasicAuth
       Spec::Buffering: Buffering
       Spec::Chain: Chain
+      Spec::Chain::MiddlewaresItem: MiddlewareRef
       Spec::CircuitBreaker: CircuitBreaker
       Spec::Compress: Compress
       Spec::ContentType: ContentType
@@ -63,6 +85,7 @@ kinds:
       Spec::Errors: ErrorPage
       Spec::Errors::Service: Service
       Spec::Errors::Service::HealthCheck: ServerHealthCheck
+      Spec::Errors::Service::MiddlewaresItem: MiddlewareRef
       Spec::Errors::Service::PassiveHealthCheck: PassiveServerHealthCheck
       Spec::Errors::Service::ResponseForwarding: ResponseForwarding
       Spec::Errors::Service::Sticky: Sticky
@@ -140,17 +163,26 @@ kinds:
     - IO::K8s::Role::Namespaced
   TraefikService:
     extra: []
+    no_reuse_core:
+    - Spec::Failover::Fallback::MiddlewaresItem
+    - Spec::Failover::Service::MiddlewaresItem
+    - Spec::HighestRandomWeight::ServicesItem::MiddlewaresItem
+    - Spec::Mirroring::MiddlewaresItem
+    - Spec::Mirroring::MirrorsItem::MiddlewaresItem
+    - Spec::Weighted::ServicesItem::MiddlewaresItem
     names:
       Spec::Failover: Failover
       Spec::Failover::Errors: FailoverError
       Spec::Failover::Fallback: LoadBalancerSpec
       Spec::Failover::Fallback::HealthCheck: ServerHealthCheck
+      Spec::Failover::Fallback::MiddlewaresItem: MiddlewareRef
       Spec::Failover::Fallback::PassiveHealthCheck: PassiveServerHealthCheck
       Spec::Failover::Fallback::ResponseForwarding: ResponseForwarding
       Spec::Failover::Fallback::Sticky: Sticky
       Spec::Failover::Fallback::Sticky::Cookie: Cookie
       Spec::Failover::Service: LoadBalancerSpec
       Spec::Failover::Service::HealthCheck: ServerHealthCheck
+      Spec::Failover::Service::MiddlewaresItem: MiddlewareRef
       Spec::Failover::Service::PassiveHealthCheck: PassiveServerHealthCheck
       Spec::Failover::Service::ResponseForwarding: ResponseForwarding
       Spec::Failover::Service::Sticky: Sticky
@@ -158,14 +190,17 @@ kinds:
       Spec::HighestRandomWeight: HighestRandomWeight
       Spec::HighestRandomWeight::ServicesItem: Service
       Spec::HighestRandomWeight::ServicesItem::HealthCheck: ServerHealthCheck
+      Spec::HighestRandomWeight::ServicesItem::MiddlewaresItem: MiddlewareRef
       Spec::HighestRandomWeight::ServicesItem::PassiveHealthCheck: PassiveServerHealthCheck
       Spec::HighestRandomWeight::ServicesItem::ResponseForwarding: ResponseForwarding
       Spec::HighestRandomWeight::ServicesItem::Sticky: Sticky
       Spec::HighestRandomWeight::ServicesItem::Sticky::Cookie: Cookie
       Spec::Mirroring: Mirroring
       Spec::Mirroring::HealthCheck: ServerHealthCheck
+      Spec::Mirroring::MiddlewaresItem: MiddlewareRef
       Spec::Mirroring::MirrorsItem: MirrorService
       Spec::Mirroring::MirrorsItem::HealthCheck: ServerHealthCheck
+      Spec::Mirroring::MirrorsItem::MiddlewaresItem: MiddlewareRef
       Spec::Mirroring::MirrorsItem::PassiveHealthCheck: PassiveServerHealthCheck
       Spec::Mirroring::MirrorsItem::ResponseForwarding: ResponseForwarding
       Spec::Mirroring::MirrorsItem::Sticky: Sticky
@@ -177,6 +212,7 @@ kinds:
       Spec::Weighted: WeightedRoundRobin
       Spec::Weighted::ServicesItem: Service
       Spec::Weighted::ServicesItem::HealthCheck: ServerHealthCheck
+      Spec::Weighted::ServicesItem::MiddlewaresItem: MiddlewareRef
       Spec::Weighted::ServicesItem::PassiveHealthCheck: PassiveServerHealthCheck
       Spec::Weighted::ServicesItem::ResponseForwarding: ResponseForwarding
       Spec::Weighted::ServicesItem::Sticky: Sticky

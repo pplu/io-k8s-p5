@@ -1022,11 +1022,15 @@ sub load_overlay {
     my $path = defined $opt->{overlay}
         ? $opt->{overlay}
         : File::Spec->catfile($DIST_ROOT, 'maint', 'crd-render', "$provider.yaml");
+    $opt->{_core_prefer} = [];    # never carry one provider's rules into the next
     return {} unless -f $path;
     require YAML::PP;
     my $data = YAML::PP->new->load_file($path);
     die "crd-drift-check: overlay file $path must be a YAML map\n" unless ref $data eq 'HASH';
     $data->{kinds} //= {};
+    # k209: provider-wide `core_prefer` rules (see IO::K8s::AutoGen), read by
+    # render_gvk for every Kind of the provider.
+    $opt->{_core_prefer} = $data->{core_prefer} // [];
     return $data;
 }
 
@@ -1051,7 +1055,8 @@ sub render_gvk {
     # Core::V1::HTTPHeader.
     my %reuse_core_except = map { $_ => 1 } @{ $overlay->{no_reuse_core} // [] };
     my $classes = IO::K8s::CRD->generate($u->{doc}, $ns, reuse_core => 1,
-        reuse_core_except => \%reuse_core_except);
+        reuse_core_except => \%reuse_core_except,
+        core_prefer => $opt->{_core_prefer} // []);
     my $root = $classes->{"$u->{group}/$u->{version}"} or return {};
 
     # A --names key is written relative to the Kind (the Kind's own

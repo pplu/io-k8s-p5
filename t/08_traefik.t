@@ -239,8 +239,9 @@ subtest 'full depth round-trip: IngressRoute' => sub {
     isa_ok($svc, 'IO::K8s::Traefik::V1alpha1::Service');
     isa_ok($svc->healthCheck, 'IO::K8s::Traefik::V1alpha1::ServerHealthCheck');
     is($svc->healthCheck->path, '/healthz', 'nested healthCheck.path');
-    isa_ok($route->middlewares->[0], 'IO::K8s::Api::Core::V1::SecretReference',
-        'reused core SecretReference for middlewares (reuse_core, D5)');
+    isa_ok($route->middlewares->[0], 'IO::K8s::Traefik::V1alpha1::MiddlewareRef',
+        'middlewares are Traefik\'s own MiddlewareRef, not a shape-matched core class (k209)');
+    isa_ok($ir->spec->tls->options, 'IO::K8s::Traefik::V1alpha1::TLSOptionRef', 'tls.options is a TLSOptionRef');
     isa_ok($route->observability, 'IO::K8s::Traefik::V1alpha1::RouterObservabilityConfig');
     isa_ok($ir->spec->tls, 'IO::K8s::Traefik::V1alpha1::TLS');
     isa_ok($ir->spec->tls->domains->[0], 'IO::K8s::Traefik::V1alpha1::Domain');

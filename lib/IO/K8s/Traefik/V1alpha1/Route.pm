@@ -5,7 +5,7 @@ use IO::K8s::Resource;
 
 k8s kind          => Str, { enum => [qw(Rule)] };
 k8s match         => Str, { required => 'schema' };
-k8s middlewares   => ['Core::V1::SecretReference'];
+k8s middlewares   => ['+IO::K8s::Traefik::V1alpha1::MiddlewareRef'];
 k8s observability => '+IO::K8s::Traefik::V1alpha1::RouterObservabilityConfig';
 k8s priority      => Int, { maximum => '9223372036854775000' };
 k8s services      => ['+IO::K8s::Traefik::V1alpha1::Service'];

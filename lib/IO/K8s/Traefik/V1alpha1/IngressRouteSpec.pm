@@ -5,7 +5,7 @@ use IO::K8s::Resource;
 
 k8s entryPoints      => [Str];
 k8s ingressClassName => Str;
-k8s parentRefs       => ['Core::V1::SecretReference'];
+k8s parentRefs       => ['+IO::K8s::Traefik::V1alpha1::IngressRouteRef'];
 k8s routes           => ['+IO::K8s::Traefik::V1alpha1::Route'], { required => 'schema' };
 k8s tls              => '+IO::K8s::Traefik::V1alpha1::TLS';
 

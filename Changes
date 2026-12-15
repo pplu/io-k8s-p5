@@ -26,6 +26,22 @@ Revision history for IO-K8s
     subresources (status on HelmChart), so to_crd writes
     spec.versions[].subresources. The HelmChart timeout accepts any duration
     string upstream accepts, such as 1.5h.
+  - Traefik and CertManager fields no longer carry the wrong core class that
+    merely shares their shape. Traefik: middlewares are MiddlewareRef
+    (Traefik::V1alpha1::Route, Service, LoadBalancerSpec, Mirroring,
+    MirrorService, Chain; ObjectReference on RouteTCP), TLS options and store
+    are TLSOptionRef and TLSStoreRef (ObjectReference on TLSTCP) and
+    IngressRouteSpec.parentRefs are IngressRouteRef, where all were
+    Core::V1::SecretReference. CertManager's solver pod security context uses
+    Core::V1::SeccompProfile and Core::V1::Sysctl (were AppArmorProfile and
+    HTTPHeader) and the solver pod's resources are
+    ACMEChallengeSolverHTTP01IngressPodResources (was
+    VolumeResourceRequirements). The wire format is unchanged; code that
+    checks ref() or isa on those values must use the new names.
+  - IO::K8s::AutoGen::get_or_generate takes core_prefer, rules naming which
+    core class a shape is reused as when several are wire-identical, so a
+    provider overlay can say what the CRD schema cannot (a key/name/optional
+    reference to a Secret is not a ConfigMapKeySelector).
   - TO_JSON documents the int64 range on perls with 32-bit integers: values
     beyond about 10**15 there go out in exponent form.
   - Requires Carp 1.25, from which croak ends its messages with a full stop

@@ -5,10 +5,10 @@ use IO::K8s::Resource;
 
 k8s certResolver => Str;
 k8s domains      => ['+IO::K8s::Traefik::V1alpha1::Domain'];
-k8s options      => 'Core::V1::SecretReference';
+k8s options      => '+IO::K8s::Traefik::V1alpha1::ObjectReference';
 k8s passthrough  => Bool;
 k8s secretName   => Str;
-k8s store        => 'Core::V1::SecretReference';
+k8s store        => '+IO::K8s::Traefik::V1alpha1::ObjectReference';
 
 =attr certResolver
 
