@@ -99,7 +99,7 @@ signerName indicates the requested signer. All signer names beginning with C<kub
 
 =cut
 
-k8s stubPKCS10Request => Str;
+k8s stubPKCS10Request => Str, 'required';
 
 =attr stubPKCS10Request
 

@@ -35,7 +35,7 @@ The reason for the condition's last transition.
 
 =cut
 
-k8s status => Str, 'required';
+k8s status => Str;
 
 =attr status
 
@@ -43,7 +43,7 @@ Status of the condition, one of True, False, Unknown.
 
 =cut
 
-k8s type => Str, 'required';
+k8s type => Str;
 
 =attr type
 

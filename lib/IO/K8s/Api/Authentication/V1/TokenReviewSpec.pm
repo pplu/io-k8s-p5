@@ -11,7 +11,7 @@ Audiences is a list of the identifiers that the resource server presented with t
 
 =cut
 
-k8s token => Str;
+k8s token => Str, 'required';
 
 =attr token
 

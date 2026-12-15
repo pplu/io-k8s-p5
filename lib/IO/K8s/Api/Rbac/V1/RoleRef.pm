@@ -3,7 +3,7 @@ package IO::K8s::Api::Rbac::V1::RoleRef;
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 
-k8s apiGroup => Str, 'required';
+k8s apiGroup => Str;
 
 =attr apiGroup
 

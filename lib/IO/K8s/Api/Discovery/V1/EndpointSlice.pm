@@ -23,7 +23,7 @@ addressType specifies the type of address carried by this EndpointSlice. All add
 
 =cut
 
-k8s endpoints => ['Discovery::V1::Endpoint'], 'required';
+k8s endpoints => ['Discovery::V1::Endpoint'];
 
 =attr endpoints
 

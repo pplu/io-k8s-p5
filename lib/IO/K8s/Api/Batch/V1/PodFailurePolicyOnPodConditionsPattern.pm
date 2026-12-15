@@ -3,7 +3,7 @@ package IO::K8s::Api::Batch::V1::PodFailurePolicyOnPodConditionsPattern;
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 
-k8s status => Str, 'required';
+k8s status => Str;
 
 =attr status
 

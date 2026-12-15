@@ -65,6 +65,23 @@ Revision history for IO-K8s
     fields that stopped being required and fields whose type changed.
     maint/crd-drift-check.pl descends into nested spec fields and reports
     where required-ness differs, not only missing top-level spec fields.
+  - Required-ness follows the Kubernetes v1.37.4 API verbatim. Now built
+    without the field upstream leaves optional: the status and type of the
+    DaemonSet, Deployment, ReplicaSet and StatefulSet conditions,
+    ControllerRevision.revision, StatefulSetSpec.serviceName,
+    RoleRef.apiGroup, PriorityClass.value, the counters of
+    PodDisruptionBudgetStatus, the spec of DeviceClass, ResourceClaim and
+    ResourceClaimTemplate (and of ResourceClaimTemplateSpec) in all three
+    resource.k8s.io versions, and a few more. Now refused without the field
+    upstream requires: spec of CronJob, HorizontalPodAutoscaler (v1 and
+    v2), ValidatingAdmissionPolicyBinding and IPAddress; policyName and
+    validationActions of ValidatingAdmissionPolicyBindingSpec;
+    TokenReviewSpec.token; metadata of the core/v1 Event, StorageVersion and
+    ResourcePoolStatusRequest; WatchEvent.object; and a few more. An
+    inflate of a manifest that lacks one of those fails as the constructor
+    does.
+  - IO::K8s::APIObject takes the import parameter metadata_required for a
+    Kind whose upstream schema requires metadata.
 
 1.113     2026-12-01 03:22:46Z
 

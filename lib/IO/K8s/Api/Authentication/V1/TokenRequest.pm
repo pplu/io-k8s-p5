@@ -14,7 +14,7 @@ C<metadata>, C<api_version()>, and C<kind()>.
 
 =cut
 
-k8s spec => 'Authentication::V1::TokenRequestSpec', 'required';
+k8s spec => 'Authentication::V1::TokenRequestSpec';
 
 =attr spec
 

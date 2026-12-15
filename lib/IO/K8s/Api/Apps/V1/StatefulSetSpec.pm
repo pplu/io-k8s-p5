@@ -59,7 +59,7 @@ selector is a label query over pods that should match the replica count. It must
 
 =cut
 
-k8s serviceName => Str, 'required';
+k8s serviceName => Str;
 
 =attr serviceName
 

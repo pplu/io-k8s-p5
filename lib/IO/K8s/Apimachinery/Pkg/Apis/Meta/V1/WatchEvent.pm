@@ -3,7 +3,7 @@ package IO::K8s::Apimachinery::Pkg::Apis::Meta::V1::WatchEvent;
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 
-k8s object => Opaque;
+k8s object => Opaque, 'required';
 
 =attr object
 

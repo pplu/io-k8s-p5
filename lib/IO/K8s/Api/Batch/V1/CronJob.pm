@@ -14,7 +14,7 @@ C<metadata>, C<api_version()>, and C<kind()>.
 
 =cut
 
-k8s spec => 'Batch::V1::CronJobSpec';
+k8s spec => 'Batch::V1::CronJobSpec', 'required';
 
 =attr spec
 

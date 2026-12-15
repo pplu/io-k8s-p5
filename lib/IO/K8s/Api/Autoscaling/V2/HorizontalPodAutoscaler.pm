@@ -14,7 +14,7 @@ C<metadata>, C<api_version()>, and C<kind()>.
 
 =cut
 
-k8s spec => 'Autoscaling::V2::HorizontalPodAutoscalerSpec';
+k8s spec => 'Autoscaling::V2::HorizontalPodAutoscalerSpec', 'required';
 
 =attr spec
 

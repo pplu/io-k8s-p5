@@ -3,7 +3,7 @@ package IO::K8s::Api::Authentication::V1::TokenRequestStatus;
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 
-k8s expirationTimestamp => Time, 'required';
+k8s expirationTimestamp => Time;
 
 =attr expirationTimestamp
 
@@ -11,7 +11,7 @@ ExpirationTimestamp is the time of expiration of the returned token.
 
 =cut
 
-k8s token => Str, 'required';
+k8s token => Str;
 
 =attr token
 

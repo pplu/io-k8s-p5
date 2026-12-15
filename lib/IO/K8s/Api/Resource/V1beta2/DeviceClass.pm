@@ -13,7 +13,7 @@ C<metadata>, C<api_version()>, and C<kind()>.
 
 =cut
 
-k8s spec => 'Resource::V1beta2::DeviceClassSpec', 'required';
+k8s spec => 'Resource::V1beta2::DeviceClassSpec';
 
 =attr spec
 

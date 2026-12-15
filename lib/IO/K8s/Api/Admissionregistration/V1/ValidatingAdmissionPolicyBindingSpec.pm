@@ -19,7 +19,7 @@ paramRef specifies the parameter resource used to configure the admission contro
 
 =cut
 
-k8s policyName => Str;
+k8s policyName => Str, 'required';
 
 =attr policyName
 
@@ -27,7 +27,7 @@ PolicyName references a ValidatingAdmissionPolicy name which the ValidatingAdmis
 
 =cut
 
-k8s validationActions => [Str];
+k8s validationActions => [Str], 'required';
 
 =attr validationActions
 

@@ -11,7 +11,7 @@ attestations is a map of well-known keys to string-slice values. The values for 
 
 =cut
 
-k8s audiences => [Str], 'required';
+k8s audiences => [Str];
 
 =attr audiences
 

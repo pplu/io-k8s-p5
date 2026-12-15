@@ -3,7 +3,7 @@ package IO::K8s::Api::Core::V1::NodeAllocatableResourceClaimStatus;
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 
-k8s containers => [Str], 'required';
+k8s containers => [Str];
 
 =attr containers
 

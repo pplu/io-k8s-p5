@@ -3,7 +3,7 @@ package IO::K8s::Api::Apiserverinternal::V1alpha1::ServerStorageVersion;
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 
-k8s apiServerID => Str;
+k8s apiServerID => Str, 'required';
 
 =attr apiServerID
 
@@ -11,7 +11,7 @@ The ID of the reporting API server.
 
 =cut
 
-k8s decodableVersions => [Str];
+k8s decodableVersions => [Str], 'required';
 
 =attr decodableVersions
 
@@ -19,7 +19,7 @@ The API server can decode objects encoded in these versions. The encodingVersion
 
 =cut
 
-k8s encodingVersion => Str;
+k8s encodingVersion => Str, 'required';
 
 =attr encodingVersion
 

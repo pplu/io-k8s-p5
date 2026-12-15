@@ -3,7 +3,7 @@ package IO::K8s::Api::Admissionregistration::V1beta1::JSONPatch;
 our $VERSION = '1.114';
 use IO::K8s::Resource;
 
-k8s expression => Str, 'required';
+k8s expression => Str;
 
 =attr expression
 

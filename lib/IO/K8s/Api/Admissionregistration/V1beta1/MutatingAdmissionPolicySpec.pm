@@ -60,7 +60,7 @@ paramKind specifies the kind of resources used to parameterize this policy. If a
 
 =cut
 
-k8s reinvocationPolicy => Str, 'required';
+k8s reinvocationPolicy => Str;
 
 =attr reinvocationPolicy
 

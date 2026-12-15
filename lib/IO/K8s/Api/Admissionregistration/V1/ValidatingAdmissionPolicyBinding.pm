@@ -17,7 +17,7 @@ C<metadata>, C<api_version()>, and C<kind()>.
 
 =cut
 
-k8s spec => 'Admissionregistration::V1::ValidatingAdmissionPolicyBindingSpec';
+k8s spec => 'Admissionregistration::V1::ValidatingAdmissionPolicyBindingSpec', 'required';
 
 =attr spec
 

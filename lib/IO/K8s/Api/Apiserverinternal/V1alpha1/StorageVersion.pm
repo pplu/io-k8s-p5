@@ -1,7 +1,7 @@
 package IO::K8s::Api::Apiserverinternal::V1alpha1::StorageVersion;
 # ABSTRACT: Storage version of a specific resource.
 our $VERSION = '1.114';
-use IO::K8s::APIObject;
+use IO::K8s::APIObject metadata_required => 1;
 
 =description
 
@@ -13,7 +13,7 @@ C<metadata>, C<api_version()>, and C<kind()>.
 
 =cut
 
-k8s spec => 'Apiserverinternal::V1alpha1::StorageVersionSpec', 'required';
+k8s spec => 'Apiserverinternal::V1alpha1::StorageVersionSpec';
 
 =attr spec
 
@@ -22,7 +22,7 @@ Spec is an empty spec. It is here to comply with Kubernetes API style.
 
 =cut
 
-k8s status => 'Apiserverinternal::V1alpha1::StorageVersionStatus', 'required';
+k8s status => 'Apiserverinternal::V1alpha1::StorageVersionStatus';
 
 =attr status
 

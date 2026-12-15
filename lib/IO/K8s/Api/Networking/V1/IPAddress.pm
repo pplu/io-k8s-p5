@@ -13,7 +13,7 @@ C<metadata>, C<api_version()>, and C<kind()>.
 
 =cut
 
-k8s spec => 'Networking::V1::IPAddressSpec';
+k8s spec => 'Networking::V1::IPAddressSpec', 'required';
 
 =attr spec
 

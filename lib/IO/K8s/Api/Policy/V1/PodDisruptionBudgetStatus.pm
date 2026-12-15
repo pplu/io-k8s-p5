@@ -11,7 +11,7 @@ Conditions contain conditions for PDB. The disruption controller sets the Disrup
 
 =cut
 
-k8s currentHealthy => Int, 'required';
+k8s currentHealthy => Int;
 
 =attr currentHealthy
 
@@ -19,7 +19,7 @@ current number of healthy pods
 
 =cut
 
-k8s desiredHealthy => Int, 'required';
+k8s desiredHealthy => Int;
 
 =attr desiredHealthy
 
@@ -35,7 +35,7 @@ DisruptedPods contains information about pods whose eviction was processed by th
 
 =cut
 
-k8s disruptionsAllowed => Int, 'required';
+k8s disruptionsAllowed => Int;
 
 =attr disruptionsAllowed
 
@@ -43,7 +43,7 @@ Number of pod disruptions that are currently allowed.
 
 =cut
 
-k8s expectedPods => Int, 'required';
+k8s expectedPods => Int;
 
 =attr expectedPods
 

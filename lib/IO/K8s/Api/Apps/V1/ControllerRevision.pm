@@ -23,7 +23,7 @@ Data is the serialized representation of the state.
 
 =cut
 
-k8s revision => Int, 'required';
+k8s revision => Int;
 
 =attr revision
 

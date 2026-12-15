@@ -40,7 +40,7 @@ preemptionPolicy is the Policy for preempting pods with lower priority. One of N
 
 =cut
 
-k8s value => Int, 'required';
+k8s value => Int;
 
 =attr value
 

@@ -17,7 +17,7 @@ Standard object's metadata. See L<IO::K8s::Apimachinery::Pkg::Apis::Meta::V1::Ob
 
 =cut
 
-k8s spec => 'Resource::V1::ResourceClaimSpec', 'required';
+k8s spec => 'Resource::V1::ResourceClaimSpec';
 
 =attr spec
 

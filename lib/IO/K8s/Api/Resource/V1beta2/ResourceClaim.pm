@@ -14,7 +14,7 @@ C<metadata>, C<api_version()>, and C<kind()>.
 
 =cut
 
-k8s spec => 'Resource::V1beta2::ResourceClaimSpec', 'required';
+k8s spec => 'Resource::V1beta2::ResourceClaimSpec';
 
 =attr spec
 
