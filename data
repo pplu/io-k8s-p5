@@ -1,0 +1,25 @@
+---
+claimed_at: 2026-12-15T05:02:04Z
+claimed_by: typen-crd-b
+class: standard
+completed: 2026-12-15T08:09:09Z
+created: 2026-12-15T04:19:21Z
+id: 217
+priority: low
+started: 2026-12-15T04:21:59Z
+status: done
+tags:
+- crd
+- providers
+- upstream
+title: 'Pin upkeep: Cilium v1.20.5, VolumeSnapshot v8.7.1, K3s v1.37.3+k3s1'
+updated: 2026-12-15T08:09:09Z
+---
+
+Cilium v1.20.5: only adds the deprecated cilium.io/v2alpha1 CiliumNodeConfig (same schema as v2) — record it as an exception rather than a class; add an exception for the IPAMStatus enum (--check DIFFERS, emitter artefact). VolumeSnapshot v8.7.1: CRDs byte-identical to v8.6.0, pin only. K3s v1.37.3+k3s1: Go types identical (k3s-io/api v0.2.1, helm-controller v0.17.11), pin + t/09_k3s.t. Also for K3s: crd_sources can now point at k3s-io/api and k3s-io/helm-controller (pkg/crds/yaml/generated) instead of status unresolved, and the four top classes mark spec required => 'schema' although the CRDs do not — follow upstream.
+
+2026-12-15 05:01 Commit 5b00f566 on typen-crd-b. Cilium --check: 201 match, 0 differ, 1 accepted divergence (IPAMStatus), 0 missing; VolumeSnapshot --check: 10 match, 33 cosmetic (suppressed), 0 differ; K3s default drift run: 4 upstream GVKs, 0 missing/extra. Tool change: crd-drift-check.pl render_for skips GVKs in ignore_missing_kinds (else --check reports MISSING IN LIB for v2alpha1 CiliumNodeConfig forever), t/165 red against old script. t/164 red against old lib. Full suite at branch end: 157 files / 1670 tests, only t/82 pin literal failed, fixed, t/82 re-run green directly with perl (loadguard refused prove). Also found: K3s --check is not usable yet (no maint/crd-render/K3s.yaml overlay: 4 DIFFERS, 4 MISSING IN LIB for the ETCDSnapshotFile sub-classes) - not part of this order.
+
+2026-12-15 07:49 K3s --check ran for the first time and was red; overlay maint/crd-render/K3s.yaml and subresources on Addon/ETCDSnapshotFile/HelmChart (convention of the other providers) in 4c77df72, --check exit 0. HelmChartSpec.timeout keeps its duration pattern (upstream: plain string) as an accepted divergence.
+
+Re-Review 4c77df72: K3s-Subresources getestet (t/09), HelmChartSpec.timeout ohne Pattern wie upstream, Ausnahme entfernt, --check --provider K3s Exit 0, Changes ergaenzt
