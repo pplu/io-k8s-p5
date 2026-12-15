@@ -1,0 +1,22 @@
+---
+claimed_at: 2026-12-15T04:41:05Z
+claimed_by: typen-core
+class: standard
+completed: 2026-12-15T08:53:09Z
+created: 2026-12-15T04:19:48Z
+id: 221
+priority: medium
+started: 2026-12-15T04:21:48Z
+status: done
+tags:
+- maint
+- tooling
+title: 'Drift tools: nested fields, required to optional, types'
+updated: 2026-12-15T08:53:09Z
+---
+
+spec-drift-check compare mode only reports fields that became required, not the other direction, and does not compare types or required against the registry. crd-drift-check without --check only diffs top-level spec fields, so nested additions (Gateway retry, PromOp remoteWrite fields) and loosened required pass silently. Make both report these; keep them report generators.
+
+2026-12-15 04:40 Commit a4975193 auf Branch typen-core. Coverage-Lauf gegen v1.37.4: 63 required-Abweichungen (16 Perl optional, 47 Perl required) und 1 Typabweichung. Hinweis zu k219: StatefulSetSpec.serviceName, PodDisruptionBudgetStatus.* und RoleRef.apiGroup sind Perl-required/upstream-optional (die Karte nennt sie Perl-optional). Also found: Resource::V1beta2::DeviceTaintRuleSpec.taint nutzt Resource::V1::DeviceTaint statt V1beta2::DeviceTaint (Typ-Vergleich); nicht behoben. crd-drift-check meldet auf allen Pins 0 verschachtelte Abweichungen.
+
+2026-12-15 08:53 Merged to master 86bb8793 after re-review APPROVED; full offline suite PASS (162 files, 1694 tests), new tests red on old lib.
