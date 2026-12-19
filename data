@@ -1,0 +1,26 @@
+---
+class: standard
+completed: 2026-12-19T17:28:35Z
+created: 2026-12-19T14:07:57Z
+id: 224
+priority: high
+started: 2026-12-19T14:08:56Z
+status: done
+tags:
+- test
+- windows
+- release
+title: 't/190_k221_drift_tools.t fails on Windows: shell string with single quotes
+  and /dev/null'
+updated: 2026-12-19T17:28:35Z
+---
+
+Release-blocking for 1.114: t/190_k221_drift_tools.t fails on Strawberry 5.42 (hub remote smoke on machoke, 2026-12-19, with and without recommends). The test is in the tarball and runs for every smoker; it is new since 1.113.
+
+Cause (hub smoke analysis): run_json builds the command as a shell string, quoting each word in single quotes and appending 2>/dev/null, then runs it with backticks. cmd.exe knows neither single quotes nor /dev/null ("The system cannot find the path specified."), the output is empty, JSON decode fails, every subtest follows.
+
+Fix direction: run the drift scripts without a shell string. Note: list-form pipe open (open $fh, "-|", @cmd) is not implemented on Win32 perls; IPC::Open3 with a list, or Capture::Tiny if it already is a test dependency, or File::Spec->devnull plus double quotes. Keep the test as strict as it is on Linux.
+
+Check: t/190 green on Linux; and on Windows through the hub (bin/smoke --remote machoke --perl 5.42 io-k8s-p5), which the hub runs after review.
+
+Commit bf37d0d9 on branch k224 (from local master 7a0b077a, not merged, not pushed). Only t/190_k221_drift_tools.t changed: run_json now starts the drift scripts via IPC::Open3 with a list (house pattern from t/92/t/97, :crlf on the handles), no shell string, no /dev/null, no list-form pipe open; a JSON decode failure reports exit code and stderr. Assertions unchanged. Linux: prove -l t/190 PASS (4 tests), prove -lr -j8 t/ PASS (168 files, 2365 tests), dzil test PASS (170 files, 4401 tests). Failure path checked: missing script turns the test red with exit 2 + stderr, no hang. maint/ and lib/ scanned: no shell strings, no 2>/dev/null, no list-form '-|' open. Same bug class elsewhere (not fixed, out of scope): t/150_k188_yaml_string_quoting.t line 225 uses open '-|' in list form for python3; on Windows it only runs if python3 with PyYAML is present. Windows run pending: hub smoke --remote machoke --perl 5.42.
