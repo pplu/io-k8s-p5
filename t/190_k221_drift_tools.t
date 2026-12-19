@@ -12,6 +12,8 @@ use strict;
 use warnings;
 use Test::More;
 use File::Temp qw(tempdir);
+use IPC::Open3 qw(open3);
+use Symbol qw(gensym);
 use FindBin;
 use JSON::PP;
 use Path::Tiny qw(path);
@@ -19,12 +21,23 @@ use Path::Tiny qw(path);
 my $maint = "$FindBin::Bin/../maint";
 my $lib   = "$FindBin::Bin/../lib";
 
+# No shell string: cmd.exe knows neither '...' quoting nor /dev/null, and the
+# list form of a piped open is not implemented on Win32 perl. open3 with a
+# list and a separate stderr handle (house pattern, see t/92) works on both.
+# stdout is read to EOF before stderr; this can only stall if a script wrote
+# more than a pipe buffer to stderr, which these tools do not (they print a
+# short warning at most).
 sub run_json {
   my (@cmd) = @_;
-  my $cmdline = join ' ', map { "'$_'" } $^X, "-I$lib", @cmd;
-  my $out = `$cmdline 2>/dev/null`;
-  my $report = eval { JSON::PP->new->decode($out) };
-  fail("report is JSON: $@") unless $report;
+  my $stderr = gensym;
+  my $pid = open3(undef, my $stdout, $stderr, $^X, "-I$lib", @cmd);
+  # Windows children end lines in CRLF; :crlf reads them back as newlines.
+  binmode $_, ':crlf' for $stdout, $stderr;
+  my ($out, $err) = do { local $/; (scalar <$stdout>, scalar <$stderr>) };
+  waitpid $pid, 0;
+  my $exit = $? >> 8;
+  my $report = eval { JSON::PP->new->decode($out // '') };
+  fail("report is JSON (exit $exit): $@" . ($err ? "stderr: $err" : '')) unless $report;
   return $report;
 }
 
