@@ -461,7 +461,7 @@ sub run_coverage_mode {
 
     # Definition key -> scalar kind, for comparing property shapes.
     my %shape_scalar = (
-        ( map { ($_ => lc $exceptions->{scalar_types}{$_} =~ s/^IntOrStr$/int_or_string/r) } keys %{ $exceptions->{scalar_types} } ),
+        ( map { my $t = $exceptions->{scalar_types}{$_}; $t =~ s/^IntOrStr$/int_or_string/; ($_ => lc $t) } keys %{ $exceptions->{scalar_types} } ),
         ( map { ($_ => 'opaque') } @{ $exceptions->{opaque_types} } ),
     );
 
