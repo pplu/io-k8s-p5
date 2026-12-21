@@ -1,4 +1,4 @@
-requires 'perl', '5.010';
+requires 'perl', '5.012';
 # Constructors croak from 2.002002 on, so a missing required argument is
 # reported at the caller's line (2.000000 reports it inside the generated
 # constructor).

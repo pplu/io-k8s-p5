@@ -2,6 +2,8 @@ Revision history for IO-K8s
 
 {{$NEXT}}
 
+  - Requires perl 5.012. Test::Deep, which the tests use, needs it from
+    1.205 on.
   - ExternalSecrets tracks external-secrets v2.15.0: Password prefix and suffix,
     GithubAccessToken appIDRef and installIDRef, Conjur azure, gcp and iam
     authentication, Barbican application credentials with authType. The
