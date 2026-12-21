@@ -1,0 +1,20 @@
+---
+class: standard
+completed: 2026-12-21T05:48:42Z
+created: 2026-12-21T05:30:54Z
+id: 225
+priority: high
+started: 2026-12-21T05:31:41Z
+status: done
+tags:
+- perl-minimum
+- release
+title: maint/spec-drift-check.pl uses s///r, which needs perl 5.14
+updated: 2026-12-21T05:48:42Z
+---
+
+IO-K8s requires perl 5.012 now (maintainer decision 2026-12-21). The hub smoke on perl:5.12 fails t/190_k221_drift_tools.t: maint/spec-drift-check.pl line 464 uses s/^IntOrStr$/int_or_string/r, a syntax error before perl 5.14 ("Bareword found where operator expected"). It is the only /r in maint/ and lib/.
+
+Fix: write that expression without /r, keeping the result the same. Check: t/190 green; a check that every maint/*.pl and lib file compiles under the declared floor is welcome if cheap (the hub smokes perl:5.12 after review).
+
+Fixed on branch k225, commit af515ab8 (not merged, not pushed): maint/spec-drift-check.pl line 464 substitutes on a copy, then lc, instead of s///r; same result (old vs new checked on the real scalar_types plus edge cases). Green on perl 5.40: prove -l t/190_k221_drift_tools.t, prove -lr -j12 t/ (168 files, 2365 tests), dzil test (170 files, 4401 tests). grep over maint/ lib/ t/ found no other s///r, package blocks or use feature. perl:5.12 image with stubbed deps: all maint/*.pl syntax OK (syntax only). Pending: full perl 5.12 run by the hub.
