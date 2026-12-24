@@ -1,0 +1,18 @@
+---
+class: standard
+completed: 2026-12-24T19:14:38Z
+created: 2026-12-15T11:17:54Z
+id: 223
+priority: low
+started: 2026-12-24T18:21:27Z
+status: done
+tags:
+- crd
+- providers
+title: Cilium IPAMStatus release-ips/release-ipv6s drop the additionalProperties enum
+updated: 2026-12-24T19:14:38Z
+---
+
+crd-schema-audit (with hash-value checks) reports CiliumNode(v2).status.ipam.release-ips and release-ipv6s as ENUM DROPPED: the CRD has an enum on additionalProperties, lib/IO/K8s/Cilium/V2/IPAMStatus.pm declares HashRef[Str] without it. Render the enum (or record an exception with a reason); test red first.
+
+Done in worktree nacht (uncommitted): enum on the HashRef[Str] values of release-ips/release-ipv6s; stale accept_structural_divergence entry for IPAMStatus removed; t/199 new, t/02 synthesiser honours enum on string maps. Audit 0 findings, drift check 0 differ, suite 169 files / 2375 tests green.
