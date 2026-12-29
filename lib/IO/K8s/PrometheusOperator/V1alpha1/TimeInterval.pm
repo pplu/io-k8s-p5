@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::TimeInterval;
 # ABSTRACT: TimeInterval describes intervals of time
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s daysOfMonth => ['+IO::K8s::PrometheusOperator::V1alpha1::DayOfMonthRange'];

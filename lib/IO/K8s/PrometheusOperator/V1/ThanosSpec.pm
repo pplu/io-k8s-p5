@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1::ThanosSpec;
 # ABSTRACT: thanos defines the configuration of the optional Thanos sidecar.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s additionalArgs          => ['+IO::K8s::PrometheusOperator::V1::Argument'];

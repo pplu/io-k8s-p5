@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::PrometheusAgent;
 # ABSTRACT: The `PrometheusAgent` custom resource definition (CRD) defines a desired [Prometheus Agent](https://prometheus.io/blog/2021/11/16/agent/) setup to run in a Kubernetes cluster.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::APIObject
     api_version     => 'monitoring.coreos.com/v1alpha1',
     resource_plural => 'prometheusagents',

@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::InhibitRule;
 # ABSTRACT: InhibitRule defines an inhibition rule that allows to mute alerts when other alerts are already firing.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s equal       => [Str];

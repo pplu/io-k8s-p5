@@ -1,6 +1,6 @@
 package IO::K8s::CertManager::V1::ACMEChallengeSolverHTTP01IngressPodResources;
 # ABSTRACT: If specified, the pod's resource requirements.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s limits   => HashRef[IntOrStr], { pattern => qr/^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$/ };

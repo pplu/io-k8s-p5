@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::ObjectReference;
 # ABSTRACT: ObjectReference references a PodMonitor, ServiceMonitor, Probe or PrometheusRule object.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s group     => Str, { enum => [qw(monitoring.coreos.com)], default => 'monitoring.coreos.com' };

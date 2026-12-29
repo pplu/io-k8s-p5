@@ -1,6 +1,6 @@
 package IO::K8s::Api::Apiserverinternal::V1alpha1::StorageVersion;
 # ABSTRACT: Storage version of a specific resource.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::APIObject metadata_required => 1;
 
 =description

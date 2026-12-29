@@ -1,5 +1,7 @@
 Revision history for IO-K8s
 
+{{$NEXT}}
+
 1.114     2026-12-29 20:30:35Z
 
   - Requires perl 5.012. Test::Deep, which the tests use, needs it from

@@ -1,6 +1,6 @@
 package IO::K8s::ExternalSecrets::V1::NebiusMysteryboxProvider;
 # ABSTRACT: NebiusMysterybox configures this store to sync secrets using the Nebius SecretStash provider
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s apiDomain  => Str, { required => 'schema' };

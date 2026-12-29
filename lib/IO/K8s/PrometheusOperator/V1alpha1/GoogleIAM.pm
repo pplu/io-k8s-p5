@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::GoogleIAM;
 # ABSTRACT: googleIAM defines Google Cloud IAM authentication for the URL.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s credentials => 'Core::V1::SecretKeySelector';

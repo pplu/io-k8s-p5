@@ -1,6 +1,6 @@
 package IO::K8s::Api::Core::V1::TCPSocketAction;
 # ABSTRACT: TCPSocketAction describes an action based on opening a socket
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s host => Str;

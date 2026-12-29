@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::BasicAuth;
 # ABSTRACT: basicAuth defines information to use on every scrape request.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s password => 'Core::V1::SecretKeySelector';

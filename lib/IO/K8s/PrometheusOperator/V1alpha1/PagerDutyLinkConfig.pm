@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::PagerDutyLinkConfig;
 # ABSTRACT: PagerDutyLinkConfig attaches text links to an incident
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s alt  => Str;

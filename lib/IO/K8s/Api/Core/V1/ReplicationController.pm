@@ -1,6 +1,6 @@
 package IO::K8s::Api::Core::V1::ReplicationController;
 # ABSTRACT: ReplicationController represents the configuration of a replication controller.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::APIObject;
 with 'IO::K8s::Role::Namespaced';
 

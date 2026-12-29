@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1::GlobalWeChatConfig;
 # ABSTRACT: wechat defines the default WeChat Config
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s apiCorpID => Str;

@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::AlertmanagerConfig;
 # ABSTRACT: AlertmanagerConfig configures the Prometheus Alertmanager, specifying how alerts should be grouped, inhibited and notified to external systems.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::APIObject
     api_version     => 'monitoring.coreos.com/v1alpha1',
     resource_plural => 'alertmanagerconfigs',

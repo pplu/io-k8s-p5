@@ -1,6 +1,6 @@
 package IO::K8s::Api::Core::V1::PersistentVolumeClaimStatus;
 # ABSTRACT: PersistentVolumeClaimStatus is the current status of a persistent volume claim.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s accessModes => [Str];

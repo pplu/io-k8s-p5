@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::VictorOpsConfig;
 # ABSTRACT: VictorOpsConfig configures notifications via VictorOps.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s apiKey            => 'Core::V1::SecretKeySelector';

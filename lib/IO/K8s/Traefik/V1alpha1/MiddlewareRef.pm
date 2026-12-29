@@ -1,6 +1,6 @@
 package IO::K8s::Traefik::V1alpha1::MiddlewareRef;
 # ABSTRACT: MiddlewareRef is a reference to a Middleware resource.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s name      => Str, { required => 'schema' };

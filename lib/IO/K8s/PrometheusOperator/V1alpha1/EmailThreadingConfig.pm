@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::EmailThreadingConfig;
 # ABSTRACT: threading defines the threading configuration for email receiver.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s threadByDate => Str, { required => 'schema', enum => [qw(Daily None)] };

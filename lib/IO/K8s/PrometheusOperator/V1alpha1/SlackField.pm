@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::SlackField;
 # ABSTRACT: SlackField configures a single Slack field that is sent with each notification.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s short => Bool;

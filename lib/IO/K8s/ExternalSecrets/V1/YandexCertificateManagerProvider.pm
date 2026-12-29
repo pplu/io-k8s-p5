@@ -1,6 +1,6 @@
 package IO::K8s::ExternalSecrets::V1::YandexCertificateManagerProvider;
 # ABSTRACT: YandexCertificateManager configures this store to sync secrets using Yandex Certificate Manager provider
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s apiEndpoint => Str;

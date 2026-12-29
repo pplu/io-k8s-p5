@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::SNSConfig;
 # ABSTRACT: SNSConfig configures notifications via AWS SNS.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s apiURL           => Str;

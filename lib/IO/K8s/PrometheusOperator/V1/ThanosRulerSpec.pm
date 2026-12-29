@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1::ThanosRulerSpec;
 # ABSTRACT: spec defines the specification of the desired behavior of the ThanosRuler cluster.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s additionalArgs                     => ['+IO::K8s::PrometheusOperator::V1::Argument'];

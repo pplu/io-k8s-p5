@@ -1,6 +1,6 @@
 package IO::K8s::GatewayAPI::V1::HTTPRouteRetry;
 # ABSTRACT: Retry defines the configuration for when to retry an HTTP request.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s attempts => Int, { minimum => 0, default => 1 };

@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::TSDBSpec;
 # ABSTRACT: tsdb defines the runtime reloadable configuration of the timeseries database(TSDB).
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s chunkEncoding                  => '+IO::K8s::PrometheusOperator::V1alpha1::ChunkEncodingSpec';

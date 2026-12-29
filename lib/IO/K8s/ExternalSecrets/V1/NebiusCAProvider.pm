@@ -1,6 +1,6 @@
 package IO::K8s::ExternalSecrets::V1::NebiusCAProvider;
 # ABSTRACT: The provider for the CA bundle to use to validate Nebius SecretStash server certificate.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s certSecretRef => '+IO::K8s::ExternalSecrets::V1::SecretKeySelector';

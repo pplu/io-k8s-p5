@@ -1,6 +1,6 @@
 package IO::K8s::Cilium::V2::CiliumBGPNodePeerStatus;
 # ABSTRACT: CiliumBGPNodePeerStatus is the status of a BGP peer.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s establishedTime => Str;

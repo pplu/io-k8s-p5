@@ -1,6 +1,6 @@
 package IO::K8s::ExternalSecrets::V1::CRDProviderResource;
 # ABSTRACT: Resource identifies the CRD by its API group, version and kind.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use utf8;
 use IO::K8s::Resource;
 

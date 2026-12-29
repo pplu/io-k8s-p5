@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::MuteTimeInterval;
 # ABSTRACT: MuteTimeInterval specifies the periods in time when notifications will be muted
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s name          => Str, { required => 'schema' };

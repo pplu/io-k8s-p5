@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1::GlobalMattermostConfig;
 # ABSTRACT: mattermost defines the default Mattermost Config
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s webhookURL => 'Core::V1::SecretKeySelector';

@@ -1,6 +1,6 @@
 package IO::K8s::Traefik;
 # ABSTRACT: Traefik CRD resource map provider for IO::K8s
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use Moo;
 with 'IO::K8s::Role::ResourceMap';
 

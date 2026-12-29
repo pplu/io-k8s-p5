@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::Route;
 # ABSTRACT: route defines the Alertmanager route definition for alerts matching the resource's namespace.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s activeTimeIntervals => [Str];

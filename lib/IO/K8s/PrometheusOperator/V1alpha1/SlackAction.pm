@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::SlackAction;
 # ABSTRACT: SlackAction configures a single Slack action that is sent with each notification.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s confirm => '+IO::K8s::PrometheusOperator::V1alpha1::SlackConfirmationField';

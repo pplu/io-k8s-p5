@@ -1,6 +1,6 @@
 package IO::K8s::Traefik::V1alpha1::Tap;
 # ABSTRACT: Tap holds the tap middleware configuration.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s request  => '+IO::K8s::Traefik::V1alpha1::TapRequest';

@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::RuntimeConfig;
 # ABSTRACT: runtime defines the values for the Prometheus process behavior
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s goGC => Int, { minimum => -1 };

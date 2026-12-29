@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::MSTeamsConfig;
 # ABSTRACT: MSTeamsConfig configures notifications via Microsoft Teams.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s httpConfig   => '+IO::K8s::PrometheusOperator::V1alpha1::HTTPConfig';

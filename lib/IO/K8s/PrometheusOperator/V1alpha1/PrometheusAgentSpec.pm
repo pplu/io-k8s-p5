@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::PrometheusAgentSpec;
 # ABSTRACT: spec defines the specification of the desired behavior of the Prometheus agent.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use utf8;
 use IO::K8s::Resource;
 

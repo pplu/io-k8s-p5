@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::DayOfMonthRange;
 # ABSTRACT: DayOfMonthRange is an inclusive range of days of the month beginning at 1
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s end   => Int, { minimum => -31, maximum => 31 };

@@ -1,6 +1,6 @@
 package IO::K8s::Traefik::V1alpha1::RouterRespondingTimeouts;
 # ABSTRACT: RespondingTimeouts defines the timeouts for responding to client requests.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s readTimeout  => IntOrStr, { pattern => "^([0-9]+(ns|us|\x{b5}s|ms|s|m|h)?)+\$" };

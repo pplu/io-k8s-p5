@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1::AlertmanagerWebSpec;
 # ABSTRACT: web defines the web command line flags when starting Alertmanager.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s corsOrigin     => Str;

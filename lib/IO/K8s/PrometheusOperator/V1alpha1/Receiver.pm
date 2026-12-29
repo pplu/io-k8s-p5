@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::Receiver;
 # ABSTRACT: Receiver defines one or more notification integrations.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s discordConfigs    => ['+IO::K8s::PrometheusOperator::V1alpha1::DiscordConfig'];

@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1::GlobalRocketChatConfig;
 # ABSTRACT: rocketChat defines the default configuration for Rocket Chat.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s apiURL  => Str, { pattern => qr/^(http|https):\/\/.+$/ };

@@ -1,6 +1,6 @@
 package IO::K8s::ExternalSecrets::V1::ConjurIAM;
 # ABSTRACT: IAM enables authentication to Conjur via the authn-iam authenticator.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s account   => Str, { required => 'schema' };

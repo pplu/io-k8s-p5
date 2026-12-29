@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::SlackConfig;
 # ABSTRACT: SlackConfig configures notifications via Slack.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s actions             => ['+IO::K8s::PrometheusOperator::V1alpha1::SlackAction'];

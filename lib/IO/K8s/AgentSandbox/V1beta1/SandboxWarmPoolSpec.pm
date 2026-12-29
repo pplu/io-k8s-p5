@@ -1,6 +1,6 @@
 package IO::K8s::AgentSandbox::V1beta1::SandboxWarmPoolSpec;
 # ABSTRACT: SandboxWarmPoolSpec
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s readinessGracePeriodSeconds => Int, { minimum => 30 };

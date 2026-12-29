@@ -1,6 +1,6 @@
 package IO::K8s::GatewayAPI::V1::HTTPRouteFilter;
 # ABSTRACT: HTTPRouteFilter defines processing steps that must be completed during the request or response lifecycle.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s cors                   => '+IO::K8s::GatewayAPI::V1::HTTPCORSFilter';

@@ -1,6 +1,6 @@
 package IO::K8s::ExternalSecrets::V1::ConjurIAMSecretRef;
 # ABSTRACT: SecretRef holds optional references to Kubernetes Secrets containing explicit AWS credentials.
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s accessKeyIDSecretRef     => '+IO::K8s::ExternalSecrets::V1::SecretKeySelector', { required => 'schema' };

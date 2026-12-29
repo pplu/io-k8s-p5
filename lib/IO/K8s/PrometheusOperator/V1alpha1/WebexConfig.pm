@@ -1,6 +1,6 @@
 package IO::K8s::PrometheusOperator::V1alpha1::WebexConfig;
 # ABSTRACT: WebexConfig configures notification via Cisco Webex See https://prometheus.io/docs/alerting/latest/configuration/#webex_config
-our $VERSION = '1.114';
+our $VERSION = '1.115';
 use IO::K8s::Resource;
 
 k8s apiURL       => Str, { pattern => qr/^https?:\/\/.+$/ };
